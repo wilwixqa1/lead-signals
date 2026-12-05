@@ -1,4 +1,15 @@
 source,title,why,link
+Circle Alliance Directory,Blockradar,competitor or wallet provider,https://partners.circle.com/partner/blockradar
+Circle Alliance Directory,Crossmint,competitor or wallet provider,https://partners.circle.com/partner/crossmint
+Circle Alliance Directory,Dfns,competitor or wallet provider,https://partners.circle.com/partner/dfns
+Circle Alliance Directory,Fordefi,competitor or wallet provider,https://partners.circle.com/partner/fordefi
+Circle Alliance Directory,MPCVault,competitor or wallet provider,https://partners.circle.com/partner/mpcvault
+Circle Alliance Directory,Para,competitor or wallet provider,https://partners.circle.com/partner/para
+Circle Alliance Directory,Portal,competitor or wallet provider,https://partners.circle.com/partner/portal
+Circle Alliance Directory,Privy,competitor or wallet provider,https://partners.circle.com/partner/privy
+Circle Alliance Directory,Turnkey,competitor or wallet provider,https://partners.circle.com/partner/turnkey
+Circle Alliance Directory,Utila,competitor or wallet provider,https://partners.circle.com/partner/utila
+Circle Alliance Directory,Zero Hash,competitor or wallet provider,https://partners.circle.com/partner/zero-hash
 CoinDesk,"Bitcoin falls below $42,000, leaving leveraged traders and bitcoin-backed borrowers exposed",no topic word,https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed
 CoinDesk,"Margin calls are going out across the industry as bitcoin nosedives, Maple Finance says",no topic word,https://www.coindesk.com/business/2026/12/04/margin-calls-are-going-out-across-the-industry-as-bitcoin-nosedives-maple-finance-says
 CoinDesk,"Custody firm Anchorage says it was never Trump Media's bitcoin custodian, despite SEC filings",no event word,https://www.coindesk.com/markets/2026/12/04/custody-firm-anchorage-says-it-was-never-trump-media-s-bitcoin-custodian-despite-sec-filings
@@ -109,39 +120,6 @@ Decrypt,Why GTA 6's Unofficial PC Ports Only Run Well on High-End Machines,no to
 Decrypt,Morning Minute: Amazon and Google Release Open-Sourced Frontier AI on the Same Day,no event word,https://decrypt.co/384414/morning-minute-amazon-and-google-release-open-sourced-frontier-ai-on-the-same-day
 Decrypt,FBI Warns Fake European VCs Are Luring US Startups Into Crypto Scams,no event word,https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams
 Decrypt,"OCC to 'Look Into' World Liberty's USD1 Depeg, Comptroller Tells Congress",no event word,https://decrypt.co/384406/occ-to-look-into-world-libertys-usd1-depeg-comptroller-tells-congress
-Finextra,HSBC redirects all tech efforts to cybersecurity amid AI fears - Sky News,no event word,https://www.finextra.com/newsarticle/48861/hsbc-redirects-all-tech-efforts-to-cybersecurity-amid-ai-fears---sky-news?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,New York regulator seeks details of AI use in financial services,no topic word,https://www.finextra.com/newsarticle/48858/new-york-regulator-seeks-details-of-ai-use-in-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Thunes to buy Januar for cross-border stablecoin and fiat interoperability,no event word,https://www.finextra.com/newsarticle/48857/thunes-to-buy-januar-for-cross-border-stablecoin-and-fiat-interoperability?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,ECB to reuse European Payments Council standards for digital euro,no topic word,https://www.finextra.com/newsarticle/48856/ecb-to-reuse-european-payments-council-standards-for-digital-euro?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,OCC clears banks to invest in fintech-focused VCs,no topic word,https://www.finextra.com/newsarticle/48855/occ-clears-banks-to-invest-in-fintech-focused-vcs?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Fed finalises rule for FedNow cross-border payments,no event word,https://www.finextra.com/newsarticle/48853/fed-finalises-rule-for-fednow-cross-border-payments?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Visa Africa Fintech Accelerator startups raise over $150m,no topic word,https://www.finextra.com/newsarticle/48852/visa-africa-fintech-accelerator-startups-raise-over-150m?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,US government's cryptography warning sends bitcoin crashing,no event word,https://www.finextra.com/newsarticle/48850/us-governments-cryptography-warning-sends-bitcoin-crashing?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Scotland launches project to accelerate quantum innovation in financial services,no topic word,https://www.finextra.com/newsarticle/48848/scotland-launches-project-to-accelerate-quantum-innovation-in-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Narrative raises $30 Million for AI-powered compliance judgement,no topic word,https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Monex Canada relocates Toronto HQ,no topic word,https://www.finextra.com/pressarticle/111858/monex-canada-relocates-toronto-hq?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Synechron expands AI capabilities with Mantel acquisition,no topic word,https://www.finextra.com/pressarticle/111859/synechron-expands-ai-capabilities-with-mantel-acquisition?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Lumin Digital adds AI agent detection capabilities,no event word,https://www.finextra.com/pressarticle/111860/lumin-digital-adds-ai-agent-detection-capabilities?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Redwood Bank introduces automated valuations for residential buy-to-let and bridging lending,no topic word,https://www.finextra.com/pressarticle/111861/redwood-bank-introduces-automated-valuations-for-residential-buy-to-let-and-bridging-lending?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Tangerine Bank goes live with Oscilar to unify risk decisioning,no topic word,https://www.finextra.com/pressarticle/111863/tangerine-bank-goes-live-with-oscilar-to-unify-risk-decisioning?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,ING Belgium's HQ achieves Well Certified Platinum,no topic word,https://www.finextra.com/pressarticle/111864/ing-belgiums-hq-achieves-well-certified-platinum?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,"HBL, Belmoney and RemitONE bring remittances to Pakistan’s diaspora in Europe",no event word,https://www.finextra.com/pressarticle/111865/hbl-belmoney-and-remitone-bring-remittances-to-pakistans-diaspora-in-europe?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Kyrgyzstan's KICB goes live with in-house processing centre powered by Compass Plus Technologies,no topic word,https://www.finextra.com/pressarticle/111866/kyrgyzstans-kicb-goes-live-with-in-house-processing-centre-powered-by-compass-plus-technologies?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Onyze and CSC Group team on digital assets in Luxembourg,no event word,https://www.finextra.com/pressarticle/111867/onyze-and-csc-group-team-on-digital-assets-in-luxembourg?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,ACI Worldwide and Aevi partner to unify online and in-store payment orchestration,no topic word,https://www.finextra.com/pressarticle/111868/aci-worldwide-and-aevi-partner-to-unify-online-and-in-store-payment-orchestration?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,TransferGo joins call for Europe to commit long-term support to Ukraine,no topic word,https://www.finextra.com/pressarticle/111869/transfergo-joins-call-for-europe-to-commit-long-term-support-to-ukraine?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Winning Corporate Trust: What Mid Sized Businesses Need From Their Banks,no topic word,https://www.finextra.com/videoarticle/3651/winning-corporate-trust-what-mid-sized-businesses-need-from-their-banks?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,"Trade-based financial crime in 2027: Exploring threats, AI and portable trust",no topic word,https://www.finextra.com/event-info/651/trade-based-financial-crime-in-2027-exploring-threats-ai-and-portable-trust?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,How SMEs can simplify cross-border money movement while reducing costs and complexity,no event word,https://www.finextra.com/event-info/641/how-smes-can-simplify-cross-border-money-movement-while-reducing-costs-and-complexity?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Agentic commerce at scale: Why trust is the new foundation for payments,no event word,https://www.finextra.com/event-info/650/agentic-commerce-at-scale-why-trust-is-the-new-foundation-for-payments?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Who controls payment initiation? The battle for the future of payments,no topic word,https://www.finextra.com/event-info/648/who-controls-payment-initiation-the-battle-for-the-future-of-payments?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Building the agentic future: A blueprint for European banking institutions,no event word,https://www.finextra.com/event-info/652/building-the-agentic-future-a-blueprint-for-european-banking-institutions?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Closing the Dispute Gap: How Closer Collaboration Can Reduce Chargebacks,no topic word,https://www.finextra.com/event-info/646/closing-the-dispute-gap-how-closer-collaboration-can-reduce-chargebacks?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,What the NSA's Post-Quantum Warning Means for Payments,no topic word,https://www.finextra.com/blogposting/33665/what-the-nsas-post-quantum-warning-means-for-payments?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Financial Crime Compliance Needs a Better Measure of AI Progress,no topic word,https://www.finextra.com/blogposting/33661/financial-crime-compliance-needs-a-better-measure-of-ai-progress?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Intelligent Saving: How Banks and Fintechs Can Turn Saving into a Habit,no topic word,https://www.finextra.com/blogposting/33660/intelligent-saving-how-banks-and-fintechs-can-turn-saving-into-a-habit?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,The first CASS 15 safeguarding audits are coming. Most of the work is already behind you.,no topic word,https://www.finextra.com/blogposting/33659/the-first-cass-15-safeguarding-audits-are-coming-most-of-the-work-is-already-behind-you?utm_medium=rssfinextra&utm_source=finextrafeed
-Finextra,Your Bank's Encryption Is About to Be Replaced. It Won't Get a Vote on What Comes Next.,no topic word,https://www.finextra.com/blogposting/33657/your-banks-encryption-is-about-to-be-replaced-it-wont-get-a-vote-on-what-comes-next?utm_medium=rssfinextra&utm_source=finextrafeed
 Fintech Futures,Banking Tech Awards 2026 winners revealed,no topic word,https://www.fintechfutures.com/bankingtech/banking-tech-awards-2026-winners-revealed
 Fintech Futures,FinTech Futures: Top five news stories of the week – 4 December 2026,no topic word,https://www.fintechfutures.com/fintech/fintech-futures-top-five-news-stories-of-the-week-4-december-2026
 Fintech Futures,Regtech start-up Narrative emerges from stealth with $30m in funding,no topic word,https://www.fintechfutures.com/fintech-start-ups/narrative-emerges-from-stealth-with-30m-funding
@@ -197,6 +175,7 @@ PYMNTS,Card Switchers Want Bigger Limits Almost as Much as Bonuses,no topic word
 PYMNTS,"DoorDash, Perplexity and Okta Sound the Alarm on AI Hackers",no topic word,https://www.pymnts.com/news/artificial-intelligence/2026/doordash-perplexity-okta-sound-alarm-ai-hackers/
 PYMNTS,Kalshi Says CFTC Rule Upends State Bans on Sports Event Contracts,no topic word,https://www.pymnts.com/economy/markets/2026/kalshi-says-cftc-rule-upends-state-bans-on-sports-event-contracts/
 Payments Dive,Amex touts transit payments,no topic word,https://www.paymentsdive.com/news/amex-touts-transit-payments/876430/
+Payments Dive,BNPL use surges for holiday retail,no topic word,https://www.paymentsdive.com/news/bnpl-use-surges-for-holiday-retail/876380/
 Payments Dive,FedNow adds cross-border option,no event word,https://www.paymentsdive.com/news/fednow-adds-cross-border-option/876286/
 Payments Dive,How PayPal is wooing merchants,no topic word,https://www.paymentsdive.com/news/how-paypal-is-wooing-merchants/876278/
 Payments Dive,Inside Block’s $1.6B legal spending,no topic word,https://www.paymentsdive.com/news/inside-blocks-16b-legal-spending/876142/
