@@ -9,12 +9,14 @@ import json
 import os
 import pathlib
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
 API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
 BATCH = 20
+WORKERS = 4
 BUCKETS = ["Good", "Unsure", "No use case", "Has a provider or is a competitor"]
 
 INSTRUCTIONS = """You are screening sales leads. Apply the rubric below to each numbered candidate.
@@ -60,21 +62,17 @@ def judge_candidates(candidates: list[dict], config_dir: pathlib.Path) -> str:
         # Will's own Skip reasons from the sheet: the most direct evidence of what he does not want.
         rubric += "\n\nLeads Will rejected, with his reasons. Treat similar companies the same way:\n" + feedback_file.read_text()[-6000:]
     header = INSTRUCTIONS % (json.dumps(BUCKETS), rubric)
-    judged, failed_batches = 0, 0
-    for start in range(0, len(candidates), BATCH):
-        batch = candidates[start : start + BATCH]
+    batches = [candidates[i : i + BATCH] for i in range(0, len(candidates), BATCH)]
+
+    def judge_batch(batch: list[dict]) -> int:
         lines = []
         for i, c in enumerate(batch, 1):
             if c["kind"] == "company":
                 lines.append(f"{i}. COMPANY: {c['company']} | {c.get('_summary', '')} | signal: {c['signal']} | source: {c['source']}")
             else:
                 lines.append(f"{i}. HEADLINE: {c['headline']} | {c.get('_summary', '')} | source: {c['source']}")
-        try:
-            answers = _ask(api_key, header + "\nCANDIDATES\n" + "\n".join(lines))
-        except Exception as exc:  # noqa: BLE001 - judging is optional; keep the run alive
-            failed_batches += 1
-            print(f"judge batch failed: {type(exc).__name__}: {exc}")
-            continue
+        answers = _ask(api_key, header + "\nCANDIDATES\n" + "\n".join(lines))
+        done = 0
         for a in answers:
             try:
                 c = batch[int(a["n"]) - 1]
@@ -86,7 +84,18 @@ def judge_candidates(candidates: list[dict], config_dir: pathlib.Path) -> str:
             c["what_it_does"] = str(a.get("what_it_does", "")) or c["what_it_does"]
             c["provider_mentioned"] = c["provider_mentioned"] or str(a.get("provider", ""))
             c["reason"] = str(a.get("reason", ""))
-            judged += 1
+            done += 1
+        return done
+
+    judged, failed_batches = 0, 0
+    # A few batches at a time: a first-day backfill can be over a thousand candidates.
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for future in [pool.submit(judge_batch, b) for b in batches]:
+            try:
+                judged += future.result()
+            except Exception as exc:  # noqa: BLE001 - judging is optional; keep the run alive
+                failed_batches += 1
+                print(f"judge batch failed: {type(exc).__name__}: {exc}")
     note = f"{judged} of {len(candidates)} judged by {MODEL}"
     if failed_batches:
         note += f", {failed_batches} batches failed"

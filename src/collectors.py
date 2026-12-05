@@ -298,6 +298,19 @@ def parse_directory_page(page_html: str, base_url: str) -> list[dict]:
     for tag in soup(["script", "style", "nav", "footer", "header", "noscript"]):
         tag.decompose()
     found = []
+    # Circle's directory (built on PartnerPage) marks each member card explicitly.
+    for title in soup.select("[data-test-title]"):
+        card = title.find_parent("a")
+        headline = card.select_one("[data-test-headline]") if card else None
+        found.append(
+            {
+                "name": title.get_text(" ", strip=True),
+                "desc": headline.get_text(" ", strip=True) if headline else "",
+                "href": urljoin(base_url, card["href"]) if card and card.get("href") else base_url,
+            }
+        )
+    if found:
+        return [m for m in found if m["name"]]
     for heading in soup.find_all(["h2", "h3", "h4", "h5"]):
         name = heading.get_text(" ", strip=True)
         if not (1 < len(name) <= 60):

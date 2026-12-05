@@ -33,7 +33,7 @@ sources:
   - name: Circle Alliance Directory
     type: directory
     url: https://partners.circle.com/?page={page}
-    max_pages: 60
+    max_pages: 90
     segment: both
     priority: P0
 
