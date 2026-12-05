@@ -7,16 +7,20 @@
 
 sources:
   # ---------- Funding ----------
+  # DefiLlama moved its funding list behind a paid plan (answers HTTP 402 as of 2026-12-05).
+  # Kept here switched off; needs a paid key or a replacement source.
   - name: DefiLlama Raises
     type: defillama
     url: https://api.llama.fi/raises
     segment: crypto
     priority: P0
+    enabled: false
 
   - name: SEC Form D filings
     type: sec_form_d
     segment: both
     priority: P0
+    quiet: true   # names only: see name_words in filters.yaml
 
   # ---------- Cohorts ----------
   - name: Y Combinator directory
@@ -36,7 +40,10 @@ sources:
   # ---------- Crypto news ----------
   - name: CoinDesk
     type: rss
-    url: https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml
+    # coindesk.com turns GitHub's servers away (HTTP 429), so the FeedBurner copy goes first.
+    urls:
+      - https://feeds.feedburner.com/CoinDesk
+      - https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml
     segment: crypto
     priority: P0
   - name: Cointelegraph
@@ -93,7 +100,12 @@ sources:
     priority: P0
   - name: This Week in Fintech   # unconfirmed
     type: rss
-    url: https://thisweekinfintech.com/rss/
+    urls:
+      - https://thisweekinfintech.com/feed
+      - https://thisweekinfintech.com/feed.xml
+      - https://thisweekinfintech.com/rss.xml
+      - https://www.thisweekinfintech.com/blog-feed.xml
+      - https://thisweekinfintech.substack.com/feed
     segment: fintech
     priority: P0
 
@@ -135,7 +147,10 @@ sources:
     priority: P1
   - name: The Paypers
     type: rss
-    url: https://thepaypers.com/rss
+    urls:
+      - https://thepaypers.com/rss.xml
+      - https://thepaypers.com/feed
+      - https://thepaypers.com/rss/news
     segment: fintech
     priority: P1
   - name: Sifted

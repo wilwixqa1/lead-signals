@@ -54,6 +54,7 @@ Form Type   Company Name                 CIK         Date Filed  File Name
 ---------------------------------------------------------------------------
 D                 Ledgerly Inc                                 1111111     20261203    edgar/data/1111111/0001111111-26-000001.txt
 D                 Big Fund LP                                  2222222     20261203    edgar/data/2222222/0002222222-26-000002.txt
+D                 Nimbus Works Inc                             5555555     20261203    edgar/data/5555555/0005555555-26-000005.txt
 D/A               Amended Co                                   3333333     20261203    edgar/data/3333333/0003333333-26-000003.txt
 10-K              Other Corp                                   4444444     20261203    edgar/data/4444444/0004444444-26-000004.txt
 """
@@ -98,7 +99,7 @@ class OfflineRun(unittest.TestCase):
   - {name: Broken, type: rss, url: 'https://broken.example/rss', priority: P0}
   - {name: Raises, type: defillama, url: 'https://raises.example', priority: P0}
   - {name: YC, type: yc, url: 'https://yc.example', priority: P0}
-  - {name: SEC, type: sec_form_d, priority: P0}
+  - {name: SEC, type: sec_form_d, priority: P0, quiet: true}
   - {name: Dir, type: directory, url: 'https://dir.example/?page={page}', max_pages: 5, priority: P0}
   - {name: Cohorts, type: page_watch, url: 'https://acc.example/posts', priority: P1, cohort_source: true}
 """)
@@ -130,6 +131,8 @@ class OfflineRun(unittest.TestCase):
             raise collectors.FetchError("HTTP 403", 403)
         if "1111111" in url:
             return FakeResp(sec_xml("Ledgerly Inc", "Other Technology"))
+        if "5555555" in url:
+            return FakeResp(sec_xml("Nimbus Works Inc", "Other Technology"))
         if "2222222" in url:
             return FakeResp(sec_xml("Big Fund LP", "Pooled Investment Fund"))
         if "dir.example" in url:
@@ -170,6 +173,10 @@ class OfflineRun(unittest.TestCase):
         self.assertEqual([r["company"] for r in by_source["SEC"]], ["Ledgerly Inc"])
         self.assertIn("$2,500,000 sold of $3,000,000 offered", by_source["SEC"][0]["signal"])
         self.assertIn("Incorporated 2025", by_source["SEC"][0]["what_it_does"])
+        # "Nimbus Works" says nothing about what it does: remembered, not listed.
+        state = json.loads((self.tmp / "data" / "seen.json").read_text())
+        self.assertTrue(state["companies"]["nimbusworks"]["signals"][0]["held"])
+        self.assertIn("1 remembered as quiet signals", (self.tmp / "out" / "health.md").read_text())
 
         # Directory: member kept, competitor dropped, menu heading ignored.
         self.assertEqual([r["company"] for r in by_source["Dir"]], ["BlindPay"])

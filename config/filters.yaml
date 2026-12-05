@@ -155,3 +155,25 @@ yc_words:
   - payroll
   - treasury
   - trading
+
+# Quiet sources (the SEC list) give only a company name. A company from one of
+# them is listed only if its name contains one of these, or another source has
+# already surfaced it.
+name_words:
+  - pay
+  - coin
+  - chain
+  - wallet
+  - ledger
+  - crypto
+  - token
+  - stable
+  - defi
+  - remit
+  - custod
+  - block
+  - mint
+  - swap
+  - bank
+  - fintech
+  - settle

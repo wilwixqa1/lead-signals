@@ -30,6 +30,7 @@ BROWSER_UA = (
     "Chrome/126.0 Safari/537.36"
 )
 TIMEOUT = 30
+PAGE_SAMPLES: dict[str, str] = {}  # first page of each directory source, saved to out/samples
 
 
 def now_utc() -> dt.datetime:
@@ -77,14 +78,27 @@ def _iso(d: dt.datetime | dt.date | None) -> str:
 
 # --------------------------------------------------------------------------- rss
 def collect_rss(src: dict, since: dt.datetime, filters: dict):
-    resp = fetch(src["url"], accept="application/rss+xml, application/atom+xml, application/xml, text/xml, */*")
-    parsed = feedparser.parse(resp.content)
-    if not parsed.entries:
-        raise FetchError("answered, but no feed entries were found", 200, resp.text[:1500])
-    items, undated = [], 0
+    # A source may list several addresses; the first one that answers with entries is used.
+    addresses = src.get("urls") or [src["url"]]
+    parsed, last_error = None, None
+    for address in addresses:
+        try:
+            resp = fetch(address, accept="application/rss+xml, application/atom+xml, application/xml, text/xml, */*")
+            candidate = feedparser.parse(resp.content)
+            if candidate.entries:
+                parsed, used = candidate, address
+                break
+            last_error = FetchError("answered, but no feed entries were found", 200, resp.text[:1500])
+        except FetchError as exc:
+            last_error = exc
+    if parsed is None:
+        raise last_error
+    items, undated, newest = [], 0, None
     for e in parsed.entries:
         stamp = e.get("published_parsed") or e.get("updated_parsed")
         when = dt.datetime(*stamp[:6]) if stamp else None
+        if when and (newest is None or when > newest):
+            newest = when
         if when is None:
             undated += 1
         elif when < since:
@@ -101,9 +115,11 @@ def collect_rss(src: dict, since: dt.datetime, filters: dict):
                 "website": "",
             }
         )
-    note = f"{len(parsed.entries)} entries in feed"
+    note = f"{len(parsed.entries)} entries in feed, newest {_iso(newest) or 'undated'}"
     if undated:
         note += f", {undated} without a date"
+    if len(addresses) > 1:
+        note += f"; address that worked: {used}"
     return items, note
 
 
@@ -304,6 +320,7 @@ def collect_directory(src: dict, since: dt.datetime, filters: dict):
         resp = fetch(url)
         if page == 1:
             sample = resp.text[:3000]
+            PAGE_SAMPLES[src["name"]] = resp.text[:150000]  # kept so the reader can be checked against the real page
         members = [m for m in parse_directory_page(resp.text, url) if m["name"].lower() not in seen_names]
         pages_read += 1
         if not members:

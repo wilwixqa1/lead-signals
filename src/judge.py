@@ -31,6 +31,10 @@ RUBRIC
 """
 
 
+def enabled() -> bool:
+    return bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
+
+
 def _ask(api_key: str, prompt: str) -> list[dict]:
     resp = requests.post(
         API_URL,

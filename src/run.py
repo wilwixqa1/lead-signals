@@ -19,7 +19,7 @@ import traceback
 import yaml
 
 from . import judge, sheets
-from .collectors import COLLECTORS, FetchError, now_utc
+from .collectors import COLLECTORS, PAGE_SAMPLES, FetchError, now_utc
 from .keys import company_key, url_key
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -100,13 +100,22 @@ def run(only: str | None, dry_run: bool) -> int:
     today = now.strftime("%Y-%m-%d")
     last_run = dt.datetime.fromisoformat(state["last_run"]) if state.get("last_run") else None
 
+    name_words = [w.lower() for w in filters.get("name_words", [])]
+    # With a Claude key, Claude reads every new headline. Without one, the word lists decide.
+    claude_reads_headlines = judge.enabled()
     candidates: list[dict] = []
     dropped: list[dict] = []
     health: list[dict] = []
     samples: dict[str, str] = {}
 
-    def add_company(item: dict, source_name: str, backfill: bool) -> str:
-        """File one company. Returns "kept", "dropped" or "repeat" (same company, same source, seen before)."""
+    def add_company(item: dict, source_name: str, backfill: bool, quiet: bool = False) -> str:
+        """File one company. Returns "kept", "dropped", "repeat" (same source, seen before) or "held".
+
+        A quiet source (the SEC list) gives a name and an amount but not what the company does.
+        Its companies are remembered, and only listed when the name itself looks relevant or
+        another source has already surfaced the same company. If another source names the
+        company later, the filing shows up then as a second signal.
+        """
         key = company_key(item["title"])
         keep, why = triage_company(item, filters)
         if not keep:
@@ -118,10 +127,17 @@ def run(only: str | None, dry_run: bool) -> int:
             if any(s["source"] == source_name for s in known["signals"]):
                 return "repeat"
             known["signals"].append(signal)
+            listed_before = any(not s.get("held") for s in known["signals"][:-1])
             repeat = "yes: also " + "; ".join(f"{s['source']} ({s['signal']})" for s in known["signals"][:-1])
+            if quiet and not listed_before and not any(w in key for w in name_words):
+                signal["held"] = True
+                return "held"
         else:
             state["companies"][key] = {"name": item["title"], "first_seen": today, "signals": [signal]}
             repeat = ""
+            if quiet and not any(w in key for w in name_words):
+                signal["held"] = True
+                return "held"
         candidates.append(
             {
                 "date_found": today, "bucket": "Unjudged", "company": item["title"],
@@ -162,6 +178,7 @@ def run(only: str | None, dry_run: bool) -> int:
         # A page being watched for the first time only sets the baseline: every
         # link on it is old news, so nothing is reported until something new appears.
         baseline_only = first_time and stype == "page_watch"
+        held = 0
         backfill = first_time and stype in ("directory", "yc")
 
         for item in items:
@@ -174,6 +191,8 @@ def run(only: str | None, dry_run: bool) -> int:
                 if baseline_only:
                     continue
                 keep, why = triage_article(item, src, filters)
+                if claude_reads_headlines and not src.get("cohort_source"):
+                    keep, why = True, ""
                 if not keep:
                     dropped.append({"source": name, "title": item["title"], "why": why, "link": item["url"]})
                     continue
@@ -189,9 +208,12 @@ def run(only: str | None, dry_run: bool) -> int:
                 )
                 row["kept"] += 1
             else:
-                outcome = add_company(item, name, backfill)
-                row["new"] += outcome == "kept"
+                outcome = add_company(item, name, backfill, quiet=bool(src.get("quiet")))
+                row["new"] += outcome in ("kept", "held")
                 row["kept"] += outcome == "kept"
+                held += outcome == "held"
+        if held:
+            row["note"] += f"; {held} remembered as quiet signals, not listed"
         if baseline_only:
             row["note"] += "; first visit, baseline recorded"
         elif row["fetched"] and not row["new"]:
@@ -213,6 +235,12 @@ def run(only: str | None, dry_run: bool) -> int:
             sheet, sheet_note = None, f"FAILED to open the sheet: {type(exc).__name__}: {exc}"
 
     judged_note = judge.judge_candidates(candidates, ROOT / "config")
+    # A headline the judge found irrelevant is noise, not a rejected lead: it goes to the
+    # dropped list for auditing and never reaches the sheet. Rejected companies do reach the Archive tab.
+    noise = [c for c in candidates if c["kind"] == "article" and c["bucket"] == "No use case"]
+    for c in noise:
+        dropped.append({"source": c["source"], "title": c["headline"], "why": "judge: " + c["reason"], "link": c["link"]})
+    candidates[:] = [c for c in candidates if c not in noise]
 
     if not dry_run:
         state["last_run"] = now.isoformat(timespec="seconds")
@@ -274,6 +302,10 @@ def write_outputs(candidates, dropped, health, samples, today, judged_note) -> N
         old.unlink()
     for name, text in samples.items():
         (sample_dir / (re.sub(r"[^A-Za-z0-9]+", "_", name) + ".txt")).write_text(text)
+    for old in sample_dir.glob("page_*.html"):
+        old.unlink()
+    for name, text in PAGE_SAMPLES.items():
+        (sample_dir / ("page_" + re.sub(r"[^A-Za-z0-9]+", "_", name) + ".html")).write_text(text)
 
 
 def print_summary(candidates, health, judged_note) -> None:
