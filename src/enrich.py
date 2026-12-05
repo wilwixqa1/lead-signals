@@ -80,9 +80,17 @@ def _get(url: str) -> str:
     return resp.text[:600_000]
 
 
-def find_company_site(page_html: str, page_url: str) -> str:
-    """On a directory's page about one member, return the member's own website."""
+def find_company_site(page_html: str, page_url: str, company: str) -> str:
+    """On a directory's page about one member, return the member's own website, if the page links to it.
+
+    A member's page can also link to a pitch deck, a video or a news story. Reading one of those as
+    "the company's website" poisons the judgment, so a link only counts when its address contains
+    the start of the company's name. Anything else is left for the web-search lookup.
+    """
     here = urlparse(page_url).netloc
+    name = re.sub(r"[^a-z0-9]", "", company.lower())[:5]
+    if len(name) < 3:
+        return ""
     for a in BeautifulSoup(page_html, "html.parser").find_all("a", href=True):
         href = urljoin(page_url, a["href"])
         host = urlparse(href).netloc.lower().removeprefix("www.")
@@ -90,7 +98,8 @@ def find_company_site(page_html: str, page_url: str) -> str:
             continue
         if any(host == d or host.endswith("." + d) for d in NOT_A_COMPANY_SITE):
             continue
-        return f"{urlparse(href).scheme}://{urlparse(href).netloc}"
+        if name in re.sub(r"[^a-z0-9]", "", host):
+            return f"{urlparse(href).scheme}://{urlparse(href).netloc}"
     return ""
 
 
@@ -159,7 +168,7 @@ def enrich_one(c: dict) -> None:
             directory_page = _get(c["link"])
             profile = page_text(directory_page, 2200).split("Ready to connect with")[0]
             c["_evidence"] = "Directory profile: " + profile + " || "
-            c["website"] = find_company_site(directory_page, c["link"])
+            c["website"] = find_company_site(directory_page, c["link"], c.get("company", ""))
             c["_site_status"] = "directory profile read, its own website not read"
     except Exception as exc:  # noqa: BLE001
         c["_site_status"] = f"page not reachable ({type(exc).__name__})"

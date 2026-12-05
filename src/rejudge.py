@@ -12,6 +12,8 @@ import collections
 import csv
 import sys
 
+import yaml
+
 from . import judge
 from .collectors import now_utc
 from .keys import company_key
@@ -25,8 +27,15 @@ def main() -> int:
     filters = load_filters()
     blocked = {company_key(c) for c in filters.get("competitors", []) + filters.get("known_customers", [])}
 
+    # Only some sources state a company's website (YC does). For the rest, a website saved by an
+    # earlier run is this script's own finding and may be wrong, so it is found again from scratch.
+    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text())["sources"]
+    gives_website = {s["name"] for s in sources if s["type"] == "yc"}
+
     before = collections.Counter(r["bucket"] for r in rows)
     for r in rows:
+        if r["source"] not in gives_website:
+            r["website"] = ""
         # The source's own description was saved in what_it_does when the row was first written.
         r.setdefault("_summary", r["what_it_does"] if r["kind"] == "company" else "")
         r["bucket"], r["reason"] = "Unjudged", ""

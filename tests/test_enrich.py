@@ -25,7 +25,11 @@ DAPP = """<html><body><h1>Swap</h1><script>import('@rainbow-me/rainbowkit')</scr
 
 class EnrichHelpers(unittest.TestCase):
     def test_company_site_skips_the_directory_and_social_links(self):
-        self.assertEqual(enrich.find_company_site(DIRECTORY_PAGE, "https://partners.circle.com/partner/blindpay"), "https://www.blindpay.com")
+        self.assertEqual(enrich.find_company_site(DIRECTORY_PAGE, "https://partners.circle.com/partner/blindpay", "BlindPay"), "https://www.blindpay.com")
+
+    def test_a_pitch_deck_or_video_link_is_not_the_company_site(self):
+        page = '<a href="https://docsend.com/view/abc">Our deck</a><a href="https://youtu.be/xyz">Demo</a><a href="https://cointelegraph.com/news/stableport-raises">Press</a>'
+        self.assertEqual(enrich.find_company_site(page, "https://partners.circle.com/partner/stableport", "Stableport"), "")
 
     def test_text_keeps_title_and_description_and_drops_menus(self):
         text = enrich.page_text(HOME)
