@@ -1,0 +1,294 @@
+"""Daily run: collect -> drop what was seen before -> filter -> (judge) -> write results.
+
+Run with:  python -m src.run            (from the repository root)
+Options:   --only "Source name"          run a single source
+           --dry-run                     do not save the seen list or results
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import sys
+import traceback
+
+import yaml
+
+from . import judge, sheets
+from .collectors import COLLECTORS, FetchError, now_utc
+from .keys import company_key, url_key
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+STATE_FILE = ROOT / "data" / "seen.json"
+OUT = ROOT / "out"
+
+COLUMNS = [
+    "date_found", "bucket", "company", "what_it_does", "source", "signal", "signal_date",
+    "link", "website", "provider_mentioned", "reason", "headline", "kind", "backfill", "repeat_signal",
+]
+
+# How far back each source type looks the first time it runs (days).
+FIRST_RUN_DAYS = {"rss": 3, "defillama": 30, "sec_form_d": 5, "yc": 365, "directory": 0, "page_watch": 0}
+COHORT_WORDS = ["cohort", "batch", "accelerator", "demo day", "announcing", "welcomes", "startups", "selected", "winners"]
+
+
+# ------------------------------------------------------------------------- state
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text())
+    return {"last_run": None, "articles": {}, "companies": {}, "sources": {}}
+
+
+def save_state(state: dict) -> None:
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps(state, indent=1, sort_keys=True))
+
+
+# ----------------------------------------------------------------------- filters
+def has_word(text: str, words: list[str]) -> str:
+    """Return the first listed word found in text, else ''. Longer words match as word starts."""
+    low = text.lower()
+    for w in words:
+        w = w.lower()
+        if not w:
+            continue
+        if len(w) <= 4:  # short words must stand alone, or "rwa" would match "Rwanda"
+            if re.search(rf"\b{re.escape(w)}\b", low):
+                return w
+        elif re.search(rf"\b{re.escape(w)}", low):
+            return w
+    return ""
+
+
+def triage_article(item: dict, src: dict, filters: dict) -> tuple[bool, str]:
+    text = f"{item['title']} {item['summary']}"
+    if src.get("cohort_source"):
+        hit = has_word(item["title"], COHORT_WORDS)
+        return (bool(hit), f"cohort announcement ({hit})" if hit else "not a cohort announcement")
+    topic = has_word(text, filters.get("topic_words", []))
+    event = has_word(text, filters.get("event_words", []))
+    if topic and event:
+        return True, f"matched '{topic}' + '{event}'"
+    return False, "no topic word" if not topic else "no event word"
+
+
+def triage_company(item: dict, filters: dict) -> tuple[bool, str]:
+    key = company_key(item["title"])
+    if not key:
+        return False, "no company name"
+    if key in {company_key(c) for c in filters.get("competitors", [])}:
+        return False, "competitor or wallet provider"
+    if key in {company_key(c) for c in filters.get("known_customers", [])}:
+        return False, "existing customer"
+    return True, ""
+
+
+# --------------------------------------------------------------------------- run
+def run(only: str | None, dry_run: bool) -> int:
+    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text())["sources"]
+    filters = yaml.safe_load((ROOT / "config" / "filters.yaml").read_text())
+    # Customer names can also come from a secret, so they need not sit in a public file.
+    filters["known_customers"] = (filters.get("known_customers") or []) + [
+        n.strip() for n in os.environ.get("KNOWN_CUSTOMERS", "").split(",") if n.strip()
+    ]
+    state = load_state()
+    now = now_utc()
+    today = now.strftime("%Y-%m-%d")
+    last_run = dt.datetime.fromisoformat(state["last_run"]) if state.get("last_run") else None
+
+    candidates: list[dict] = []
+    dropped: list[dict] = []
+    health: list[dict] = []
+    samples: dict[str, str] = {}
+
+    def add_company(item: dict, source_name: str, backfill: bool) -> str:
+        """File one company. Returns "kept", "dropped" or "repeat" (same company, same source, seen before)."""
+        key = company_key(item["title"])
+        keep, why = triage_company(item, filters)
+        if not keep:
+            dropped.append({"source": source_name, "title": item["title"], "why": why, "link": item["url"]})
+            return "dropped"
+        known = state["companies"].get(key)
+        signal = {"source": source_name, "signal": item["signal"], "date": item["date"] or today, "url": item["url"]}
+        if known:
+            if any(s["source"] == source_name for s in known["signals"]):
+                return "repeat"
+            known["signals"].append(signal)
+            repeat = "yes: also " + "; ".join(f"{s['source']} ({s['signal']})" for s in known["signals"][:-1])
+        else:
+            state["companies"][key] = {"name": item["title"], "first_seen": today, "signals": [signal]}
+            repeat = ""
+        candidates.append(
+            {
+                "date_found": today, "bucket": "Unjudged", "company": item["title"],
+                "what_it_does": item["summary"], "source": source_name, "signal": item["signal"],
+                "signal_date": item["date"], "link": item["url"], "website": item["website"],
+                "provider_mentioned": "", "reason": "", "headline": "", "kind": "company",
+                "backfill": "yes" if backfill else "", "repeat_signal": repeat,
+                "_summary": item["summary"],
+            }
+        )
+        return "kept"
+
+    for src in sources:
+        if src.get("enabled") is False or (only and src["name"] != only):
+            continue
+        name, stype = src["name"], src["type"]
+        first_time = name not in state["sources"]
+        if first_time or last_run is None:
+            since = now - dt.timedelta(days=FIRST_RUN_DAYS.get(stype, 3))
+        else:
+            since = last_run - dt.timedelta(hours=6)  # small overlap so nothing falls in a gap
+        row = {"source": name, "priority": src.get("priority", ""), "status": "OK", "fetched": 0, "new": 0, "kept": 0, "note": ""}
+        try:
+            items, note = COLLECTORS[stype](src, since, filters)
+            row["fetched"], row["note"] = len(items), note
+        except FetchError as exc:
+            row["status"], row["note"] = "FAILED", str(exc)
+            if exc.sample:
+                samples[name] = exc.sample
+            health.append(row)
+            continue
+        except Exception as exc:  # one broken source must never stop the others
+            row["status"], row["note"] = "FAILED", f"{type(exc).__name__}: {exc}"
+            samples[name] = traceback.format_exc()[-1500:]
+            health.append(row)
+            continue
+
+        # A page being watched for the first time only sets the baseline: every
+        # link on it is old news, so nothing is reported until something new appears.
+        baseline_only = first_time and stype == "page_watch"
+        backfill = first_time and stype in ("directory", "yc")
+
+        for item in items:
+            if item["kind"] == "article":
+                key = url_key(item["url"])
+                if not key or key in state["articles"]:
+                    continue
+                state["articles"][key] = today
+                row["new"] += 1
+                if baseline_only:
+                    continue
+                keep, why = triage_article(item, src, filters)
+                if not keep:
+                    dropped.append({"source": name, "title": item["title"], "why": why, "link": item["url"]})
+                    continue
+                mention = has_word(item["title"], filters.get("competitor_mentions", []))
+                candidates.append(
+                    {
+                        "date_found": today, "bucket": "Unjudged", "company": "", "what_it_does": "",
+                        "source": name, "signal": item["signal"] or why, "signal_date": item["date"],
+                        "link": item["url"], "website": "", "provider_mentioned": mention, "reason": "",
+                        "headline": item["title"], "kind": "article", "backfill": "", "repeat_signal": "",
+                        "_summary": item["summary"],
+                    }
+                )
+                row["kept"] += 1
+            else:
+                outcome = add_company(item, name, backfill)
+                row["new"] += outcome == "kept"
+                row["kept"] += outcome == "kept"
+        if baseline_only:
+            row["note"] += "; first visit, baseline recorded"
+        elif row["fetched"] and not row["new"]:
+            row["status"] = "OK (nothing new)"
+        state["sources"][name] = {"last_ok": today}
+        health.append(row)
+
+    # Companies Will added by hand in the sheet's Intake tab are judged like any other.
+    sheet, sheet_note = None, "skipped (no Google Sheet connected yet), results are in the out folder only"
+    if not only:
+        try:
+            sheet = sheets.connect()
+            if sheet and not dry_run:
+                intake = sheet.read_intake(today)
+                kept = sum(add_company(item, item["source"], False) == "kept" for item in intake)
+                if intake:
+                    health.append({"source": "Intake tab", "priority": "", "status": "OK", "fetched": len(intake), "new": len(intake), "kept": kept, "note": ""})
+        except Exception as exc:  # the sheet is a display; a problem there must not lose the run
+            sheet, sheet_note = None, f"FAILED to open the sheet: {type(exc).__name__}: {exc}"
+
+    judged_note = judge.judge_candidates(candidates, ROOT / "config")
+
+    if not dry_run:
+        state["last_run"] = now.isoformat(timespec="seconds")
+        save_state(state)
+        if sheet:
+            try:
+                sheet_note, feedback = sheet.sync(candidates, today)
+                if feedback:
+                    with (ROOT / "config" / "rubric_feedback.md").open("a") as f:
+                        f.write("\n".join(feedback) + "\n")
+            except Exception as exc:
+                sheet_note = f"FAILED to update the sheet: {type(exc).__name__}: {exc}"
+        write_outputs(candidates, dropped, health, samples, today, f"{judged_note}\nSheet: {sheet_note}")
+    print_summary(candidates, health, f"{judged_note}. Sheet: {sheet_note}")
+    return 0
+
+
+# ----------------------------------------------------------------------- outputs
+def write_outputs(candidates, dropped, health, samples, today, judged_note) -> None:
+    OUT.mkdir(exist_ok=True)
+    rows = [{c: r.get(c, "") for c in COLUMNS} for r in candidates]
+
+    with (OUT / "candidates_latest.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+
+    all_file = OUT / "candidates_all.csv"
+    is_new = not all_file.exists()
+    with all_file.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        if is_new:
+            w.writeheader()
+        w.writerows(rows)
+
+    with (OUT / "dropped_latest.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["source", "title", "why", "link"])
+        w.writeheader()
+        w.writerows(dropped)
+
+    ok = sum(1 for h in health if h["status"].startswith("OK"))
+    lines = [
+        f"# Source health, {today}",
+        "",
+        f"{ok} of {len(health)} sources answered. {len(candidates)} candidates kept, {len(dropped)} dropped by the word filters.",
+        *("Judging: " + judged_note).split("\n"),
+        "",
+        "| Source | Priority | Status | Fetched | New | Kept | Note |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for h in sorted(health, key=lambda h: (h["status"].startswith("OK"), h["priority"], h["source"])):
+        note = str(h["note"]).replace("|", "/")
+        lines.append(f"| {h['source']} | {h['priority']} | {h['status']} | {h['fetched']} | {h['new']} | {h['kept']} | {note} |")
+    (OUT / "health.md").write_text("\n".join(lines) + "\n")
+
+    sample_dir = OUT / "samples"
+    sample_dir.mkdir(exist_ok=True)
+    for old in sample_dir.glob("*.txt"):
+        old.unlink()
+    for name, text in samples.items():
+        (sample_dir / (re.sub(r"[^A-Za-z0-9]+", "_", name) + ".txt")).write_text(text)
+
+
+def print_summary(candidates, health, judged_note) -> None:
+    print(f"\n{'Source':<34}{'Status':<20}{'Fetched':>8}{'New':>6}{'Kept':>6}  Note")
+    for h in health:
+        print(f"{h['source'][:33]:<34}{h['status'][:19]:<20}{h['fetched']:>8}{h['new']:>6}{h['kept']:>6}  {str(h['note'])[:90]}")
+    failed = [h["source"] for h in health if h["status"] == "FAILED"]
+    print(f"\n{len(candidates)} candidates. Judging: {judged_note}")
+    if failed:
+        print("FAILED: " + ", ".join(failed))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    sys.exit(run(args.only, args.dry_run))

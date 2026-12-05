@@ -1,0 +1,157 @@
+# Plain-word filters used before any AI judging. Edit freely.
+
+# An article is kept only if it mentions at least one TOPIC word
+# and at least one EVENT word (in the headline or summary).
+topic_words:
+  - wallet
+  - stablecoin
+  - custody
+  - custodial
+  - embedded
+  - onchain
+  - on-chain
+  - tokeniz
+  - crypto
+  - digital asset
+  - blockchain
+  - web3
+  - defi
+  - key management
+  - mpc
+  - agentic
+  - ai agent
+  - agent payment
+  - rwa
+  - real-world asset
+  - remittance
+  - cross-border
+  - neobank
+  - payroll
+  - treasury
+  - usdc
+  - usdt
+
+event_words:
+  - raise
+  - raised
+  - raises
+  - funding
+  - seed
+  - series a
+  - series b
+  - pre-seed
+  - backed
+  - launch
+  - launches
+  - launched
+  - unveil
+  - debut
+  - rolls out
+  - roll out
+  - introduces
+  - announces
+  - partners
+  - partnership
+  - integrates
+  - integration
+  - cohort
+  - accelerator
+  - demo day
+  - licence
+  - license
+  - approval
+  - goes live
+  - mainnet
+
+# Competitors and other wallet / key providers. A company with one of these
+# names is never a lead. An article that names one is tagged, so we can see
+# who has already chosen a provider.
+competitors:
+  - turnkey
+  - fireblocks
+  - privy
+  - bitgo
+  - copper
+  - dynamic
+  - magic labs
+  - web3auth
+  - fordefi
+  - dfns
+  - crossmint
+  - para
+  - capsule
+  - anchorage
+  - utila
+  - cubist
+  - portal
+  - openfort
+  - thirdweb
+  - coinbase
+  - circle
+  - ledger
+  - metamask
+  - phantom
+  - safe
+  - blockdaemon
+  - mpcvault
+  - blockradar
+  - zerohash
+  - zero hash
+
+# Names distinctive enough to look for inside article headlines. (Words like
+# "Safe", "Para" or "Circle" are left out here because they match ordinary text.)
+competitor_mentions:
+  - turnkey
+  - fireblocks
+  - privy
+  - bitgo
+  - web3auth
+  - fordefi
+  - dfns
+  - crossmint
+  - anchorage
+  - utila
+  - openfort
+  - thirdweb
+  - metamask
+  - blockdaemon
+  - coinbase
+
+# Existing customers and partners, so they are never listed as leads.
+# Left empty while this repository is public. The names are read from the
+# KNOWN_CUSTOMERS secret instead (comma-separated), so they stay private.
+known_customers: []
+
+# Funding sources: only rounds at these stages are kept.
+early_rounds:
+  - pre-seed
+  - pre seed
+  - seed
+  - angel
+  - series a
+  - strategic
+  - undisclosed
+  - ""
+
+# SEC Form D: industry groups worth keeping (the form's own categories).
+sec_industry_groups:
+  - Other Technology
+  - Other Banking and Financial Services
+  - Commercial Banking
+  - Computers
+
+# Y Combinator: a company is kept if its industry or tags contain one of these.
+yc_words:
+  - fintech
+  - crypto
+  - web3
+  - payments
+  - banking
+  - stablecoin
+  - defi
+  - blockchain
+  - neobank
+  - remittance
+  - payroll
+  - treasury
+  - trading

@@ -1,0 +1,189 @@
+# Every source the daily run reads. One entry per source.
+#   type: rss | defillama | yc | sec_form_d | directory | page_watch
+#   priority: P0 | P1 | P2 (same ranking as the Lead Sources Registry sheet)
+#   enabled: false keeps a source listed but skipped
+# Addresses marked "unconfirmed" are best guesses; out/health.md shows after each
+# run which ones answered, so fix the address here when one is reported FAILED.
+
+sources:
+  # ---------- Funding ----------
+  - name: DefiLlama Raises
+    type: defillama
+    url: https://api.llama.fi/raises
+    segment: crypto
+    priority: P0
+
+  - name: SEC Form D filings
+    type: sec_form_d
+    segment: both
+    priority: P0
+
+  # ---------- Cohorts ----------
+  - name: Y Combinator directory
+    type: yc
+    url: https://yc-oss.github.io/api/companies/all.json
+    segment: both
+    priority: P0
+
+  # ---------- Ecosystem directories ----------
+  - name: Circle Alliance Directory
+    type: directory
+    url: https://partners.circle.com/?page={page}
+    max_pages: 60
+    segment: both
+    priority: P0
+
+  # ---------- Crypto news ----------
+  - name: CoinDesk
+    type: rss
+    url: https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml
+    segment: crypto
+    priority: P0
+  - name: Cointelegraph
+    type: rss
+    url: https://cointelegraph.com/rss
+    segment: crypto
+    priority: P0
+  - name: Cointelegraph stablecoin
+    type: rss
+    url: https://cointelegraph.com/rss/tag/stablecoin
+    segment: crypto
+    priority: P0
+  - name: Cointelegraph business
+    type: rss
+    url: https://cointelegraph.com/rss/tag/business
+    segment: crypto
+    priority: P0
+  - name: The Block
+    type: rss
+    url: https://www.theblock.co/rss.xml
+    segment: crypto
+    priority: P0
+  - name: Decrypt            # unconfirmed
+    type: rss
+    url: https://decrypt.co/feed
+    segment: crypto
+    priority: P0
+  - name: DL News            # unconfirmed
+    type: rss
+    url: https://www.dlnews.com/arc/outboundfeeds/rss/
+    segment: crypto
+    priority: P0
+
+  # ---------- Fintech news ----------
+  - name: Finextra           # unconfirmed
+    type: rss
+    url: https://www.finextra.com/rss/headlines.aspx
+    segment: fintech
+    priority: P0
+  - name: Fintech Futures    # unconfirmed
+    type: rss
+    url: https://www.fintechfutures.com/rss.xml
+    segment: fintech
+    priority: P0
+  - name: TechCrunch fintech # unconfirmed
+    type: rss
+    url: https://techcrunch.com/category/fintech/feed/
+    segment: both
+    priority: P0
+  - name: TechCrunch venture # unconfirmed
+    type: rss
+    url: https://techcrunch.com/category/venture/feed/
+    segment: both
+    priority: P0
+  - name: This Week in Fintech   # unconfirmed
+    type: rss
+    url: https://thisweekinfintech.com/rss/
+    segment: fintech
+    priority: P0
+
+  # ---------- P1 feeds (all unconfirmed) ----------
+  - name: FinTech Global
+    type: rss
+    url: https://fintech.global/feed/
+    segment: fintech
+    priority: P1
+  - name: Connecting the Dots in Fintech
+    type: rss
+    url: https://marcelvanoost.substack.com/feed
+    segment: fintech
+    priority: P1
+  - name: FinSMEs
+    type: rss
+    url: https://www.finsmes.com/feed
+    segment: both
+    priority: P1
+  - name: Finovate blog
+    type: rss
+    url: https://finovate.com/feed/
+    segment: fintech
+    priority: P1
+  - name: PYMNTS
+    type: rss
+    url: https://www.pymnts.com/feed/
+    segment: fintech
+    priority: P1
+  - name: Payments Dive
+    type: rss
+    url: https://www.paymentsdive.com/feeds/news/
+    segment: fintech
+    priority: P1
+  - name: Tearsheet
+    type: rss
+    url: https://tearsheet.co/feed/
+    segment: fintech
+    priority: P1
+  - name: The Paypers
+    type: rss
+    url: https://thepaypers.com/rss
+    segment: fintech
+    priority: P1
+  - name: Sifted
+    type: rss
+    url: https://sifted.eu/feed
+    segment: fintech
+    priority: P1
+  - name: GlobeNewswire stablecoin
+    type: rss
+    url: https://www.globenewswire.com/RssFeed/keyword/stablecoin
+    segment: both
+    priority: P1
+  - name: Colosseum blog
+    type: rss
+    url: https://blog.colosseum.com/rss/
+    segment: crypto
+    priority: P1
+    cohort_source: true
+
+  # ---------- Cohort announcement pages (all unconfirmed) ----------
+  # page_watch remembers the links on a page and reports any link that is new.
+  - name: a16z CSX
+    type: page_watch
+    url: https://a16zcrypto.com/accelerator/
+    segment: crypto
+    priority: P1
+    cohort_source: true
+  - name: a16z Speedrun
+    type: page_watch
+    url: https://speedrun.a16z.com/
+    segment: both
+    priority: P1
+    cohort_source: true
+  - name: Alliance
+    type: page_watch
+    url: https://alliance.xyz/
+    segment: crypto
+    priority: P1
+    cohort_source: true
+  - name: Base blog
+    type: page_watch
+    url: https://blog.base.org/
+    segment: crypto
+    priority: P1
+    cohort_source: true
+  - name: Mastercard Start Path
+    type: page_watch
+    url: https://www.mastercard.com/us/en/innovation/partner-with-us/start-path.html
+    segment: both
+    priority: P1
+    cohort_source: true
