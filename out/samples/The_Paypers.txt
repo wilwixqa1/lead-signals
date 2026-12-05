@@ -30,4 +30,4 @@
 .dark {
   --color-primary-DEFAULT: var(--color-primary-400);
 }
-</style><title>The Paypers</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://consent.cookiebot.com"><link rel="preconnect" href="https://securepubads.g.doubleclick.net"><script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="4d02891b-5609-433b-8e4d-27d6a9fded96" type="text/javascript"></script><link rel="stylesheet" href="htt
+</style><title>404 - Not Found | Nuxt</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://consent.cookiebot.com"><link rel="preconnect" href="https://securepubads.g.doubleclick.net"><script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="4d02891b-5609-433b-8e4d-27d6a9fded96" type="text/javascript"></script><link rel="stylesheet

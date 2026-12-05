@@ -1,0 +1,2641 @@
+{
+ "articles": {
+  "https://a16zcrypto.com/posts/article/ai-writing-hallmarks-for-founders": "2026-12-05",
+  "https://a16zcrypto.com/posts/article/building-networks-for-agents": "2026-12-05",
+  "https://a16zcrypto.com/posts/article/enterprises-need-more-than-payments": "2026-12-05",
+  "https://a16zcrypto.com/posts/article/financial-integrity-framework-permissionless-networks": "2026-12-05",
+  "https://a16zcrypto.com/posts/article/rethinking-kyc": "2026-12-05",
+  "https://alliance.xyz/essays/before-it-was-obvious": "2026-12-05",
+  "https://alliance.xyz/essays/unlikely-allies": "2026-12-05",
+  "https://alliance.xyz/essays/yamanaka-factors": "2026-12-05",
+  "https://blog.base.org/blog/1-step-crypto-payments": "2026-12-05",
+  "https://blog.base.org/blog/2026-mission-vision-and-strategy": "2026-12-05",
+  "https://blog.base.org/blog/a-new-day-one": "2026-12-05",
+  "https://blog.base.org/blog/accelerating-base-with-flashblocks": "2026-12-05",
+  "https://blog.base.org/blog/achieving-more-blob-space-in-2025": "2026-12-05",
+  "https://blog.base.org/blog/advancing-ethereum-interoperability-with-rrc-7755": "2026-12-05",
+  "https://blog.base.org/blog/announcing-the-onchain-summer-buildathon-winners": "2026-12-05",
+  "https://blog.base.org/blog/b20-tokenized-stocks-on-base": "2026-12-05",
+  "https://blog.base.org/blog/base-2025-mission-vision-and-strategy": "2026-12-05",
+  "https://blog.base.org/blog/base-account-sdk": "2026-12-05",
+  "https://blog.base.org/blog/base-app-prefetching-at-scale": "2026-12-05",
+  "https://blog.base.org/blog/base-batches-004-cohort": "2026-12-05",
+  "https://blog.base.org/blog/base-beat-debut-edition-newsletter-1": "2026-12-05",
+  "https://blog.base.org/blog/base-beat-newsletter-2": "2026-12-05",
+  "https://blog.base.org/blog/base-beat-newsletter-3": "2026-12-05",
+  "https://blog.base.org/blog/base-ecosystem-fund-announces-first-six-investments": "2026-12-05",
+  "https://blog.base.org/blog/base-has-reached-stage-1-decentralization": "2026-12-05",
+  "https://blog.base.org/blog/base-is-bringing-art-week-onchain": "2026-12-05",
+  "https://blog.base.org/blog/base-is-making-it-easier-to-get-your-money-onchain-with-new-global-onramp-and-offramps": "2026-12-05",
+  "https://blog.base.org/blog/base-is-meeting-builders-around-the-world": "2026-12-05",
+  "https://blog.base.org/blog/base-is-open-for-everyone": "2026-12-05",
+  "https://blog.base.org/blog/base-mainnet-092124-incident-postmortem": "2026-12-05",
+  "https://blog.base.org/blog/base-mainnet-is-open-for-builders": "2026-12-05",
+  "https://blog.base.org/blog/base-mainnet-sep-5th-incident-postmortem": "2026-12-05",
+  "https://blog.base.org/blog/base-mcp": "2026-12-05",
+  "https://blog.base.org/blog/base-meetups-go-open-source": "2026-12-05",
+  "https://blog.base.org/blog/base-solana-bridge": "2026-12-05",
+  "https://blog.base.org/blog/base-sponsored-solady-audit": "2026-12-05",
+  "https://blog.base.org/blog/base-verify": "2026-12-05",
+  "https://blog.base.org/blog/baseapp": "2026-12-05",
+  "https://blog.base.org/blog/basenames-ensip-19": "2026-12-05",
+  "https://blog.base.org/blog/bases-2024-mission-strategy-and-roadmap": "2026-12-05",
+  "https://blog.base.org/blog/bases-commitment-to-decentralization-with-the-superchain": "2026-12-05",
+  "https://blog.base.org/blog/bases-security-first-approach": "2026-12-05",
+  "https://blog.base.org/blog/benchmarking-zkp-systems": "2026-12-05",
+  "https://blog.base.org/blog/bridging-assets-to-base": "2026-12-05",
+  "https://blog.base.org/blog/build-your-onchain-identity-with-basenames": "2026-12-05",
+  "https://blog.base.org/blog/builder-codes-and-erc-8021-fixing-onchain-attribution": "2026-12-05",
+  "https://blog.base.org/blog/building-for-the-long-term-making-base-faster-simpler-and-more-powerful": "2026-12-05",
+  "https://blog.base.org/blog/cobalt": "2026-12-05",
+  "https://blog.base.org/blog/commerce-payments-protocol": "2026-12-05",
+  "https://blog.base.org/blog/contributing-to-the-scalability-of-base-and-the-op-stack-a-technical-deep-dive": "2026-12-05",
+  "https://blog.base.org/blog/decentralizing-base-with-the-op-stack-and-optimism": "2026-12-05",
+  "https://blog.base.org/blog/demystifying-mtcannon": "2026-12-05",
+  "https://blog.base.org/blog/denim": "2026-12-05",
+  "https://blog.base.org/blog/earn-a-commemorative-nft-with-the-base-builder-quest": "2026-12-05",
+  "https://blog.base.org/blog/embracing-optimism-with-pessimism": "2026-12-05",
+  "https://blog.base.org/blog/engineering-the-base-solana-bridge": "2026-12-05",
+  "https://blog.base.org/blog/evolving-coinbase-wallet-to-bring-the-world-onchain": "2026-12-05",
+  "https://blog.base.org/blog/expanding-global-access-to-crypto-with-onboard": "2026-12-05",
+  "https://blog.base.org/blog/exploring-the-keystore": "2026-12-05",
+  "https://blog.base.org/blog/fault-proofs-are-now-live-on-base-mainnet": "2026-12-05",
+  "https://blog.base.org/blog/flashblocks-deep-dive": "2026-12-05",
+  "https://blog.base.org/blog/free-security-reviews": "2026-12-05",
+  "https://blog.base.org/blog/get-onchain-with-base-ethdenver": "2026-12-05",
+  "https://blog.base.org/blog/getting-started-with-farcaster-frames-on-base": "2026-12-05",
+  "https://blog.base.org/blog/glamsterdam-proposals": "2026-12-05",
+  "https://blog.base.org/blog/goerli-to-sepolia-base-goerli-sunset": "2026-12-05",
+  "https://blog.base.org/blog/goerli-to-sepolia-evolving-bases-testnet-infrastructure": "2026-12-05",
+  "https://blog.base.org/blog/goerli-to-sepolia-important-dates-and-information": "2026-12-05",
+  "https://blog.base.org/blog/how-base-is-driving-down-fees-across-the-board-with-eip-4844": "2026-12-05",
+  "https://blog.base.org/blog/how-base-is-making-smart-wallets-the-default": "2026-12-05",
+  "https://blog.base.org/blog/how-were-monitoring-fault-proofs-on-base": "2026-12-05",
+  "https://blog.base.org/blog/introducing-base-azul": "2026-12-05",
+  "https://blog.base.org/blog/introducing-base-batches-003-2": "2026-12-05",
+  "https://blog.base.org/blog/introducing-base-batches-004": "2026-12-05",
+  "https://blog.base.org/blog/introducing-base-beryl": "2026-12-05",
+  "https://blog.base.org/blog/introducing-base-camp-learn-smart-contract-development-at-your-own-pace": "2026-12-05",
+  "https://blog.base.org/blog/introducing-basecamp-001-onchain-offgrid": "2026-12-05",
+  "https://blog.base.org/blog/introducing-free-onchain-monitoring-for-base-builders": "2026-12-05",
+  "https://blog.base.org/blog/introducing-onchaintestkit": "2026-12-05",
+  "https://blog.base.org/blog/introducing-the-onchain-content-network": "2026-12-05",
+  "https://blog.base.org/blog/its-onchain-summer-and-base-is-open-for-bridging": "2026-12-05",
+  "https://blog.base.org/blog/join-base-bootcamp-and-learn-to-build-onchain": "2026-12-05",
+  "https://blog.base.org/blog/join-the-onchain-summer-buildathon": "2026-12-05",
+  "https://blog.base.org/blog/jpmorgan-is-moving-onchain-on-base": "2026-12-05",
+  "https://blog.base.org/blog/making-aws-nitro-validation-feasible-onchain": "2026-12-05",
+  "https://blog.base.org/blog/meet-base": "2026-12-05",
+  "https://blog.base.org/blog/multiproofs-on-base": "2026-12-05",
+  "https://blog.base.org/blog/native-account-abstraction": "2026-12-05",
+  "https://blog.base.org/blog/next-chapter-for-base-chain-1": "2026-12-05",
+  "https://blog.base.org/blog/onchain-summer-highlights": "2026-12-05",
+  "https://blog.base.org/blog/onchain-summer-ii-is-coming": "2026-12-05",
+  "https://blog.base.org/blog/open-sourcing-bases-contracts-and-frontend": "2026-12-05",
+  "https://blog.base.org/blog/open-sourcing-op-viem-and-op-wagmi": "2026-12-05",
+  "https://blog.base.org/blog/path-to-base-mainnet": "2026-12-05",
+  "https://blog.base.org/blog/post-quantum-roadmap": "2026-12-05",
+  "https://blog.base.org/blog/postmortem-june-25th-block-production-outage": "2026-12-05",
+  "https://blog.base.org/blog/reflections-from-base-around-the-world": "2026-12-05",
+  "https://blog.base.org/blog/request-for-builders": "2026-12-05",
+  "https://blog.base.org/blog/request-for-builders-1": "2026-12-05",
+  "https://blog.base.org/blog/request-for-builders-tokenized-stocks": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-accelerating-decentralization": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-doubling-capacity-in-30-days": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-in-2025": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-looking-towards-the-upcoming-pectra-upgrade": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-reaching-50-mgas-in-q2": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-sustain-10x-growth": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-with-benchmarking": "2026-12-05",
+  "https://blog.base.org/blog/scaling-base-with-reth": "2026-12-05",
+  "https://blog.base.org/blog/scaling-with-base-appchains": "2026-12-05",
+  "https://blog.base.org/blog/secured-in-layers": "2026-12-05",
+  "https://blog.base.org/blog/securing-eip-7702-upgrades": "2026-12-05",
+  "https://blog.base.org/blog/stage-1-decentralization-is-coming-to-base": "2026-12-05",
+  "https://blog.base.org/blog/subaccounts": "2026-12-05",
+  "https://blog.base.org/blog/summer-never-ends": "2026-12-05",
+  "https://blog.base.org/blog/the-agentic-economy-is-here": "2026-12-05",
+  "https://blog.base.org/blog/the-base-guide-to-governance-proposals": "2026-12-05",
+  "https://blog.base.org/blog/the-state-of-base-at-basecamp-2025": "2026-12-05",
+  "https://blog.base.org/blog/tokenized-stocks": "2026-12-05",
+  "https://blog.base.org/blog/weekly-update-2026-11-20": "2026-12-05",
+  "https://blog.base.org/blog/y-combinator-request-for-onchain-startups": "2026-12-05",
+  "https://blog.base.org/customers/aave": "2026-12-05",
+  "https://blog.base.org/customers/bankr": "2026-12-05",
+  "https://blog.base.org/customers/bitwise": "2026-12-05",
+  "https://blog.base.org/customers/centrifuge": "2026-12-05",
+  "https://blog.base.org/customers/ethos": "2026-12-05",
+  "https://blog.base.org/customers/exa": "2026-12-05",
+  "https://blog.base.org/customers/shopify": "2026-12-05",
+  "https://blog.base.org/customers/spiko": "2026-12-05",
+  "https://blog.base.org/customers/tuyo": "2026-12-05",
+  "https://blog.base.org/customers/wintermute": "2026-12-05",
+  "https://blog.base.org/stocks": "2026-12-05",
+  "https://blog.colosseum.com/post-quantum-lean-agave-4-5-pyth-individuals": "2026-12-05",
+  "https://cointelegraph.com/interview/memecoins-had-to-walk-so-tokenized-rwas-could-run-solana-exec": "2026-12-05",
+  "https://cointelegraph.com/magazine/metaplanet-expands-to-us-and-plunges-15-nvidias-chinese-chips-asia-express": "2026-12-05",
+  "https://cointelegraph.com/markets/bitcoin-bounces-50k-analyst-lays-out-key-support-levels": "2026-12-05",
+  "https://cointelegraph.com/markets/bitcoin-defends-50k-stocks-us-jobs-miss-nvidia-woes": "2026-12-05",
+  "https://cointelegraph.com/markets/bitcoin-price-developers-pledge-january-quantum-proposals": "2026-12-05",
+  "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords": "2026-12-05",
+  "https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses": "2026-12-05",
+  "https://cointelegraph.com/news/blackrock-l2-fee-sharing-improve-ether-value-accrual": "2026-12-05",
+  "https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules": "2026-12-05",
+  "https://cointelegraph.com/news/coinbase-declares-code-red-speed-up-quantum-security-upgrades": "2026-12-05",
+  "https://cointelegraph.com/news/crypto-stocks-plunge-cybersecurity-shares-rally-ai-security-fears": "2026-12-05",
+  "https://cointelegraph.com/news/espresso-clocks-average-quantum-resistant-bitcoin-test": "2026-12-05",
+  "https://cointelegraph.com/news/ethereums-next-post-quantum-test-validators-clock": "2026-12-05",
+  "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution": "2026-12-05",
+  "https://cointelegraph.com/news/gemini-weighs-shift-cloudflare-quantum-security-controversy": "2026-12-05",
+  "https://cointelegraph.com/news/hardware-wallet-implants-source-mark-karpeles": "2026-12-05",
+  "https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027": "2026-12-05",
+  "https://cointelegraph.com/news/metaplanet-withdraws-bitcoin-accumulation-target-btc-sales": "2026-12-05",
+  "https://cointelegraph.com/news/nvidia-ceo-tells-senate-companys-chips-smuggled-china": "2026-12-05",
+  "https://cointelegraph.com/news/occ-trump-usd1-world-liberty-scrutiny": "2026-12-05",
+  "https://cointelegraph.com/news/satoshi-era-bitcoin-awakenings-hit-23k-btc-cryptographic-war-mode": "2026-12-05",
+  "https://cointelegraph.com/news/sky-co-founder-steps-down-foundation-director-liquidity-crisis": "2026-12-05",
+  "https://cointelegraph.com/news/strk-jumps-starknet-quantum-resistant-l1-nikita-bier": "2026-12-05",
+  "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business": "2026-12-05",
+  "https://cointelegraph.com/news/trump-media-reveals-bitcoin-backed-loan-terms-as-btc-plunges-12": "2026-12-05",
+  "https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs": "2026-12-05",
+  "https://cointelegraph.com/news/upbit-parent-cofounder-tenders-resignation-regulatory-hurdles": "2026-12-05",
+  "https://cointelegraph.com/news/us-economy-loses-6000-jobs-november-fed-rate-decision": "2026-12-05",
+  "https://cointelegraph.com/news/what-happened-in-crypto-today": "2026-12-05",
+  "https://cointelegraph.com/news/who-gets-paid-when-stablecoins-reach-jamaica": "2026-12-05",
+  "https://cointelegraph.com/news/why-coinbase-stablecoin-rewards-case-fed": "2026-12-05",
+  "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock": "2026-12-05",
+  "https://decrypt.co/384023/polygon-cross-border-payments-stack-coinbase-base": "2026-12-05",
+  "https://decrypt.co/384406/occ-to-look-into-world-libertys-usd1-depeg-comptroller-tells-congress": "2026-12-05",
+  "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams": "2026-12-05",
+  "https://decrypt.co/384414/morning-minute-amazon-and-google-release-open-sourced-frontier-ai-on-the-same-day": "2026-12-05",
+  "https://decrypt.co/384417/why-gta-6s-unofficial-pc-ports-only-run-well-on-high-end-machines": "2026-12-05",
+  "https://decrypt.co/384419/bitcoin-price-slips-extreme-fear-persists-fed-rate-hike-looms": "2026-12-05",
+  "https://decrypt.co/384432/binance-sends-court-orders-hackers-using-bitcoin-dust": "2026-12-05",
+  "https://decrypt.co/384439/clock-ticking-trump-sec-picks-cement-crypto-rules": "2026-12-05",
+  "https://decrypt.co/384441/bernie-sanders-ai-national-emergency-demands-ban-superintelligence": "2026-12-05",
+  "https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai": "2026-12-05",
+  "https://decrypt.co/384446/record-bitcoin-etf-exodus-isnt-entirely-what-it-looks-like-analysts": "2026-12-05",
+  "https://decrypt.co/384448/openai-gpt-6-2-astra-cracked-uk-toughest-hacking-test": "2026-12-05",
+  "https://decrypt.co/384450/nsa-urges-post-quantum-cryptography-ai-discoveries": "2026-12-05",
+  "https://decrypt.co/384452/you-did-this-to-yourself-four-brits-charged-over-la-area-crypto-kidnapping": "2026-12-05",
+  "https://decrypt.co/384455/bitcoin-plunges-double-digits-as-big-tech-urges-switch-to-post-quantum-cryptography": "2026-12-05",
+  "https://decrypt.co/384463/algorand-rallies-double-digits-as-fears-of-ai-threat-to-encryption-rattle-crypto": "2026-12-05",
+  "https://decrypt.co/384466/vitalik-buterin-criticizes-vagueposting-over-ai-threats-to-cryptography": "2026-12-05",
+  "https://decrypt.co/384468/morning-minute-bitcoin-plummets-as-the-nsa-warns-post-quantum-crypto-needed-now": "2026-12-05",
+  "https://decrypt.co/384472/apecoin-drops-to-record-low-after-apechain-exploit-conjures-268m-ape": "2026-12-05",
+  "https://decrypt.co/384485/this-week-crypto-remembered-what-its-name-means": "2026-12-05",
+  "https://decrypt.co/384492/bitcoin-price-crashes-two-year-low-ai-quantum-fears": "2026-12-05",
+  "https://decrypt.co/384507/satoshi-era-bitcoin-stirs-oldest-ever-dormant-coins-move": "2026-12-05",
+  "https://decrypt.co/384526/elon-musk-bitcoin-safe-for-now-what-does-that-mean-exactly": "2026-12-05",
+  "https://decrypt.co/384534/zcash-pumps-bitcoin-crashes-quantum-safe-upgrade": "2026-12-05",
+  "https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum": "2026-12-05",
+  "https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption": "2026-12-05",
+  "https://decrypt.co/384542/what-was-the-first-clue-sherlock-senators-grill-jensen-huang-over-china-chips": "2026-12-05",
+  "https://decrypt.co/384545/metaplanet-could-sell-15-of-its-bitcoin-ditches-100000-btc-target": "2026-12-05",
+  "https://decrypt.co/384548/morning-minute-bitcoin-core-developers-promise-quantum-proposals-by-end-of-january": "2026-12-05",
+  "https://decrypt.co/384551/standard-chartered-halves-long-term-bitcoin-forecasts-over-ai-quantum-risks": "2026-12-05",
+  "https://decrypt.co/384555/google-block-elliptic-curve-cryptography-what-means-bitcoin": "2026-12-05",
+  "https://decrypt.co/384571/mark-cuban-bearish-bitcoin-holds-millions-just-in-case": "2026-12-05",
+  "https://decrypt.co/384573/elon-muskbitcoin-faces-no-immediate-risk-ai-crypto-security-fears": "2026-12-05",
+  "https://decrypt.co/384578/bitcoin-price-crashes-below-50k-crypto-fear-hits-record-low": "2026-12-05",
+  "https://decrypt.co/384602/cathie-woods-ark-buys-37-million-crypto-stocks-bitcoin-etf": "2026-12-05",
+  "https://decrypt.co/384615/cftc-draws-line-sports-betting-contracts-prediction-market-rule": "2026-12-05",
+  "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation": "2026-12-05",
+  "https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security": "2026-12-05",
+  "https://finovate.com/3-top-takeaways-from-the-ecbs-progress-report-on-the-digital-euro": "2026-12-05",
+  "https://finovate.com/finalytics-ai-brings-real-time-personalization-to-americu-credit-union": "2026-12-05",
+  "https://finovate.com/finovate-global-argentina-fighting-fraud-raising-capital-and-entering-new-markets": "2026-12-05",
+  "https://finovate.com/from-experimentation-to-execution-keybanks-approach-to-scaling-ai": "2026-12-05",
+  "https://finovate.com/mbank-pilots-mobile-app-featuring-financial-compass-and-ai-powered-assistant": "2026-12-05",
+  "https://finovate.com/pocketnest-teams-up-with-nymbus-to-embed-financial-wellness-into-digital-banking": "2026-12-05",
+  "https://finovate.com/stripe-brings-stablecoin-spending-to-everyday-commerce": "2026-12-05",
+  "https://finovate.com/thunes-to-acquire-januar-to-expand-stablecoin-capabilities": "2026-12-05",
+  "https://fintech.global/2026/12/04/aiprise-and-taskus-pair-ai-agents-with-human-compliance": "2026-12-05",
+  "https://fintech.global/2026/12/04/build-vs-buy-why-compliance-tech-strategy-is-being-rewritten": "2026-12-05",
+  "https://fintech.global/2026/12/04/cyrebro-ai-lands-25m-to-arm-msps-with-an-agentic-soc": "2026-12-05",
+  "https://fintech.global/2026/12/04/mint-security-raises-35m-as-ai-agents-go-off-script": "2026-12-05",
+  "https://fintech.global/2026/12/04/ofcoms-scam-ad-crackdown-shifts-burden-onto-advertisers": "2026-12-05",
+  "https://fintech.global/2026/12/04/regeds-eddie-aims-to-keep-humans-in-charge-of-ai-compliance": "2026-12-05",
+  "https://fintech.global/2026/12/04/social-media-firms-face-ofcom-crackdown-on-scam-ads": "2026-12-05",
+  "https://fintech.global/2026/12/04/three-awards-withheld-as-fincrime-judges-raise-the-bar": "2026-12-05",
+  "https://fintech.global/2026/12/04/up-to-650m-raised-across-15-deals-this-week": "2026-12-05",
+  "https://fintech.global/2026/12/04/vivox-ai-taps-axel-weber-to-chair-its-advisory-board": "2026-12-05",
+  "https://sifted.eu/articles/11-early-stage-belgian-startups-to-watch-according-to-vcs": "2026-12-05",
+  "https://sifted.eu/articles/13-cybersecurity-startups-to-watch-according-to-vcs": "2026-12-05",
+  "https://sifted.eu/articles/ai-neolabs-benevolent-capital-podcast": "2026-12-05",
+  "https://sifted.eu/articles/ai-rollup-aries-us-acquisitions-cybersecurity-fundraise": "2026-12-05",
+  "https://sifted.eu/articles/blueprint-for-growth-a-cfos-lessons-on-scaling-brnd": "2026-12-05",
+  "https://sifted.eu/articles/dawn-capital-scraps-next-fund-departures": "2026-12-05",
+  "https://sifted.eu/articles/devotion-labs-founding-team": "2026-12-05",
+  "https://sifted.eu/articles/gondor-stone-masonry-robot-rebuild-exclusive": "2026-12-05",
+  "https://sifted.eu/articles/initiativ-e4m-seed": "2026-12-05",
+  "https://sifted.eu/articles/most-european-startups-will-be-locked-out-of-the-robotics-revolution": "2026-12-05",
+  "https://sifted.eu/articles/most-in-demand-startups-2026": "2026-12-05",
+  "https://sifted.eu/articles/planet-a-second-fund-200m": "2026-12-05",
+  "https://sifted.eu/articles/suprema-25m-seed-round-balderton": "2026-12-05",
+  "https://sifted.eu/articles/the-uk-growth-stage-market-mapped": "2026-12-05",
+  "https://sifted.eu/articles/uk-ai-ambitions-collide-with-mounting-safety-fears": "2026-12-05",
+  "https://sifted.eu/articles/vc-firms-email-spoofing": "2026-12-05",
+  "https://sifted.eu/articles/vinted-funding-valuation-raise-app": "2026-12-05",
+  "https://sifted.eu/articles/whats-next-in-biotech-and-why-investors-are-coming-back": "2026-12-05",
+  "https://speedrun.a16z.com/investor-network": "2026-12-05",
+  "https://speedrun.a16z.com/partners": "2026-12-05",
+  "https://tearsheet.co/10-q/the-week-in-market-moves-nov-26-dec-03-2026": "2026-12-05",
+  "https://tearsheet.co/banking/four-ways-ai-is-changing-the-business-of-banking": "2026-12-05",
+  "https://tearsheet.co/lending/bitcoin-finds-a-place-in-cross-rivers-lending-playbook": "2026-12-05",
+  "https://tearsheet.co/opinion/why-financial-services-companies-are-looking-inward-for-their-next-growth-opportunity": "2026-12-05",
+  "https://techcrunch.com/2026/12/01/europes-planet-a-looks-beyond-climate-tech-with-new-215m-fund": "2026-12-05",
+  "https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut": "2026-12-05",
+  "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups": "2026-12-05",
+  "https://techcrunch.com/2026/12/04/india-gives-global-startup-investors-a-clearer-tax-playbook-after-tiger-global-setback": "2026-12-05",
+  "https://thefnn.com/p/ai-is-getting-the-money-cash-is-still-winning-the-market-twif-latin-america": "2026-12-05",
+  "https://thefnn.com/p/are-we-cooked": "2026-12-05",
+  "https://thefnn.com/p/crypto-slides-as-nsa-warning-raises-fears-ai-could-break-encryption": "2026-12-05",
+  "https://thefnn.com/p/how-was-your-bfcm": "2026-12-05",
+  "https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk": "2026-12-05",
+  "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed": "2026-12-05",
+  "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum": "2026-12-05",
+  "https://www.coindesk.com/business/2026/12/04/makerdao-co-founder-rune-christensen-leaves-sky-board-3-days-after-saying-he-would-stay": "2026-12-05",
+  "https://www.coindesk.com/business/2026/12/04/margin-calls-are-going-out-across-the-industry-as-bitcoin-nosedives-maple-finance-says": "2026-12-05",
+  "https://www.coindesk.com/daybook-us/2026/12/04/quantum-security-scare-aside-don-t-forget-the-dollar-and-u-s-payrolls-data": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/ark-buys-the-market-slump-with-biggest-coinbase-circle-purchases-in-months": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/bitcoin-adds-to-plunge-falling-under-usd50-000-for-first-time-in-nearly-three-years": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/bitcoin-extends-decline-tests-usd50-000-amid-ai-stock-selloff-quantum-resistant-tokens-rally": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/bitcoin-s-plunge-raises-liquidation-risk-for-trump-media-s-usd200-million-loan": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/custody-firm-anchorage-says-it-was-never-trump-media-s-bitcoin-custodian-despite-sec-filings": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/early-bitcoin-miners-move-usd183-million-in-btc-to-secure-addresses-in-apparent-defensive-shift": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/japan-s-metaplanet-may-sell-usd400-million-bitcoin-abandons-100-000-btc-target": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/openai-revenue-said-to-fall-short-of-target-sparking-global-ai-selloff": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/quantum-scare-makes-bitcoin-nearly-3-times-more-risky-than-gold": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/trump-media-hit-reportedly-hit-by-margin-call-on-bitcoin-backed-usd200-million-loan": "2026-12-05",
+  "https://www.coindesk.com/markets/2026/12/04/u-s-lost-6-000-jobs-in-november-even-as-unemployment-rate-dropped-to-4": "2026-12-05",
+  "https://www.coindesk.com/policy/2026/12/03/cftc-proposes-new-protections-for-retail-investors-as-it-embraces-prediction-markets": "2026-12-05",
+  "https://www.coindesk.com/policy/2026/12/04/kraken-parent-payward-clears-key-hurdle-to-become-u-s-crypto-trust-bank": "2026-12-05",
+  "https://www.coindesk.com/policy/2026/12/04/u-s-cftc-issues-prediction-markets-rule-to-ensure-trades-are-in-public-interest": "2026-12-05",
+  "https://www.coindesk.com/tech/2026/12/04/could-someone-steal-your-bitcoin-without-your-keys-the-math-behind-the-nsa-warning": "2026-12-05",
+  "https://www.coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade": "2026-12-05",
+  "https://www.coindesk.com/tech/2026/12/04/live-news-bitcoin-tests-usd50-000-as-openai-revenue-report-sparks-global-tech-selloff": "2026-12-05",
+  "https://www.coindesk.com/tech/2026/12/04/ripple-makes-xrp-ledger-s-quantum-defenses-a-2027-priority-after-u-s-warning": "2026-12-05",
+  "https://www.finextra.com/blogposting/33657/your-banks-encryption-is-about-to-be-replaced-it-wont-get-a-vote-on-what-comes-next": "2026-12-05",
+  "https://www.finextra.com/blogposting/33659/the-first-cass-15-safeguarding-audits-are-coming-most-of-the-work-is-already-behind-you": "2026-12-05",
+  "https://www.finextra.com/blogposting/33660/intelligent-saving-how-banks-and-fintechs-can-turn-saving-into-a-habit": "2026-12-05",
+  "https://www.finextra.com/blogposting/33661/financial-crime-compliance-needs-a-better-measure-of-ai-progress": "2026-12-05",
+  "https://www.finextra.com/blogposting/33665/what-the-nsas-post-quantum-warning-means-for-payments": "2026-12-05",
+  "https://www.finextra.com/event-info/641/how-smes-can-simplify-cross-border-money-movement-while-reducing-costs-and-complexity": "2026-12-05",
+  "https://www.finextra.com/event-info/646/closing-the-dispute-gap-how-closer-collaboration-can-reduce-chargebacks": "2026-12-05",
+  "https://www.finextra.com/event-info/648/who-controls-payment-initiation-the-battle-for-the-future-of-payments": "2026-12-05",
+  "https://www.finextra.com/event-info/650/agentic-commerce-at-scale-why-trust-is-the-new-foundation-for-payments": "2026-12-05",
+  "https://www.finextra.com/event-info/651/trade-based-financial-crime-in-2027-exploring-threats-ai-and-portable-trust": "2026-12-05",
+  "https://www.finextra.com/event-info/652/building-the-agentic-future-a-blueprint-for-european-banking-institutions": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48848/scotland-launches-project-to-accelerate-quantum-innovation-in-financial-services": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48850/us-governments-cryptography-warning-sends-bitcoin-crashing": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48851/stripe-launches-managed-stablecoin-card-programme": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48852/visa-africa-fintech-accelerator-startups-raise-over-150m": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48853/fed-finalises-rule-for-fednow-cross-border-payments": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48854/rain-expands-to-europe-via-dipocket-acquisition": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48855/occ-clears-banks-to-invest-in-fintech-focused-vcs": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48856/ecb-to-reuse-european-payments-council-standards-for-digital-euro": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48857/thunes-to-buy-januar-for-cross-border-stablecoin-and-fiat-interoperability": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48858/new-york-regulator-seeks-details-of-ai-use-in-financial-services": "2026-12-05",
+  "https://www.finextra.com/newsarticle/48861/hsbc-redirects-all-tech-efforts-to-cybersecurity-amid-ai-fears---sky-news": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111858/monex-canada-relocates-toronto-hq": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111859/synechron-expands-ai-capabilities-with-mantel-acquisition": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111860/lumin-digital-adds-ai-agent-detection-capabilities": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111861/redwood-bank-introduces-automated-valuations-for-residential-buy-to-let-and-bridging-lending": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111862/farther-launches-ai-analyst": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111863/tangerine-bank-goes-live-with-oscilar-to-unify-risk-decisioning": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111864/ing-belgiums-hq-achieves-well-certified-platinum": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111865/hbl-belmoney-and-remitone-bring-remittances-to-pakistans-diaspora-in-europe": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111866/kyrgyzstans-kicb-goes-live-with-in-house-processing-centre-powered-by-compass-plus-technologies": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111867/onyze-and-csc-group-team-on-digital-assets-in-luxembourg": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111868/aci-worldwide-and-aevi-partner-to-unify-online-and-in-store-payment-orchestration": "2026-12-05",
+  "https://www.finextra.com/pressarticle/111869/transfergo-joins-call-for-europe-to-commit-long-term-support-to-ukraine": "2026-12-05",
+  "https://www.finextra.com/videoarticle/3651/winning-corporate-trust-what-mid-sized-businesses-need-from-their-banks": "2026-12-05",
+  "https://www.fintechfutures.com/ai-in-fintech/banking-on-recursive-self-improvement": "2026-12-05",
+  "https://www.fintechfutures.com/ai-in-fintech/krungthai-bank-and-mastercard-team-up-to-explore-agentic-infrastructure-in-thailand": "2026-12-05",
+  "https://www.fintechfutures.com/alternative-investment-platforms/monument-bank-launches-investment-platform": "2026-12-05",
+  "https://www.fintechfutures.com/bankingtech/banking-tech-awards-2026-winners-revealed": "2026-12-05",
+  "https://www.fintechfutures.com/bankingtech/risk-travels-in-packs": "2026-12-05",
+  "https://www.fintechfutures.com/bankingtech/the-moat-everything-else-was-built-on": "2026-12-05",
+  "https://www.fintechfutures.com/blockchain-crypto-digital-assets/binance-pay-dk-bank-and-tether-sign-mou-to-accelerate-growth-of-stablecoin-payments-in-bhutan": "2026-12-05",
+  "https://www.fintechfutures.com/blockchain-crypto-digital-assets/deutsche-bank-elliptic-partnership-institutional-digital-asset-custody": "2026-12-05",
+  "https://www.fintechfutures.com/cloud-services/georgie-cog-the-cloud-exit-plan": "2026-12-05",
+  "https://www.fintechfutures.com/credit-unions-building-societies/coventry-building-society-co-op-bank": "2026-12-05",
+  "https://www.fintechfutures.com/cross-border-payments/wise-platform-selected-to-power-banco-do-brasils-new-multi-currency-accounts": "2026-12-05",
+  "https://www.fintechfutures.com/financial-inclusion/world-banks-ifc-inks-record-7bn-credit-insurance-deal": "2026-12-05",
+  "https://www.fintechfutures.com/financial-planning/bank-of-ireland-gimi-financial-literacy": "2026-12-05",
+  "https://www.fintechfutures.com/fintech-start-ups/narrative-emerges-from-stealth-with-30m-funding": "2026-12-05",
+  "https://www.fintechfutures.com/fintech/fintech-futures-top-five-news-stories-of-the-week-4-december-2026": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/airwallex-names-lance-co-ting-keh-chief-ai-officer": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/id-verification-firm-data-zoo-promotes-jon-jones-to-ceo": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/ripjar-appointment-cameron-sterret-president-north-america": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/stacks-coo-farid-sedjelmaci-departure": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/the-mojaloop-foundation-sanmi-akinmusire-coo-appointment": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/wealthsimple-appointment-farhan-thawar-chief-technical-operating-officer": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/worldpay-co-founder-david-sear-joins-freemarket-as-executive-chairman": "2026-12-05",
+  "https://www.fintechfutures.com/lendtech/bravo-selects-mangopay-to-unify-debt-repayments-infrastructure": "2026-12-05",
+  "https://www.fintechfutures.com/m-a/bnp-paribas-sells-stake-in-bmci-to-holmarcom-finance-company": "2026-12-05",
+  "https://www.fintechfutures.com/m-a/flex-acquires-selfbook": "2026-12-05",
+  "https://www.fintechfutures.com/m-a/luminate-bank-makes-two-acquisitions": "2026-12-05",
+  "https://www.fintechfutures.com/regulatory-actions/mercado-pago-banking-licence-argentina-approval": "2026-12-05",
+  "https://www.fintechfutures.com/venture-capital-funding/icymi-fintech-funding-round-up-veridox-initiativ-derive-and-more": "2026-12-05",
+  "https://www.mastercard.com/content/dam/mccom/shared/footer/mastercard-bcrs.pdf": "2026-12-05",
+  "https://www.mastercard.com/marketingcenter": "2026-12-05",
+  "https://www.mastercard.com/news/eemea/en": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/consumer-acquisition-and-engagement.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/cybersecurity-fraud-prevention.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/industry-segment/small-medium-business.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/insights-intelligence/advisors-transformation.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/payments/consumer-payments/next-gen-payments/digital-first.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/services/mastercard-partner-advantage-program.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/support/network-enablement-partners.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/support/payment-facilitators.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/business/support/rules.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/about-us/mastercard-privacy-and-data-responsibility.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/about-us/reports-policies-and-statements.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/planet/conscious-choices.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/planet/net-zero-emissions.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/planet/priceless-planet.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/prosperity/community-pass.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/for-the-world/prosperity/financial-inclusion-products-and-solutions.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/global-privacy-notice.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/news-and-trends/featured-topic/consumer-acquisition-and-engagement-featured-topic.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/news-and-trends/insights-report/mastercard-economic-institute.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/news-and-trends/insights/2026/the-state-of-open-finance-2026.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/news-and-trends/insights/2026/turn-everyday-transactions-into-lasting-loyalty.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/personal/experience-mastercard/priceless.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/personal/get-support.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/personal/get-support/currency-exchange-rate-converter.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/personal/protection-and-security.html": "2026-12-05",
+  "https://www.mastercard.com/us/en/personal/travel.html": "2026-12-05",
+  "https://www.paymentsdive.com/news/amex-touts-transit-payments/876430": "2026-12-05",
+  "https://www.paymentsdive.com/news/fednow-adds-cross-border-option/876286": "2026-12-05",
+  "https://www.paymentsdive.com/news/how-b2b-payments-are-evolving/876145": "2026-12-05",
+  "https://www.paymentsdive.com/news/how-paypal-is-wooing-merchants/876278": "2026-12-05",
+  "https://www.paymentsdive.com/news/inside-blocks-16b-legal-spending/876142": "2026-12-05",
+  "https://www.pymnts.com/consumer-insights/2026/card-switchers-want-bigger-limits-almost-as-much-as-bonuses": "2026-12-05",
+  "https://www.pymnts.com/cryptocurrency/2026/analysts-dismiss-crypto-meltdown-threat-to-us-treasury-bills": "2026-12-05",
+  "https://www.pymnts.com/cryptocurrency/2026/crypto-ai-security-threat-could-hit-prices-before-wallets": "2026-12-05",
+  "https://www.pymnts.com/cybersecurity/2026/bank-of-england-presses-lenders-adopt-post-quantum-cryptography-fast": "2026-12-05",
+  "https://www.pymnts.com/cybersecurity/2026/us-officials-link-recent-cia-and-fbi-hacks-to-chinese-operatives-using-ai": "2026-12-05",
+  "https://www.pymnts.com/economy/markets/2026/kalshi-says-cftc-rule-upends-state-bans-on-sports-event-contracts": "2026-12-05",
+  "https://www.pymnts.com/news/artificial-intelligence/2026/docusigns-ai-reads-signed-contracts-to-find-missed-savings": "2026-12-05",
+  "https://www.pymnts.com/news/artificial-intelligence/2026/doordash-perplexity-okta-sound-alarm-ai-hackers": "2026-12-05",
+  "https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4": "2026-12-05",
+  "https://www.pymnts.com/personnel/2026/amazon-cuts-nearly-1000-white-collar-jobs-in-books-kindle-and-amazon-business": "2026-12-05",
+  "https://www.theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761": "2026-12-05",
+  "https://www.theblock.co/news/business/2026-12-04-twenty-one-capital-leapfrogs-metaplanet-second-largest-bitcoin-treasury-btc-sinks-48000-450750": "2026-12-05",
+  "https://www.theblock.co/news/ecosystems/2026-12-04-ai-threat-equally-if-not-more-worrisome-than-quantum-threat-aptos-ceo-says-450668": "2026-12-05",
+  "https://www.theblock.co/news/ecosystems/2026-12-04-elon-musk-says-bitcoins-future-is-good-sees-no-immediate-risk-to-crypto-from-ai-450156": "2026-12-05",
+  "https://www.theblock.co/news/ecosystems/2026-12-04-espresso-reveals-quantum-safe-bitcoin-method-behind-unusual-mainnet-transaction-450625": "2026-12-05",
+  "https://www.theblock.co/news/ecosystems/2026-12-04-ethlabs-opaque-quantum-warnings-comms-failure-450629": "2026-12-05",
+  "https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176": "2026-12-05",
+  "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-03-mark-cuban-says-bitcoin-crypto-lost-their-way-449720": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-ark-sells-21-7-million-in-cloudflare-shares-buys-13-million-each-in-coinbase-and-circle-450140": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-bitcoin-etfs-shed-716-million-as-volume-spikes-amid-largest-capitulation-day-ever-450147": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-bitcoin-falls-under-49000-first-time-february-2024-liquidations-near-1-billion-450679": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-hyperliquid-policy-center-second-amicus-brief-cftc-cme-perpetual-futures-450181": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-metaplanet-to-sell-15-of-bitcoin-450130": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-standard-chartered-bitcoin-price-targets-revised-ai-quantum-risks-450663": "2026-12-05",
+  "https://www.theblock.co/news/markets/2026-12-04-strategy-mstr-stock-lowest-since-2024-bitcoin-unrealized-losses-450739": "2026-12-05",
+  "https://www.theblock.co/news/regulation/2026-12-04-cftc-moves-to-cement-sports-betting-oversight-with-public-interest-rule-450651": "2026-12-05",
+  "https://www.theblock.co/news/regulation/2026-12-04-democrats-push-to-block-world-liberty-financial-bank-charter-after-crypto-turmoil-450714": "2026-12-05",
+  "https://www.theblock.co/news/regulation/2026-12-04-wall-street-giant-fidelity-files-for-near-and-hyperliquid-etfs-450740": "2026-12-05",
+  "https://www.theblock.co/newsletters/the-daily/2026-12-04-jpmorgan-bitcoin-short-covering-crypto-leaders-address-post-quantum-fears-more-news-449758": "2026-12-05"
+ },
+ "companies": {
+  "absidianbio": {
+   "first_seen": "2026-12-05",
+   "name": "Absidian Bio, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $250,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166942/000216694226000001/"
+    }
+   ]
+  },
+  "aetherahouse": {
+   "first_seen": "2026-12-05",
+   "name": "Aethera House, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $870,000 sold of $870,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167777/000216777726000001/"
+    }
+   ]
+  },
+  "aevius": {
+   "first_seen": "2026-12-05",
+   "name": "Aevius Labs, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $19,999,996 sold of $22,222,217 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2116458/000211645826000003/"
+    }
+   ]
+  },
+  "agentcard": {
+   "first_seen": "2026-12-05",
+   "name": "Agentcard",
+   "signals": [
+    {
+     "date": "2026-06-05",
+     "signal": "YC Summer 2026, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/agentcard"
+    }
+   ]
+  },
+  "ageospatial": {
+   "first_seen": "2026-12-05",
+   "name": "Ageospatial",
+   "signals": [
+    {
+     "date": "2026-09-23",
+     "signal": "YC Fall 2026, team of 1",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/ageospatial"
+    }
+   ]
+  },
+  "aiqglobal": {
+   "first_seen": "2026-12-05",
+   "name": "AIQ Global, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $7,751,977 sold of $9,591,980 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1784997/000178499726000003/"
+    }
+   ]
+  },
+  "aistrike": {
+   "first_seen": "2026-12-05",
+   "name": "AiStrike, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $3,200,000 sold of $8,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2095903/000209590326000001/"
+    }
+   ]
+  },
+  "allowance": {
+   "first_seen": "2026-12-05",
+   "name": "Allowance",
+   "signals": [
+    {
+     "date": "2026-05-18",
+     "signal": "YC Spring 2026, team of 1",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/allowance"
+    }
+   ]
+  },
+  "alon": {
+   "first_seen": "2026-12-05",
+   "name": "Alon Technologies Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $7,500 sold of $150,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166861/000216686126000001/"
+    }
+   ]
+  },
+  "amperon": {
+   "first_seen": "2026-12-05",
+   "name": "Amperon Holdings, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $485,000 sold of $3,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1737403/000173740326000004/"
+    }
+   ]
+  },
+  "ankored": {
+   "first_seen": "2026-12-05",
+   "name": "Ankored, Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $1,500,000 sold of $1,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2076798/000207679826000002/"
+    }
+   ]
+  },
+  "anra": {
+   "first_seen": "2026-12-05",
+   "name": "ANRA Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $13,724,516 sold of $16,224,515 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1878800/000187880026000004/"
+    }
+   ]
+  },
+  "anyalpha": {
+   "first_seen": "2026-12-05",
+   "name": "AnyAlpha",
+   "signals": [
+    {
+     "date": "2026-10-22",
+     "signal": "YC Fall 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/anyalpha"
+    }
+   ]
+  },
+  "aquax": {
+   "first_seen": "2026-12-05",
+   "name": "AquaX Technologies LLC",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $50,000 sold of $50,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166988/000216698826000001/"
+    }
+   ]
+  },
+  "arbital": {
+   "first_seen": "2026-12-05",
+   "name": "Arbital",
+   "signals": [
+    {
+     "date": "2026-08-05",
+     "signal": "YC Summer 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/arbital"
+    }
+   ]
+  },
+  "asterline": {
+   "first_seen": "2026-12-05",
+   "name": "Asterline",
+   "signals": [
+    {
+     "date": "2026-11-15",
+     "signal": "YC Winter 2027, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/asterline"
+    }
+   ]
+  },
+  "audun": {
+   "first_seen": "2026-12-05",
+   "name": "Audun",
+   "signals": [
+    {
+     "date": "2026-08-07",
+     "signal": "YC Summer 2026, team of 5",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/audun"
+    }
+   ]
+  },
+  "avout": {
+   "first_seen": "2026-12-05",
+   "name": "Avout",
+   "signals": [
+    {
+     "date": "2026-11-18",
+     "signal": "YC Fall 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/avout"
+    }
+   ]
+  },
+  "axis": {
+   "first_seen": "2026-12-05",
+   "name": "Axis",
+   "signals": [
+    {
+     "date": "2026-01-22",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/axis-2"
+    }
+   ]
+  },
+  "barkleyhome": {
+   "first_seen": "2026-12-05",
+   "name": "Barkley Home LLC",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $594,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168228/000216822826000001/"
+    }
+   ]
+  },
+  "batouxyz": {
+   "first_seen": "2026-12-05",
+   "name": "Batou XYZ Inc",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $7,195,740 sold of $7,195,740 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2139191/000213919126000004/"
+    }
+   ]
+  },
+  "bear": {
+   "first_seen": "2026-12-05",
+   "name": "Bear",
+   "signals": [
+    {
+     "date": "2026-07-20",
+     "signal": "YC Summer 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/bear-inc"
+    }
+   ]
+  },
+  "blinka": {
+   "first_seen": "2026-12-05",
+   "name": "Blinka",
+   "signals": [
+    {
+     "date": "2026-10-26",
+     "signal": "YC Fall 2026, team of ?",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/blinka"
+    }
+   ]
+  },
+  "bloqcube": {
+   "first_seen": "2026-12-05",
+   "name": "BLOQCUBE INC.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: amount not stated",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1774971/000177497126000005/"
+    }
+   ]
+  },
+  "bpaid": {
+   "first_seen": "2026-12-05",
+   "name": "B-Paid, LLC",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $15,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2141322/000214132226000002/"
+    }
+   ]
+  },
+  "brainavigation": {
+   "first_seen": "2026-12-05",
+   "name": "BRAINavigation, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $60,000 sold of $100,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167567/000216756726000001/"
+    }
+   ]
+  },
+  "brineai": {
+   "first_seen": "2026-12-05",
+   "name": "Brine AI, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $599,999 sold of $599,999 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166996/000216699626000001/"
+    }
+   ]
+  },
+  "casestudies": {
+   "first_seen": "2026-12-05",
+   "name": "Case studies",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Listed in Circle Alliance Directory",
+     "source": "Circle Alliance Directory",
+     "url": "https://www.circle.com/en/case-studies"
+    }
+   ]
+  },
+  "cdrsystems": {
+   "first_seen": "2026-12-05",
+   "name": "CDR Systems, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $50,000 sold of $500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2132305/000213230526000002/"
+    }
+   ]
+  },
+  "changeagents": {
+   "first_seen": "2026-12-05",
+   "name": "Change Agents Corporation.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $4,200,000 sold of $6,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1630212/000121390026126476/"
+    }
+   ]
+  },
+  "clearone": {
+   "first_seen": "2026-12-05",
+   "name": "CLEARONE INC",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $3,999,998 sold of $3,999,998 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/840715/000084071526000001/"
+    }
+   ]
+  },
+  "collar": {
+   "first_seen": "2026-12-05",
+   "name": "Collar",
+   "signals": [
+    {
+     "date": "2026-04-25",
+     "signal": "YC Fall 2026, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/collar"
+    }
+   ]
+  },
+  "collegiatesportsconnect": {
+   "first_seen": "2026-12-05",
+   "name": "Collegiate Sports Connect, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $1,000,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166309/000209339826000005/"
+    }
+   ]
+  },
+  "computable": {
+   "first_seen": "2026-12-05",
+   "name": "Computable",
+   "signals": [
+    {
+     "date": "2026-07-21",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/computable"
+    }
+   ]
+  },
+  "consioai": {
+   "first_seen": "2026-12-05",
+   "name": "Consio AI, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $1,000,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2055974/000205597426000003/"
+    }
+   ]
+  },
+  "copperlane": {
+   "first_seen": "2026-12-05",
+   "name": "Copperlane",
+   "signals": [
+    {
+     "date": "2026-01-12",
+     "signal": "YC Winter 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/copperlane"
+    }
+   ]
+  },
+  "cormetrix": {
+   "first_seen": "2026-12-05",
+   "name": "CorMetrix Inc",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2067889/000206788926000001/"
+    }
+   ]
+  },
+  "cornerstoneresearchgroup": {
+   "first_seen": "2026-12-05",
+   "name": "Cornerstone Research Group, LLC",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $1,700,000 sold of $15,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167955/000216795526000001/"
+    }
+   ]
+  },
+  "covera": {
+   "first_seen": "2026-12-05",
+   "name": "Covera",
+   "signals": [
+    {
+     "date": "2026-08-21",
+     "signal": "YC Fall 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/covera"
+    }
+   ]
+  },
+  "crimsonrose": {
+   "first_seen": "2026-12-05",
+   "name": "Crimson Rose, LLC",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $1,500,000 sold of $1,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2158681/000215868126000001/"
+    }
+   ]
+  },
+  "criticalairesearch": {
+   "first_seen": "2026-12-05",
+   "name": "Critical AI Research, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $12,040,478 sold of $12,040,478 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2165995/000216599526000001/"
+    }
+   ]
+  },
+  "cruxaimanagementaggregator": {
+   "first_seen": "2026-12-05",
+   "name": "Crux AI Management Aggregator, LLC",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: amount not stated",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167338/000216733826000001/"
+    }
+   ]
+  },
+  "datamindaudio": {
+   "first_seen": "2026-12-05",
+   "name": "DATAMIND AUDIO LTD",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $100,000 sold of $100,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167598/000216759826000001/"
+    }
+   ]
+  },
+  "datanode": {
+   "first_seen": "2026-12-05",
+   "name": "DataNode",
+   "signals": [
+    {
+     "date": "2026-11-09",
+     "signal": "YC Winter 2027, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/datanode"
+    }
+   ]
+  },
+  "decent": {
+   "first_seen": "2026-12-05",
+   "name": "Decent",
+   "signals": [
+    {
+     "date": "2026-09-21",
+     "signal": "YC Fall 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/decent-com"
+    }
+   ]
+  },
+  "deepgram": {
+   "first_seen": "2026-12-05",
+   "name": "Deepgram, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $19,999,991 sold of $19,999,991 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1790777/000179077726000002/"
+    }
+   ]
+  },
+  "definite": {
+   "first_seen": "2026-12-05",
+   "name": "Definite",
+   "signals": [
+    {
+     "date": "2026-06-28",
+     "signal": "YC Winter 2027, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/definite"
+    }
+   ]
+  },
+  "denta": {
+   "first_seen": "2026-12-05",
+   "name": "Denta",
+   "signals": [
+    {
+     "date": "2026-06-25",
+     "signal": "YC Summer 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/denta"
+    }
+   ]
+  },
+  "developerhub": {
+   "first_seen": "2026-12-05",
+   "name": "Developer Hub",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Listed in Circle Alliance Directory",
+     "source": "Circle Alliance Directory",
+     "url": "https://www.circle.com/en/developer"
+    }
+   ]
+  },
+  "digitalhealthdocs": {
+   "first_seen": "2026-12-05",
+   "name": "Digital Health Docs Holdings, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $280,000 sold of $500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166122/000216612226000001/"
+    }
+   ]
+  },
+  "discovermore": {
+   "first_seen": "2026-12-05",
+   "name": "Discover more",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Listed in Circle Alliance Directory",
+     "source": "Circle Alliance Directory",
+     "url": "https://partners.circle.com/?page=1"
+    }
+   ]
+  },
+  "earthoptics": {
+   "first_seen": "2026-12-05",
+   "name": "EarthOptics, Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $2,857,028 sold of $3,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1763007/000176300726000001/"
+    }
+   ]
+  },
+  "edotenv": {
+   "first_seen": "2026-12-05",
+   "name": "EdotEnv",
+   "signals": [
+    {
+     "date": "2026-08-12",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/edotenv"
+    }
+   ]
+  },
+  "eightytwentyone": {
+   "first_seen": "2026-12-05",
+   "name": "Eighty Twenty One Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $4,561,335 sold",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1866709/000186670926000005/"
+    }
+   ]
+  },
+  "ekpa": {
+   "first_seen": "2026-12-05",
+   "name": "Ekpa",
+   "signals": [
+    {
+     "date": "2026-07-03",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/ekpa"
+    }
+   ]
+  },
+  "elimentary": {
+   "first_seen": "2026-12-05",
+   "name": "Elimentary",
+   "signals": [
+    {
+     "date": "2026-09-23",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/elimentary"
+    }
+   ]
+  },
+  "encoord": {
+   "first_seen": "2026-12-05",
+   "name": "encoord Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $887,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1810152/000181015226000001/"
+    }
+   ]
+  },
+  "endclose": {
+   "first_seen": "2026-12-05",
+   "name": "End Close",
+   "signals": [
+    {
+     "date": "2026-02-19",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/end-close"
+    }
+   ]
+  },
+  "energeaglobal": {
+   "first_seen": "2026-12-05",
+   "name": "Energea Global LLC",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $150,000 sold of $20,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2035316/000203531626000014/"
+    }
+   ]
+  },
+  "eradrive": {
+   "first_seen": "2026-12-05",
+   "name": "EraDrive, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $19,016,302 sold of $19,749,970 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167839/000216783926000001/"
+    }
+   ]
+  },
+  "ernd": {
+   "first_seen": "2026-12-05",
+   "name": "ernd",
+   "signals": [
+    {
+     "date": "2026-10-29",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/ernd"
+    }
+   ]
+  },
+  "exotech": {
+   "first_seen": "2026-12-05",
+   "name": "ExoTech Ltd",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $60,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1888605/000188860526000002/"
+    }
+   ]
+  },
+  "fenrockai": {
+   "first_seen": "2026-12-05",
+   "name": "Fenrock AI",
+   "signals": [
+    {
+     "date": "2026-01-26",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/fenrock-ai"
+    }
+   ]
+  },
+  "financialdatasets": {
+   "first_seen": "2026-12-05",
+   "name": "Financial Datasets",
+   "signals": [
+    {
+     "date": "2026-08-10",
+     "signal": "YC Summer 2026, team of ?",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/financial-datasets"
+    }
+   ]
+  },
+  "firewallet": {
+   "first_seen": "2026-12-05",
+   "name": "Fire Wallet",
+   "signals": [
+    {
+     "date": "2026-10-15",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/fire-wallet"
+    }
+   ]
+  },
+  "florin": {
+   "first_seen": "2026-12-05",
+   "name": "Florin",
+   "signals": [
+    {
+     "date": "2026-06-25",
+     "signal": "YC Summer 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/florin"
+    }
+   ]
+  },
+  "fortisbancorp": {
+   "first_seen": "2026-12-05",
+   "name": "Fortis Bancorp",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $25,000,000 sold of $25,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1401831/000140183126000002/"
+    }
+   ]
+  },
+  "fortress": {
+   "first_seen": "2026-12-05",
+   "name": "Fortress Technologies Inc",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $50,000 sold of $500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2165590/000216559026000001/"
+    }
+   ]
+  },
+  "forum": {
+   "first_seen": "2026-12-05",
+   "name": "Forum",
+   "signals": [
+    {
+     "date": "2026-01-19",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/forum"
+    }
+   ]
+  },
+  "forward": {
+   "first_seen": "2026-12-05",
+   "name": "Forward",
+   "signals": [
+    {
+     "date": "2026-08-06",
+     "signal": "YC Fall 2026, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/useforward"
+    }
+   ]
+  },
+  "getusdc": {
+   "first_seen": "2026-12-05",
+   "name": "Get USDC",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Listed in Circle Alliance Directory",
+     "source": "Circle Alliance Directory",
+     "url": "https://www.usdc.com"
+    }
+   ]
+  },
+  "goalsfinance": {
+   "first_seen": "2026-12-05",
+   "name": "Goals Finance Inc",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $3,560,000 sold of $4,160,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167950/000216795026000002/"
+    }
+   ]
+  },
+  "grade": {
+   "first_seen": "2026-12-05",
+   "name": "Grade",
+   "signals": [
+    {
+     "date": "2026-01-20",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/grade"
+    }
+   ]
+  },
+  "gravy": {
+   "first_seen": "2026-12-05",
+   "name": "Gravy",
+   "signals": [
+    {
+     "date": "2026-05-26",
+     "signal": "YC Spring 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/gravy"
+    }
+   ]
+  },
+  "grepai": {
+   "first_seen": "2026-12-05",
+   "name": "Grep AI",
+   "signals": [
+    {
+     "date": "2026-09-21",
+     "signal": "YC Fall 2026, team of 6",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/grep-ai"
+    }
+   ]
+  },
+  "gudo": {
+   "first_seen": "2026-12-05",
+   "name": "GUDO INC.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $100,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2141122/000214112226000002/"
+    }
+   ]
+  },
+  "gydeon": {
+   "first_seen": "2026-12-05",
+   "name": "Gydeon Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $11,500 sold of $50,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167511/000216751126000001/"
+    }
+   ]
+  },
+  "hedge": {
+   "first_seen": "2026-12-05",
+   "name": "Hedge",
+   "signals": [
+    {
+     "date": "2026-04-30",
+     "signal": "YC Spring 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/hedge"
+    }
+   ]
+  },
+  "hesperai": {
+   "first_seen": "2026-12-05",
+   "name": "Hesper AI",
+   "signals": [
+    {
+     "date": "2026-09-07",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/hesper-ai"
+    }
+   ]
+  },
+  "hevn": {
+   "first_seen": "2026-12-05",
+   "name": "HEVN, inc",
+   "signals": [
+    {
+     "date": "2026-04-29",
+     "signal": "YC Spring 2026, team of 8",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/hevn-inc"
+    }
+   ]
+  },
+  "hickory": {
+   "first_seen": "2026-12-05",
+   "name": "Hickory & Company",
+   "signals": [
+    {
+     "date": "2026-09-16",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/hickory-and-company"
+    }
+   ]
+  },
+  "hightechlending": {
+   "first_seen": "2026-12-05",
+   "name": "HighTechLending Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $1,351,022 sold of $1,351,022 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2088076/000208807626000001/"
+    }
+   ]
+  },
+  "hudlcommunications": {
+   "first_seen": "2026-12-05",
+   "name": "Hudl Communications, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $130,000 sold of $1,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2164732/000216473226000001/"
+    }
+   ]
+  },
+  "huscarl": {
+   "first_seen": "2026-12-05",
+   "name": "Huscarl",
+   "signals": [
+    {
+     "date": "2026-04-21",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/huscarl"
+    }
+   ]
+  },
+  "hylio": {
+   "first_seen": "2026-12-05",
+   "name": "Hylio, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $500,000 sold of $500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1859835/000185983526000006/"
+    }
+   ]
+  },
+  "iconictopcolp": {
+   "first_seen": "2026-12-05",
+   "name": "Iconic Holdings Topco L.P.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: amount not stated",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1934568/000193456826000002/"
+    }
+   ]
+  },
+  "ignitionbenefits": {
+   "first_seen": "2026-12-05",
+   "name": "Ignition Benefits",
+   "signals": [
+    {
+     "date": "2026-09-15",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/ignition-benefits"
+    }
+   ]
+  },
+  "immersed": {
+   "first_seen": "2026-12-05",
+   "name": "Immersed Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $250,000 sold of $250,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1817417/000181741726000009/"
+    }
+   ]
+  },
+  "infinitybancorp": {
+   "first_seen": "2026-12-05",
+   "name": "Infinity Bancorp",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $7,800,000 sold of $7,800,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1962911/000196291126000001/"
+    }
+   ]
+  },
+  "instinct": {
+   "first_seen": "2026-12-05",
+   "name": "Instinct",
+   "signals": [
+    {
+     "date": "2026-05-28",
+     "signal": "YC Winter 2026, team of 5",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/instinct-xyz"
+    }
+   ]
+  },
+  "intelligentlegalsolutionsils": {
+   "first_seen": "2026-12-05",
+   "name": "Intelligent Legal Solutions (ILS), Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $10,749,993 sold of $10,999,991 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2124039/000212403926000002/"
+    }
+   ]
+  },
+  "intrafield": {
+   "first_seen": "2026-12-05",
+   "name": "Intrafield Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $1,000,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2165307/000216530726000001/"
+    }
+   ]
+  },
+  "kelai": {
+   "first_seen": "2026-12-05",
+   "name": "KelAI",
+   "signals": [
+    {
+     "date": "2026-05-18",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/kelai"
+    }
+   ]
+  },
+  "kihana": {
+   "first_seen": "2026-12-05",
+   "name": "Kihana, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $1,145,000 sold of $3,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167266/000216726626000002/"
+    }
+   ]
+  },
+  "kimpton": {
+   "first_seen": "2026-12-05",
+   "name": "Kimpton",
+   "signals": [
+    {
+     "date": "2026-03-20",
+     "signal": "YC Spring 2026, team of 5",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/kimpton"
+    }
+   ]
+  },
+  "kinro": {
+   "first_seen": "2026-12-05",
+   "name": "Kinro",
+   "signals": [
+    {
+     "date": "2026-03-19",
+     "signal": "YC Spring 2026, team of 6",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/kinro"
+    }
+   ]
+  },
+  "kita": {
+   "first_seen": "2026-12-05",
+   "name": "Kita",
+   "signals": [
+    {
+     "date": "2026-01-06",
+     "signal": "YC Winter 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/kita"
+    }
+   ]
+  },
+  "klaimee": {
+   "first_seen": "2026-12-05",
+   "name": "Klaimee",
+   "signals": [
+    {
+     "date": "2026-04-06",
+     "signal": "YC Spring 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/klaimee"
+    }
+   ]
+  },
+  "lawvekai": {
+   "first_seen": "2026-12-05",
+   "name": "Lawvek AI, Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $309,999 sold of $309,999 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167394/000216739426000001/"
+    }
+   ]
+  },
+  "levocredai": {
+   "first_seen": "2026-12-05",
+   "name": "Levocred AI",
+   "signals": [
+    {
+     "date": "2026-06-21",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/levocred-ai"
+    }
+   ]
+  },
+  "mangrove": {
+   "first_seen": "2026-12-05",
+   "name": "Mangrove Technologies Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $500,000 sold of $5,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2082750/000208275026000001/"
+    }
+   ]
+  },
+  "masterpiece": {
+   "first_seen": "2026-12-05",
+   "name": "Masterpiece",
+   "signals": [
+    {
+     "date": "2026-04-23",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/masterpiece"
+    }
+   ]
+  },
+  "maywood": {
+   "first_seen": "2026-12-05",
+   "name": "Maywood",
+   "signals": [
+    {
+     "date": "2026-02-04",
+     "signal": "YC Winter 2026, team of 5",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/maywood"
+    }
+   ]
+  },
+  "melso": {
+   "first_seen": "2026-12-05",
+   "name": "Melso",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "YC Winter 2027, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/melso"
+    }
+   ]
+  },
+  "memverge": {
+   "first_seen": "2026-12-05",
+   "name": "MemVerge, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $30,499,999 sold of $44,999,991 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168575/000216857526000001/"
+    }
+   ]
+  },
+  "metaitechnology": {
+   "first_seen": "2026-12-05",
+   "name": "MetAI Technology Inc",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $1,327,230 sold of $1,327,230 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2154468/000215446826000001/"
+    }
+   ]
+  },
+  "micromem": {
+   "first_seen": "2026-12-05",
+   "name": "MICROMEM TECHNOLOGIES INC",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $35,000 sold of $105,005 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1085921/000215192126000010/"
+    }
+   ]
+  },
+  "minevision": {
+   "first_seen": "2026-12-05",
+   "name": "Mine Vision Holdings, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $32,005 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2075952/000207595226000001/"
+    }
+   ]
+  },
+  "mochatrade": {
+   "first_seen": "2026-12-05",
+   "name": "Mochatrade",
+   "signals": [
+    {
+     "date": "2026-04-02",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/mochatrade"
+    }
+   ]
+  },
+  "modelml": {
+   "first_seen": "2026-12-05",
+   "name": "ModelML Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $188,931,405 sold of $274,104,455 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2106292/000210629226000002/"
+    }
+   ]
+  },
+  "multiplier": {
+   "first_seen": "2026-12-05",
+   "name": "Multiplier",
+   "signals": [
+    {
+     "date": "2026-05-11",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/multiplier"
+    }
+   ]
+  },
+  "o11": {
+   "first_seen": "2026-12-05",
+   "name": "o11",
+   "signals": [
+    {
+     "date": "2025-12-09",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/o11"
+    }
+   ]
+  },
+  "oasive": {
+   "first_seen": "2026-12-05",
+   "name": "Oasive",
+   "signals": [
+    {
+     "date": "2026-09-17",
+     "signal": "YC Fall 2026, team of 1",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/oasive"
+    }
+   ]
+  },
+  "onedosh": {
+   "first_seen": "2026-12-05",
+   "name": "One Dosh Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $6,654,210 sold of $24,150,020 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2113647/000211364726000004/"
+    }
+   ]
+  },
+  "pacific": {
+   "first_seen": "2026-12-05",
+   "name": "Pacific",
+   "signals": [
+    {
+     "date": "2026-08-09",
+     "signal": "YC Summer 2026, team of 6",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/pacific"
+    }
+   ]
+  },
+  "palusfinance": {
+   "first_seen": "2026-12-05",
+   "name": "Palus Finance",
+   "signals": [
+    {
+     "date": "2026-03-09",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/palus-finance"
+    }
+   ]
+  },
+  "panta": {
+   "first_seen": "2026-12-05",
+   "name": "Panta",
+   "signals": [
+    {
+     "date": "2025-12-28",
+     "signal": "YC Winter 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/panta"
+    }
+   ]
+  },
+  "pennant": {
+   "first_seen": "2026-12-05",
+   "name": "Pennant",
+   "signals": [
+    {
+     "date": "2026-08-13",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/pennant"
+    }
+   ]
+  },
+  "philmybin": {
+   "first_seen": "2026-12-05",
+   "name": "Phil My Bin LLC",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $100,000 sold of $100,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168080/000216808026000001/"
+    }
+   ]
+  },
+  "pinpointanalytics": {
+   "first_seen": "2026-12-05",
+   "name": "Pinpoint Analytics Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $1,050,000 sold of $1,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2039044/000203904426000001/"
+    }
+   ]
+  },
+  "princeps": {
+   "first_seen": "2026-12-05",
+   "name": "PRINCEPS",
+   "signals": [
+    {
+     "date": "2026-08-13",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/princeps"
+    }
+   ]
+  },
+  "prodigyresearch": {
+   "first_seen": "2026-12-05",
+   "name": "Prodigy Research",
+   "signals": [
+    {
+     "date": "2026-08-08",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/prodigy-research"
+    }
+   ]
+  },
+  "promisepointfund": {
+   "first_seen": "2026-12-05",
+   "name": "PromisePoint Fund, LLC",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $95,056,802 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2084798/000208479826000003/"
+    }
+   ]
+  },
+  "proximitty": {
+   "first_seen": "2026-12-05",
+   "name": "Proximitty",
+   "signals": [
+    {
+     "date": "2026-02-18",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/proximitty"
+    }
+   ]
+  },
+  "qlo": {
+   "first_seen": "2026-12-05",
+   "name": "Qlo",
+   "signals": [
+    {
+     "date": "2026-08-07",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/qlo"
+    }
+   ]
+  },
+  "quotientsolutions": {
+   "first_seen": "2026-12-05",
+   "name": "Quotient Solutions, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $82,000 sold",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2155510/000215551026000001/"
+    }
+   ]
+  },
+  "rapidfolio": {
+   "first_seen": "2026-12-05",
+   "name": "Rapidfolio",
+   "signals": [
+    {
+     "date": "2026-07-16",
+     "signal": "YC Summer 2026, team of ?",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/rapidfolio"
+    }
+   ]
+  },
+  "redoubtinsurance": {
+   "first_seen": "2026-12-05",
+   "name": "Redoubt Insurance",
+   "signals": [
+    {
+     "date": "2026-08-26",
+     "signal": "YC Fall 2026, team of 1",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/redoubt-insurance"
+    }
+   ]
+  },
+  "renoverseai": {
+   "first_seen": "2026-12-05",
+   "name": "Renoverse AI, Corp",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $250,000 sold of $1,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168283/000216828326000001/"
+    }
+   ]
+  },
+  "risklytics": {
+   "first_seen": "2026-12-05",
+   "name": "Risklytics",
+   "signals": [
+    {
+     "date": "2026-07-03",
+     "signal": "YC Winter 2027, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/risklytics"
+    }
+   ]
+  },
+  "rivermarkets": {
+   "first_seen": "2026-12-05",
+   "name": "River Markets",
+   "signals": [
+    {
+     "date": "2026-05-20",
+     "signal": "YC Spring 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/river-markets"
+    }
+   ]
+  },
+  "rocketdoctorai": {
+   "first_seen": "2026-12-05",
+   "name": "ROCKET DOCTOR AI INC.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $1,500,000 sold of $3,264,707 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1997846/000206075526000073/"
+    }
+   ]
+  },
+  "rubisc": {
+   "first_seen": "2026-12-05",
+   "name": "Rubisc, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $500,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2137638/000213763826000002/"
+    }
+   ]
+  },
+  "seeklaboratories": {
+   "first_seen": "2026-12-05",
+   "name": "Seek Laboratories, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $500,000 sold of $2,199,892 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1983869/000198386926000002/"
+    }
+   ]
+  },
+  "sempravita": {
+   "first_seen": "2026-12-05",
+   "name": "SempraVita, Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $70,010 sold of $70,010 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166452/000216645226000001/"
+    }
+   ]
+  },
+  "sequencemarkets": {
+   "first_seen": "2026-12-05",
+   "name": "Sequence Markets",
+   "signals": [
+    {
+     "date": "2026-01-07",
+     "signal": "YC Winter 2026, team of 5",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/sequence-markets"
+    }
+   ]
+  },
+  "seraphim": {
+   "first_seen": "2026-12-05",
+   "name": "Seraphim Holdings Ltd",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $2,000,000 sold of $3,950,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168039/000216803926000001/"
+    }
+   ]
+  },
+  "shielded": {
+   "first_seen": "2026-12-05",
+   "name": "Shielded",
+   "signals": [
+    {
+     "date": "2026-07-21",
+     "signal": "YC Summer 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/shielded"
+    }
+   ]
+  },
+  "sintropix": {
+   "first_seen": "2026-12-05",
+   "name": "Sintropix",
+   "signals": [
+    {
+     "date": "2026-09-17",
+     "signal": "YC Fall 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/sintropix"
+    }
+   ]
+  },
+  "soria": {
+   "first_seen": "2026-12-05",
+   "name": "Soria",
+   "signals": [
+    {
+     "date": "2026-05-26",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/soria"
+    }
+   ]
+  },
+  "spaceflow": {
+   "first_seen": "2026-12-05",
+   "name": "SpaceFlow Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-08-02",
+     "signal": "YC Summer 2026, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/spaceflow-technologies-inc"
+    }
+   ]
+  },
+  "spartanx": {
+   "first_seen": "2026-12-05",
+   "name": "SpartanX Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $999,999 sold of $999,999 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2161171/000216117126000002/"
+    }
+   ]
+  },
+  "spartford": {
+   "first_seen": "2026-12-05",
+   "name": "Spartford, Inc.",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "held": true,
+     "signal": "Filed Form D: $17,111 sold of $250,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167608/000216760826000001/"
+    }
+   ]
+  },
+  "spectreintelligence": {
+   "first_seen": "2026-12-05",
+   "name": "Spectre Intelligence",
+   "signals": [
+    {
+     "date": "2026-08-22",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/spectre-intelligence"
+    }
+   ]
+  },
+  "spotpay": {
+   "first_seen": "2026-12-05",
+   "name": "SpotPay",
+   "signals": [
+    {
+     "date": "2026-01-09",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/spotpay"
+    }
+   ]
+  },
+  "standardgaussian": {
+   "first_seen": "2026-12-05",
+   "name": "Standard Gaussian",
+   "signals": [
+    {
+     "date": "2026-03-19",
+     "signal": "YC Spring 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/standard-gaussian"
+    }
+   ]
+  },
+  "standardsignal": {
+   "first_seen": "2026-12-05",
+   "name": "Standard Signal",
+   "signals": [
+    {
+     "date": "2026-04-02",
+     "signal": "YC Spring 2026, team of 1",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/standard-signal"
+    }
+   ]
+  },
+  "stateofstick": {
+   "first_seen": "2026-12-05",
+   "name": "State of Stick, Co. Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $3,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2165443/000216544326000001/"
+    }
+   ]
+  },
+  "stoa": {
+   "first_seen": "2026-12-05",
+   "name": "Stoa",
+   "signals": [
+    {
+     "date": "2026-07-29",
+     "signal": "YC Summer 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/stoa"
+    }
+   ]
+  },
+  "stokespace": {
+   "first_seen": "2026-12-05",
+   "name": "Stoke Space Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $1,128,408,026 sold of $1,301,250,018 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1861415/000186141526000002/"
+    }
+   ]
+  },
+  "superprotocol": {
+   "first_seen": "2026-12-05",
+   "name": "Super Protocol Corp.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $8,721 sold of $8,721 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167783/000216778326000001/"
+    }
+   ]
+  },
+  "swarmdefense": {
+   "first_seen": "2026-12-05",
+   "name": "Swarm Defense Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $9,000,000 sold of $12,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130440/000213044026000005/"
+    }
+   ]
+  },
+  "symmatrics": {
+   "first_seen": "2026-12-05",
+   "name": "Symmatrics, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $5,468,767 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2032081/000203208126000004/"
+    }
+   ]
+  },
+  "talkdog": {
+   "first_seen": "2026-12-05",
+   "name": "Talk Dog, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $700,000 sold of $1,050,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2070435/000207043526000001/"
+    }
+   ]
+  },
+  "tinyguardian": {
+   "first_seen": "2026-12-05",
+   "name": "tinyGuardian Inc",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $1,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2164872/000213471826000124/"
+    }
+   ]
+  },
+  "totalis": {
+   "first_seen": "2026-12-05",
+   "name": "Totalis",
+   "signals": [
+    {
+     "date": "2026-03-29",
+     "signal": "YC Spring 2026, team of ?",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/totalis"
+    }
+   ]
+  },
+  "tovenai": {
+   "first_seen": "2026-12-05",
+   "name": "TovenAI",
+   "signals": [
+    {
+     "date": "2026-08-12",
+     "signal": "YC Summer 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/tovenai"
+    }
+   ]
+  },
+  "toyonai": {
+   "first_seen": "2026-12-05",
+   "name": "Toyon AI Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $17 sold of $17 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167869/000216786926000001/"
+    }
+   ]
+  },
+  "unifold": {
+   "first_seen": "2026-12-05",
+   "name": "Unifold",
+   "signals": [
+    {
+     "date": "2026-02-13",
+     "signal": "YC Winter 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/unifold"
+    }
+   ]
+  },
+  "upstageai": {
+   "first_seen": "2026-12-05",
+   "name": "Upstage AI, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $2,500,000 sold of $2,500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2092692/000209269226000001/"
+    }
+   ]
+  },
+  "uschemical": {
+   "first_seen": "2026-12-05",
+   "name": "US Chemical Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $124,499,826 sold of $179,999,807 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2070703/000207070326000004/"
+    }
+   ]
+  },
+  "valctrl": {
+   "first_seen": "2026-12-05",
+   "name": "ValCtrl",
+   "signals": [
+    {
+     "date": "2026-05-27",
+     "signal": "YC Spring 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/valctrl"
+    }
+   ]
+  },
+  "verdex": {
+   "first_seen": "2026-12-05",
+   "name": "Verdex",
+   "signals": [
+    {
+     "date": "2026-01-12",
+     "signal": "YC Winter 2026, team of 2",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/verdex"
+    }
+   ]
+  },
+  "verdictmachine": {
+   "first_seen": "2026-12-05",
+   "name": "Verdict Machine",
+   "signals": [
+    {
+     "date": "2026-08-10",
+     "signal": "YC Summer 2026, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/verdict-machine"
+    }
+   ]
+  },
+  "veroai": {
+   "first_seen": "2026-12-05",
+   "name": "Vero AI, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "held": true,
+     "signal": "Filed Form D: $50,000 sold of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2098269/000209339826000004/"
+    }
+   ]
+  },
+  "versine": {
+   "first_seen": "2026-12-05",
+   "name": "Versine",
+   "signals": [
+    {
+     "date": "2026-11-05",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/versine"
+    }
+   ]
+  },
+  "volaren": {
+   "first_seen": "2026-12-05",
+   "name": "Volaren",
+   "signals": [
+    {
+     "date": "2026-09-18",
+     "signal": "YC Fall 2026, team of 3",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/volaren"
+    }
+   ]
+  },
+  "vouch": {
+   "first_seen": "2026-12-05",
+   "name": "Vouch",
+   "signals": [
+    {
+     "date": "2026-10-25",
+     "signal": "YC Fall 2026, team of ?",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/vouchwealth"
+    }
+   ]
+  },
+  "wealor": {
+   "first_seen": "2026-12-05",
+   "name": "Wealor",
+   "signals": [
+    {
+     "date": "2026-05-28",
+     "signal": "YC Spring 2026, team of ?",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/wealor"
+    }
+   ]
+  },
+  "wellsort": {
+   "first_seen": "2026-12-05",
+   "name": "WellSort, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "held": true,
+     "signal": "Filed Form D: $76,117 sold of $1,200,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167609/000216760926000001/"
+    }
+   ]
+  },
+  "x1wealth": {
+   "first_seen": "2026-12-05",
+   "name": "X1 Wealth Technologies, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "held": true,
+     "signal": "Filed Form D: $250,000 sold of $500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2167346/000216734626000001/"
+    }
+   ]
+  },
+  "zolvo": {
+   "first_seen": "2026-12-05",
+   "name": "Zolvo",
+   "signals": [
+    {
+     "date": "2026-03-13",
+     "signal": "YC Spring 2026, team of 4",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/zolvo"
+    }
+   ]
+  }
+ },
+ "last_run": "2026-12-05T02:35:40",
+ "sources": {
+  "Alliance": {
+   "last_ok": "2026-12-05"
+  },
+  "Base blog": {
+   "last_ok": "2026-12-05"
+  },
+  "Circle Alliance Directory": {
+   "last_ok": "2026-12-05"
+  },
+  "CoinDesk": {
+   "last_ok": "2026-12-05"
+  },
+  "Cointelegraph": {
+   "last_ok": "2026-12-05"
+  },
+  "Cointelegraph business": {
+   "last_ok": "2026-12-05"
+  },
+  "Cointelegraph stablecoin": {
+   "last_ok": "2026-12-05"
+  },
+  "Colosseum blog": {
+   "last_ok": "2026-12-05"
+  },
+  "DL News": {
+   "last_ok": "2026-12-05"
+  },
+  "Decrypt": {
+   "last_ok": "2026-12-05"
+  },
+  "FinTech Global": {
+   "last_ok": "2026-12-05"
+  },
+  "Finextra": {
+   "last_ok": "2026-12-05"
+  },
+  "Finovate blog": {
+   "last_ok": "2026-12-05"
+  },
+  "Fintech Futures": {
+   "last_ok": "2026-12-05"
+  },
+  "Mastercard Start Path": {
+   "last_ok": "2026-12-05"
+  },
+  "PYMNTS": {
+   "last_ok": "2026-12-05"
+  },
+  "Payments Dive": {
+   "last_ok": "2026-12-05"
+  },
+  "SEC Form D filings": {
+   "last_ok": "2026-12-05"
+  },
+  "Sifted": {
+   "last_ok": "2026-12-05"
+  },
+  "Tearsheet": {
+   "last_ok": "2026-12-05"
+  },
+  "TechCrunch fintech": {
+   "last_ok": "2026-12-05"
+  },
+  "TechCrunch venture": {
+   "last_ok": "2026-12-05"
+  },
+  "The Block": {
+   "last_ok": "2026-12-05"
+  },
+  "This Week in Fintech": {
+   "last_ok": "2026-12-05"
+  },
+  "Y Combinator directory": {
+   "last_ok": "2026-12-05"
+  },
+  "a16z CSX": {
+   "last_ok": "2026-12-05"
+  },
+  "a16z Speedrun": {
+   "last_ok": "2026-12-05"
+  }
+ }
+}
