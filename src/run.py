@@ -87,14 +87,19 @@ def triage_company(item: dict, filters: dict) -> tuple[bool, str]:
     return True, ""
 
 
-# --------------------------------------------------------------------------- run
-def run(only: str | None, dry_run: bool) -> int:
-    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text())["sources"]
+def load_filters() -> dict:
     filters = yaml.safe_load((ROOT / "config" / "filters.yaml").read_text())
     # Customer names can also come from a secret, so they need not sit in a public file.
     filters["known_customers"] = (filters.get("known_customers") or []) + [
         n.strip() for n in os.environ.get("KNOWN_CUSTOMERS", "").split(",") if n.strip()
     ]
+    return filters
+
+
+# --------------------------------------------------------------------------- run
+def run(only: str | None, dry_run: bool) -> int:
+    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text())["sources"]
+    filters = load_filters()
     state = load_state()
     now = now_utc()
     today = now.strftime("%Y-%m-%d")
@@ -234,7 +239,7 @@ def run(only: str | None, dry_run: bool) -> int:
         except Exception as exc:  # the sheet is a display; a problem there must not lose the run
             sheet, sheet_note = None, f"FAILED to open the sheet: {type(exc).__name__}: {exc}"
 
-    judged_note = judge.judge_candidates(candidates, ROOT / "config")
+    judged_note = judge.assess(candidates, ROOT / "config")
     # A headline the judge found irrelevant is noise, not a rejected lead: it goes to the
     # dropped list for auditing and never reaches the sheet. Rejected companies do reach the Archive tab.
     noise = [c for c in candidates if c["kind"] == "article" and c["bucket"] == "No use case"]

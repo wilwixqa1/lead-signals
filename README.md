@@ -10,8 +10,10 @@ Finds companies worth contacting, once a day, and writes them to a list.
    A company that shows up again from a different source is kept and marked as a repeat signal.
 3. **Filter.** News headlines must mention a topic word and an event word from `config/filters.yaml`.
    Competitors and known customers are removed.
-4. **Judge.** If a Claude API key is set, Claude reads each candidate against `config/rubric.md`
-   and assigns a bucket. Without a key, candidates stay "Unjudged".
+4. **Judge.** If a Claude API key is set, Claude judges in two passes against `config/rubric.md`:
+   a quick pass on the one-line description, then, for what survives, a final pass after the script
+   has read the company's website (or the article) and searched the site's code for wallet-provider
+   names. Without a key, candidates stay "Unjudged".
 5. **Write.** Results go to the `out` folder.
 
 ## Where to look
@@ -51,7 +53,11 @@ Tested against a stand-in only (`tests/test_sheet.py`); it has not yet written t
 
 - X and Grok searches
 - Pushing approved leads into Clay
-- Opening the article behind a headline to pull out the company and its website
+
+## Re-judging after a rubric change
+
+Change `rejudge-now.txt` (any edit) and push. GitHub re-judges every row in `out/candidates_all.csv`
+with the current rubric and writes `out/rejudge_report.md`.
 
 ## Running it by hand
 

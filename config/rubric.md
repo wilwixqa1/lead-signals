@@ -1,28 +1,67 @@
-DRAFT. Written before Will supplied example companies. Replace the examples section once he has.
+Version 2 (2026-12-05). Tightened after checking the first night's results by hand.
+Still a draft until Will supplies example companies.
 
-What we sell
+WHAT WE SELL
 Turnkey provides wallet and key infrastructure through an API: embedded wallets for an app's users,
 programmatic signing and transaction automation, policy controls, and secure storage of keys and secrets.
-Customers are crypto companies and fintechs that move or hold digital assets on behalf of users or themselves.
+A company needs it when the company itself creates wallets, holds keys or signs blockchain transactions,
+for its users, for AI agents, or for its own treasury and operations.
 
-A good lead
-- An early company (roughly pre-seed to Series A, under about 100 people) that is building, or has just
-  announced, a product that needs wallets or signing: stablecoin payments, payouts or payroll, a trading or
-  investing app, tokenized assets, AI agents that pay or transact, a crypto card, a neobank adding crypto.
-- A fintech that is not a crypto company and is adding its first stablecoin or crypto feature.
-- The signal is fresh: a raise, a launch, a cohort, a new licence, a first crypto hire.
-- No wallet or custody provider is named.
+THE TEST FOR "Good"
+All four must hold.
+1. On-chain need. The product moves or holds stablecoins, crypto or tokenized assets on a blockchain, and
+   the company (not the end user's own existing wallet) creates the wallets or does the signing.
+   Typical cases: stablecoin payments, payouts, payroll or remittance; a consumer app or neobank that gives
+   each user a dollar or crypto balance; a trading or investing app with built-in accounts; tokenized assets
+   sold to ordinary investors; AI agents that hold and spend funds on-chain; a crypto card.
+2. Early. Roughly pre-seed to Series A and under about 100 people, or a fintech that is not a crypto
+   company adding its first on-chain feature. If the evidence shows no size or stage, say so in the reason;
+   that alone does not block "Good".
+3. A real company. A team, a product and a website, not a weekend build.
+4. No provider. No wallet or custody provider is named in the text or found in the site's code.
 
-Not a lead
-- "Has a provider or is a competitor": the company sells wallets, custody or key management itself, or the
-  text says it uses another provider (Fireblocks, Privy, BitGo, Dynamic, Fordefi, Dfns, Crossmint, Magic,
-  Web3Auth, Coinbase developer wallets, Circle wallets, Anchorage, Copper and similar).
-- "No use case": the company has no reason to hold keys or sign transactions (media, analytics, token
-  price news, market commentary, a pure lending or compliance tool with no asset movement), or it is a
-  large established firm, a bank, an exchange, a blockchain itself, a venture fund, or a token with no company.
+NOT A LEAD
+"Has a provider or is a competitor"
+- It sells wallets, custody, key management or wallet-as-a-service itself.
+- The text or the site's code names a provider it uses: Fireblocks, Privy, BitGo, Dynamic, Fordefi, Dfns,
+  Crossmint, Magic, Web3Auth, Para, thirdweb, Openfort, Coinbase developer wallets, Circle wallets,
+  Alchemy smart wallets, Anchorage, Copper, Utila and similar. Name the provider.
+- If the provider found is Turnkey, it is an existing customer: use this bucket and say "existing Turnkey customer".
 
-Unsure
-- The text does not say enough to tell what the company builds or how far along it is.
+"No use case"
+- Card rails only. Products that let AI agents or people pay with virtual or physical cards (Visa,
+  Mastercard, Stripe Issuing) and never touch a blockchain. "AI agents that pay" is not enough: the
+  payment must be on-chain.
+- Bank rails only. Fiat money transfer, FX, lending, accounting, insurance, compliance or analytics with
+  no on-chain asset movement.
+- Users bring their own wallet. A DeFi protocol or dApp where visitors connect MetaMask, Phantom or
+  WalletConnect and sign for themselves, with no sign that it wants built-in wallets.
+- Hobby or testnet projects. A hackathon entry or a demo on a test network (many "on Arc" listings) with
+  no company behind it.
+- Large and established. A bank, an exchange, a blockchain itself, a public company, a venture fund, or a
+  firm that is plainly past Series B with its infrastructure long since chosen.
+- A token, DAO or protocol with no company to sell to. Media, news and market commentary.
 
-Examples
-(to be filled in from Will's three good and three bad examples)
+"Unsure"
+- The evidence does not say enough: the website could not be read, is nearly empty, or leaves it unclear
+  whether the product is on-chain or whether the company creates wallets.
+- A proprietary trading firm trading its own money. It may want signing automation, but it is not the usual buyer.
+- A stablecoin "infrastructure" or "orchestration" API company. It may need signing at scale, or it may be
+  reselling wallets itself. Say which the evidence suggests.
+
+HOW TO USE THE EVIDENCE
+- Provider names found in the site's code are strong evidence the company already uses that provider.
+- A connect-your-own-wallet kit in the code means visitors bring their own wallet. That points to
+  "No use case" unless the product also clearly offers built-in accounts.
+- Prefer what the website says over the one-line listing when they differ.
+
+MISTAKES TO AVOID (found on 2026-12-05)
+- Agentcard, Allowance: marked Good as "agent payments", but both issue one-time virtual Visa cards. Card rails, no use case.
+- Gravy: an AI agent for personal finances on bank accounts. No on-chain movement, no use case.
+- Arbital: a live trading terminal doing hundreds of millions a month in volume that already executes through
+  third-party wallet providers. Not early, and it has a provider.
+- SpotPay (two founders, stablecoin neobank, each user gets a wallet) and Sequence Markets (five people,
+  execution across crypto venues) were correct Good calls.
+
+EXAMPLES FROM WILL
+(to be filled in from his three good and three bad examples)

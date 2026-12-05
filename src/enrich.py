@@ -1,0 +1,157 @@
+"""Enrichment: before the final judgment, read what each company says about itself.
+
+For every candidate that survived the first pass this step
+  1. finds the company's website (given by the source, or taken from its directory page),
+  2. reads the homepage text,
+  3. looks through the site's code for the names of wallet providers,
+and for a news headline it reads the article instead.
+
+Everything it gathers is evidence for the judge. It decides nothing itself.
+"""
+from __future__ import annotations
+
+import re
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+
+from .collectors import BROWSER_UA
+
+TIMEOUT = 15
+WORKERS = 12
+TEXT_LIMIT = 2500
+
+# What a provider's name looks like inside a website's code. A hit means the
+# site loads or links that provider's software, which is strong evidence the
+# company already uses it.
+PROVIDER_MARKS = {
+    "Turnkey": ["turnkey.com", "@turnkey/", "turnkey-sdk"],
+    "Privy": ["privy.io", "privy-io", "@privy-io"],
+    "Fireblocks": ["fireblocks"],
+    "Dynamic": ["dynamic.xyz", "dynamic-labs", "dynamicauth"],
+    "Web3Auth": ["web3auth"],
+    "Magic": ["magic.link", "magic-sdk"],
+    "Crossmint": ["crossmint"],
+    "thirdweb": ["thirdweb"],
+    "Coinbase developer wallets": ["cdp.coinbase", "coinbase.com/developer-platform", "@coinbase/cdp", "onchainkit"],
+    "Circle wallets": ["circle.com/wallets", "programmable-wallets", "w3s-pw-web-sdk"],
+    "Para": ["getpara.com", "usecapsule", "@getpara"],
+    "Dfns": ["dfns.co", "@dfns/"],
+    "Fordefi": ["fordefi"],
+    "BitGo": ["bitgo"],
+    "Utila": ["utila.io"],
+    "Openfort": ["openfort"],
+    "Alchemy smart wallets": ["account-kit", "alchemy.com/smart-wallets", "@account-kit"],
+    "Safe": ["safe.global", "@safe-global"],
+}
+# These are not providers. They mean visitors connect a wallet they already own.
+BRING_YOUR_OWN_MARKS = ["rainbowkit", "web3modal", "walletconnect", "connectkit", "wallet-adapter", "reown"]
+
+NOT_A_COMPANY_SITE = (
+    "circle.com", "partnerpage.io", "linkedin.com", "twitter.com", "x.com", "facebook.com", "youtube.com",
+    "instagram.com", "github.com", "t.me", "telegram.org", "discord.gg", "discord.com", "medium.com", "google.com",
+    "apple.com", "ycombinator.com", "tiktok.com", "wa.me", "whatsapp.com", "calendly.com", "notion.site",
+)
+
+
+def _get(url: str) -> str:
+    resp = requests.get(url, headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.8"}, timeout=TIMEOUT)
+    resp.raise_for_status()
+    return resp.text[:600_000]
+
+
+def find_company_site(page_html: str, page_url: str) -> str:
+    """On a directory's page about one member, return the member's own website."""
+    here = urlparse(page_url).netloc
+    for a in BeautifulSoup(page_html, "html.parser").find_all("a", href=True):
+        href = urljoin(page_url, a["href"])
+        host = urlparse(href).netloc.lower().removeprefix("www.")
+        if not href.startswith("http") or not host or host == here:
+            continue
+        if any(host == d or host.endswith("." + d) for d in NOT_A_COMPANY_SITE):
+            continue
+        return f"{urlparse(href).scheme}://{urlparse(href).netloc}"
+    return ""
+
+
+def page_text(page_html: str, limit: int = TEXT_LIMIT) -> str:
+    soup = BeautifulSoup(page_html, "html.parser")
+    title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    meta = soup.find("meta", attrs={"name": "description"}) or soup.find("meta", attrs={"property": "og:description"})
+    description = meta.get("content", "").strip() if meta else ""
+    for tag in soup(["script", "style", "noscript", "svg", "nav", "footer", "form"]):
+        tag.decompose()
+    body = re.sub(r"\s+", " ", soup.get_text(" ")).strip()
+    return " | ".join(x for x in [title, description, body] if x)[:limit]
+
+
+def provider_marks(page_html: str) -> tuple[list[str], bool]:
+    """Return (providers named in the site's code, whether it uses a connect-your-own-wallet kit)."""
+    low = page_html.lower()
+    found = [name for name, marks in PROVIDER_MARKS.items() if any(m in low for m in marks)]
+    return found, any(m in low for m in BRING_YOUR_OWN_MARKS)
+
+
+def _app_link(page_html: str, site: str) -> str:
+    """A link from the marketing page to the product itself (app.example.com), where the wallet code lives."""
+    root = ".".join(urlparse(site).netloc.split(".")[-2:])
+    for a in BeautifulSoup(page_html, "html.parser").find_all("a", href=True):
+        host = urlparse(urljoin(site, a["href"])).netloc.lower()
+        if host.endswith(root) and host.split(".")[0] in ("app", "dashboard", "my", "web", "wallet", "portal", "trade"):
+            return f"https://{host}"
+    return ""
+
+
+def enrich_one(c: dict) -> None:
+    c.setdefault("_evidence", "")
+    c.setdefault("_providers", [])
+    c.setdefault("_own_wallet", False)
+    try:
+        if c["kind"] == "article":
+            c["_evidence"] = page_text(_get(c["link"]), 3000)
+            c["_site_status"] = "article read"
+            return
+        site = c.get("website", "")
+        if not site and c.get("link"):
+            directory_page = _get(c["link"])
+            site = find_company_site(directory_page, c["link"])
+            # The directory's own page usually says more than its one-line listing.
+            c["_evidence"] = "Directory page: " + page_text(directory_page, 900) + " || "
+        if not site:
+            c["_site_status"] = "no website found"
+            return
+        c["website"] = site
+        home = _get(site)
+        providers, own_wallet = provider_marks(home)
+        text = page_text(home)
+        app = _app_link(home, site)
+        if app:
+            try:
+                app_html = _get(app)
+                more, own2 = provider_marks(app_html)
+                providers = sorted(set(providers) | set(more))
+                own_wallet = own_wallet or own2
+            except Exception:  # noqa: BLE001 - the product page is a bonus, not required
+                pass
+        c["_evidence"] += "Website: " + text
+        c["_providers"], c["_own_wallet"] = providers, own_wallet
+        c["_site_status"] = "website read" if len(text) > 200 else "website nearly empty (may need a browser to load)"
+    except Exception as exc:  # noqa: BLE001 - one dead website must not stop the rest
+        c["_site_status"] = f"website not reachable ({type(exc).__name__})"
+
+
+def enrich(candidates: list[dict]) -> str:
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        list(pool.map(enrich_one, candidates))
+    status = [c.get("_site_status", "") for c in candidates]
+    read = sum(s in ("website read", "article read") for s in status)
+    with_provider = sum(bool(c.get("_providers")) for c in candidates)
+    return (
+        f"{read} of {len(candidates)} websites or articles read, "
+        f"{sum(s.startswith('website not reachable') for s in status)} not reachable, "
+        f"{sum(s == 'no website found' for s in status)} with no website found, "
+        f"{sum(s.startswith('website nearly empty') for s in status)} nearly empty; "
+        f"a provider's name found in the code of {with_provider}"
+    )
