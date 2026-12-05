@@ -29,3 +29,5 @@
 | Y Combinator directory | Has a provider or is a competitor | 2 |
 | Y Combinator directory | No use case | 70 |
 | Y Combinator directory | Unsure | 10 |
+
+Provider check added afterwards (run by hand on the Good rows): searched the web for a wallet provider for 71 of 71 finalists and found one for 35. Good after the check: 36.

@@ -13,7 +13,9 @@ Finds companies worth contacting, once a day, and writes them to a list.
 4. **Judge.** If a Claude API key is set, Claude judges in two passes against `config/rubric.md`:
    a quick pass on the one-line description, then, for what survives, a final pass after the script
    has read the company's website (or the article) and searched the site's code for wallet-provider
-   names. Without a key, candidates stay "Unjudged".
+   names. Finalists whose source gives no website have it looked up by web search, and every
+   finalist gets a web search for a wallet provider it already uses (case studies, docs, help centres).
+   Without a key, candidates stay "Unjudged".
 5. **Write.** Results go to the `out` folder.
 
 ## Where to look

@@ -178,7 +178,25 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
 
     for c in survivors:
         c["reason"] = f"{c['reason']} [{c.get('_site_status', 'site not read')}]"
+    note += ". " + apply_provider_check([c for c in survivors if c["bucket"] == "Good" and c["kind"] == "company"])
     return note + f". {sum(c['bucket'] == 'Good' for c in candidates)} Good in total. Model: {MODEL}"
+
+
+def apply_provider_check(finalists: list[dict]) -> str:
+    """Last gate before a lead is called Good: search the web for a provider it already uses."""
+    note = sitefinder.check_providers(finalists)
+    for c in finalists:
+        provider = c.get("_provider_found", "")
+        if provider:
+            c["bucket"] = "Has a provider or is a competitor"
+            c["provider_mentioned"] = provider
+            lead_in = "Existing Turnkey customer. " if "turnkey" in provider.lower() else f"Already uses {provider}. "
+            c["reason"] = lead_in + c.get("_provider_evidence", "") + " | Before that check: " + c["reason"]
+        elif c.get("_provider_checked"):
+            c["reason"] += " No provider found by web search."
+        else:
+            c["reason"] += " Provider not checked (the search failed)."
+    return note
 
 
 def judge_candidates(candidates: list[dict], config_dir: pathlib.Path) -> str:
