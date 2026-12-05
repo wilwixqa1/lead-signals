@@ -285,7 +285,7 @@ def write_outputs(candidates, dropped, health, samples, today, judged_note) -> N
     lines = [
         f"# Source health, {today}",
         "",
-        f"{ok} of {len(health)} sources answered. {len(candidates)} candidates kept, {len(dropped)} dropped by the word filters.",
+        f"{ok} of {len(health)} sources answered. {len(candidates)} candidates kept, {len(dropped)} dropped as not relevant (by Claude when a key is set, otherwise by the word lists).",
         *("Judging: " + judged_note).split("\n"),
         "",
         "| Source | Priority | Status | Fetched | New | Kept | Note |",
