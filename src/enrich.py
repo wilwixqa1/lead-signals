@@ -11,6 +11,8 @@ Everything it gathers is evidence for the judge. It decides nothing itself.
 from __future__ import annotations
 
 import re
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
@@ -50,14 +52,30 @@ PROVIDER_MARKS = {
 BRING_YOUR_OWN_MARKS = ["rainbowkit", "web3modal", "walletconnect", "connectkit", "wallet-adapter", "reown"]
 
 NOT_A_COMPANY_SITE = (
-    "circle.com", "partnerpage.io", "linkedin.com", "twitter.com", "x.com", "facebook.com", "youtube.com",
+    "circle.com", "usdc.com", "partnerpage.io", "googletagmanager.com", "linkedin.com", "twitter.com", "x.com", "facebook.com", "youtube.com",
     "instagram.com", "github.com", "t.me", "telegram.org", "discord.gg", "discord.com", "medium.com", "google.com",
     "apple.com", "ycombinator.com", "tiktok.com", "wa.me", "whatsapp.com", "calendly.com", "notion.site",
 )
 
 
+# A directory serves hundreds of member pages from one host. Asking for a dozen at once got
+# most requests refused on the first full run, so these hosts are read two at a time, with retries.
+POLITE_HOSTS = {"partners.circle.com": threading.Semaphore(2)}
+
+
 def _get(url: str) -> str:
-    resp = requests.get(url, headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.8"}, timeout=TIMEOUT)
+    gate = POLITE_HOSTS.get(urlparse(url).netloc.lower())
+    headers = {"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.8"}
+    if gate is None:
+        resp = requests.get(url, headers=headers, timeout=TIMEOUT)
+        resp.raise_for_status()
+        return resp.text[:600_000]
+    for wait in (0, 4, 10, 25):
+        with gate:
+            time.sleep(wait or 0.25)
+            resp = requests.get(url, headers=headers, timeout=TIMEOUT)
+        if resp.status_code not in (403, 429, 500, 502, 503):
+            break
     resp.raise_for_status()
     return resp.text[:600_000]
 
@@ -104,6 +122,28 @@ def _app_link(page_html: str, site: str) -> str:
     return ""
 
 
+def read_site(c: dict) -> None:
+    """Read the company's own website into the evidence, and look for provider names in its code."""
+    site = c["website"]
+    try:
+        home = _get(site)
+        providers, own_wallet = provider_marks(home)
+        text = page_text(home)
+        app = _app_link(home, site)
+        if app:
+            try:
+                more, own2 = provider_marks(_get(app))
+                providers = sorted(set(providers) | set(more))
+                own_wallet = own_wallet or own2
+            except Exception:  # noqa: BLE001 - the product page is a bonus, not required
+                pass
+        c["_evidence"] = c.get("_evidence", "") + "Website: " + text
+        c["_providers"], c["_own_wallet"] = providers, own_wallet
+        c["_site_status"] = "website read" if len(text) > 200 else "website nearly empty (may need a browser to load)"
+    except Exception as exc:  # noqa: BLE001 - one dead website must not stop the rest
+        c["_site_status"] = f"website not reachable ({type(exc).__name__})"
+
+
 def enrich_one(c: dict) -> None:
     c.setdefault("_evidence", "")
     c.setdefault("_providers", [])
@@ -113,45 +153,43 @@ def enrich_one(c: dict) -> None:
             c["_evidence"] = page_text(_get(c["link"]), 3000)
             c["_site_status"] = "article read"
             return
-        site = c.get("website", "")
-        if not site and c.get("link"):
+        if not c.get("website") and c.get("link"):
+            # A directory's page about the member: categories, chains, what it does. Useful by itself,
+            # and sometimes it links to the member's site (Circle's does not).
             directory_page = _get(c["link"])
-            site = find_company_site(directory_page, c["link"])
-            # The directory's own page usually says more than its one-line listing.
-            c["_evidence"] = "Directory page: " + page_text(directory_page, 900) + " || "
-        if not site:
-            c["_site_status"] = "no website found"
-            return
-        c["website"] = site
-        home = _get(site)
-        providers, own_wallet = provider_marks(home)
-        text = page_text(home)
-        app = _app_link(home, site)
-        if app:
-            try:
-                app_html = _get(app)
-                more, own2 = provider_marks(app_html)
-                providers = sorted(set(providers) | set(more))
-                own_wallet = own_wallet or own2
-            except Exception:  # noqa: BLE001 - the product page is a bonus, not required
-                pass
-        c["_evidence"] += "Website: " + text
-        c["_providers"], c["_own_wallet"] = providers, own_wallet
-        c["_site_status"] = "website read" if len(text) > 200 else "website nearly empty (may need a browser to load)"
-    except Exception as exc:  # noqa: BLE001 - one dead website must not stop the rest
-        c["_site_status"] = f"website not reachable ({type(exc).__name__})"
+            profile = page_text(directory_page, 2200).split("Ready to connect with")[0]
+            c["_evidence"] = "Directory profile: " + profile + " || "
+            c["website"] = find_company_site(directory_page, c["link"])
+            c["_site_status"] = "directory profile read, its own website not read"
+    except Exception as exc:  # noqa: BLE001
+        c["_site_status"] = f"page not reachable ({type(exc).__name__})"
+    if c.get("website"):
+        read_site(c)
+    elif "_site_status" not in c:
+        c["_site_status"] = "no website known"
 
 
 def enrich(candidates: list[dict]) -> str:
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         list(pool.map(enrich_one, candidates))
     status = [c.get("_site_status", "") for c in candidates]
-    read = sum(s in ("website read", "article read") for s in status)
     with_provider = sum(bool(c.get("_providers")) for c in candidates)
     return (
-        f"{read} of {len(candidates)} websites or articles read, "
-        f"{sum(s.startswith('website not reachable') for s in status)} not reachable, "
-        f"{sum(s == 'no website found' for s in status)} with no website found, "
+        f"Of {len(candidates)}: {sum(s == 'website read' for s in status)} websites read, "
+        f"{sum(s == 'article read' for s in status)} articles read, "
+        f"{sum(s.startswith('directory profile read') for s in status)} directory profiles read (no website yet), "
+        f"{sum('not reachable' in s for s in status)} not reachable, "
         f"{sum(s.startswith('website nearly empty') for s in status)} nearly empty; "
         f"a provider's name found in the code of {with_provider}"
+    )
+
+
+def read_sites(candidates: list[dict]) -> str:
+    """Read the websites of candidates whose site was only just found."""
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        list(pool.map(read_site, candidates))
+    status = [c.get("_site_status", "") for c in candidates]
+    return (
+        f"{sum(s == 'website read' for s in status)} of {len(candidates)} of those websites read, "
+        f"a provider's name found in the code of {sum(bool(c.get('_providers')) for c in candidates)}"
     )
