@@ -1,15 +1,15 @@
-# Re-judge report, 2026-12-07 08:01 UTC
+# Re-judge report, 2026-12-07 08:21 UTC
 
-1605 rows. Headlines only. first pass judged 19 of 19 and kept 4 for a closer look. researched 4 headlines by web search and found a company behind 4. Of 4: 4 websites read, 0 articles read, 0 directory profiles read (no website yet), 0 not reachable, 0 nearly empty; a provider's name found in the code of 0. Second pass judged 4 of 4 with that evidence: 0 good leads. no provider checks. In total: 0 Good, 0 Good that use a competitor. Model: claude-sonnet-5-5
+1681 rows. X sources only. first pass judged 56 of 76 and kept 70 for a closer look. researched 70 companies found on X by web search and found details for 64. Of 70: 53 websites read, 0 articles read, 0 directory profiles read (no website yet), 5 not reachable, 4 nearly empty; a provider's name found in the code of 2. Second pass judged 70 of 70 with that evidence: 11 good leads. searched the web for a wallet provider for 7 of 7 finalists and found one for 4. In total: 3 Good, 8 Good that use a competitor. Model: claude-sonnet-5-5
 
 | Bucket | Before | After |
 | --- | --- | --- |
-| Competitor | 142 | 143 |
-| Existing customer | 3 | 3 |
-| Good | 37 | 37 |
-| Good, uses a competitor | 104 | 104 |
-| No use case | 761 | 764 |
-| Unsure | 558 | 554 |
+| Competitor | 145 | 148 |
+| Existing customer | 4 | 4 |
+| Good | 44 | 40 |
+| Good, uses a competitor | 108 | 112 |
+| No use case | 777 | 787 |
+| Unsure | 603 | 590 |
 
 | Source | Bucket | Rows |
 | --- | --- | --- |
@@ -28,9 +28,19 @@
 | Finextra | No use case | 1 |
 | Finovate blog | No use case | 3 |
 | Fintech Futures | No use case | 2 |
+| Grok X search | Competitor | 1 |
+| Grok X search | Good, uses a competitor | 1 |
+| Grok X search | No use case | 2 |
+| Grok X search | Unsure | 3 |
 | PYMNTS | No use case | 1 |
 | The Block | No use case | 1 |
 | This Week in Fintech | No use case | 1 |
+| X search | Competitor | 4 |
+| X search | Existing customer | 1 |
+| X search | Good | 3 |
+| X search | Good, uses a competitor | 7 |
+| X search | No use case | 21 |
+| X search | Unsure | 33 |
 | Y Combinator directory | Existing customer | 1 |
 | Y Combinator directory | Good | 2 |
 | Y Combinator directory | Good, uses a competitor | 1 |
