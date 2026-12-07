@@ -187,9 +187,24 @@ def build_today(new_leads: list[dict], today: str, checked: bool) -> list[dict]:
         0 if days_old(r) <= 14 else 1, days_old(r) if days_old(r) <= 14 else 0, freedom(r),
         0 if r.get("Bucket") == "Good" else 1,
     ))
+    # One company can sit on two rows under slightly different names; keep the better-ranked one.
+    seen_sites, unique = set(), []
+    for r in eligible:
+        site = attio.host(r.get("Website", ""))
+        if site and site in seen_sites:
+            continue
+        seen_sites.add(site)
+        unique.append(r)
+    eligible = unique
     personal = [r for r in eligible if r["Priority"] == "A"][:TODAY_PERSONAL]
     automated = [r for r in eligible if r["Priority"] == "B"][:TODAY_SIZE - len(personal)]
     spare = [r for r in eligible if r["Priority"] == "A"][TODAY_PERSONAL:TODAY_PERSONAL + TODAY_SIZE - len(personal) - len(automated)]
+
+    def latest_signal(row: dict) -> str:
+        """The newest thing known about the company: the last later signal if there is one."""
+        later = [s.strip() for s in str(row.get("Other signals", "")).split("; ") if s.strip()]
+        dated = [s for s in later if s[:10] == str(row.get("Signal date", ""))[:10] or s[:4].isdigit()]
+        return dated[-1] if dated and str(row.get("Signal date", "")) else row.get("Signal", "")
 
     def who(row: dict) -> str:
         if row.get("Stage") in ("Growth", "Large"):
@@ -202,7 +217,7 @@ def build_today(new_leads: list[dict], today: str, checked: bool) -> list[dict]:
         rows.append({
             "#": number, "Company": r.get("Company", ""), "Priority": r.get("Priority", ""),
             "Outreach": "Personal email" if r.get("Priority") == "A" else "Automated",
-            "Why today": (r.get("Signal", "") + (f" ({when})" if when else ""))[:260],
+            "Why today": (latest_signal(r) + (f" ({when})" if when else ""))[:260],
             "What it does": r.get("What it does", ""), "Funding": r.get("Funding", ""), "Provider named": r.get("Provider named", ""),
             "Attio status": r.get("Attio status", "") or ("Not in Attio" if checked else "Attio not checked yet"),
             "Attio note": r.get("Attio note", ""), "Who to contact": who(r), "Website": r.get("Website", ""),

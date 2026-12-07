@@ -151,7 +151,7 @@ def read_intake_files(state: dict, today: str) -> list[dict]:
                 row["fetched"] += 1
                 row["items"].append({
                     "kind": "company", "source": source, "title": company, "summary": note[:400],
-                    "url": line.get("linkedin") or website, "date": today,
+                    "url": line.get("linkedin") or website, "date": "",
                     "signal": f"{source} list" + (f": {note}" if note else ""), "website": website,
                 })
             done[path.name] = mark

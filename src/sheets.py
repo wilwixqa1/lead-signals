@@ -31,7 +31,8 @@ def connect():
         return None
     import gspread  # imported here so the run works without it when no sheet is configured
 
-    client = gspread.service_account_from_dict(json.loads(creds))
+    # Google allows 60 reads a minute. The backing-off client waits and retries instead of failing.
+    client = gspread.service_account_from_dict(json.loads(creds), http_client=gspread.BackOffHTTPClient)
     return LeadsSheet(client.open_by_key(sheet_id))
 
 
