@@ -98,6 +98,8 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
         elif key in by_key:
             existing = by_key[key]
             existing["Other signals"] = "; ".join(x for x in [existing.get("Other signals", ""), fresh] if x)
+            if str(row.get("Signal date", "")) > str(existing.get("Signal date", "")):
+                existing["Signal date"] = row["Signal date"]  # a fresh event moves the lead up the list
         else:
             kept.append(row)
             by_key[key] = row

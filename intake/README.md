@@ -23,6 +23,22 @@ company,website,linkedin,note,source
 Acme Pay,https://acmepay.com,https://www.linkedin.com/company/acme-pay,"Saved search: stablecoin payments, 11-50 people",Sales Navigator
 ```
 
+## Alerts: something that happened at a company
+
+A second kind of file reports events, for example from the Sales Navigator alerts feed. It is told
+apart by having an `alert` column.
+
+| Column | What goes in it |
+| --- | --- |
+| `company` | The company's name |
+| `alert` | What happened: a post, a funding round, a new senior hire, a hiring surge |
+| `date` | When, as YYYY-MM-DD |
+| `link` | A link to the post or news item, if there is one |
+| `source` | Defaults to `Sales Navigator alerts` |
+
+An alert about a company already on the sheet is added to its row as a new signal and moves the row
+up. It is not judged again. An alert about a company not yet on the sheet makes it a new candidate.
+
 ## What happens
 
 - Each file is read once. If a file is changed later, it is read again and only companies not seen

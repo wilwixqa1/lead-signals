@@ -92,15 +92,26 @@ def triage_company(item: dict, filters: dict) -> tuple[bool, str]:
 
 
 def read_intake_files(state: dict, today: str) -> list[dict]:
-    """Read CSV files in the intake folder that are new or have changed. One health row per file."""
+    """Read CSV files in the intake folder that are new or have changed. One health row per file.
+
+    Two kinds of file, told apart by the header:
+      a list of companies   company, website, linkedin, note, source
+      a list of alerts      company, alert, date, link, source   (something that happened at a company)
+    A company from a list is judged like any other. An alert about a company already on file is attached
+    to that company as a fresh signal, without judging it again; an alert about an unknown company makes
+    it a new candidate.
+    """
     done = state.setdefault("intake_files", {})
+    seen_alerts = state.setdefault("alerts_seen", {})
+    known = _latest_rows()
     results = []
     for path in sorted((ROOT / "intake").glob("*.csv")):
         raw = path.read_bytes()
         mark = hashlib.sha256(raw).hexdigest()
         if done.get(path.name) == mark:
             continue
-        row = {"source": f"Intake file: {path.name}", "priority": "", "status": "OK", "fetched": 0, "new": 0, "kept": 0, "note": "", "items": []}
+        row = {"source": f"Intake file: {path.name}", "priority": "", "status": "OK", "fetched": 0, "new": 0, "kept": 0,
+               "note": "", "items": [], "signals": []}
         try:
             for line in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
                 line = {(k or "").strip().lower(): (v or "").strip() for k, v in line.items()}
@@ -110,19 +121,55 @@ def read_intake_files(state: dict, today: str) -> list[dict]:
                 website = line.get("website", "")
                 if website and not website.startswith("http"):
                     website = "https://" + website
+                alert = line.get("alert") or line.get("event") or ""
+                if alert:
+                    source = line.get("source") or "Sales Navigator alerts"
+                    when = line.get("date", "")[:10]
+                    when = when if re.fullmatch(r"\d{4}-\d{2}-\d{2}", when) else today
+                    link = line.get("link") or line.get("linkedin") or ""
+                    stamp = hashlib.sha256(f"{company_key(company)}|{alert.lower()}|{when}".encode()).hexdigest()[:16]
+                    if stamp in seen_alerts:
+                        continue
+                    seen_alerts[stamp] = today
+                    row["fetched"] += 1
+                    before = known.get(company_key(company))
+                    if before:  # already judged: carry its standing, add the new event
+                        row["signals"].append({
+                            **{c: before.get(c, "") for c in COLUMNS},
+                            "date_found": today, "source": source, "signal": alert[:220], "signal_date": when,
+                            "link": link or before.get("link", ""), "headline": "", "backfill": "",
+                            "repeat_signal": f"yes: also {before.get('source', '')} ({before.get('signal', '')})",
+                        })
+                    else:
+                        row["items"].append({
+                            "kind": "company", "source": source, "title": company, "summary": alert[:400],
+                            "url": link or website, "date": when, "signal": alert[:220], "website": website,
+                        })
+                    continue
                 source = line.get("source") or "Sales Navigator"
                 note = line.get("note", "")
+                row["fetched"] += 1
                 row["items"].append({
                     "kind": "company", "source": source, "title": company, "summary": note[:400],
                     "url": line.get("linkedin") or website, "date": today,
                     "signal": f"{source} list" + (f": {note}" if note else ""), "website": website,
                 })
-            row["fetched"] = len(row["items"])
             done[path.name] = mark
+            if row["signals"]:
+                row["note"] = f"{len(row['signals'])} alerts attached to companies already on file"
         except Exception as exc:  # noqa: BLE001 - a badly formed file must not stop the run
-            row["status"], row["note"], row["items"] = "FAILED", f"could not read the file: {type(exc).__name__}: {exc}", []
+            row["status"], row["note"], row["items"], row["signals"] = "FAILED", f"could not read the file: {type(exc).__name__}: {exc}", [], []
         results.append(row)
     return results
+
+
+def _latest_rows() -> dict[str, dict]:
+    """The most recent row on file for each company, by company key."""
+    all_file = OUT / "candidates_all.csv"
+    if not all_file.exists():
+        return {}
+    with all_file.open(newline="") as f:
+        return {company_key(r["company"]): r for r in csv.DictReader(f) if r.get("company")}
 
 
 def file_headline_companies(candidates: list[dict], state: dict, filters: dict, today: str) -> None:
@@ -312,9 +359,13 @@ def run(only: str | None, dry_run: bool) -> int:
         health.append(row)
 
     # Lists dropped into the intake folder (Sales Navigator, Clay, anything) are judged like any other source.
+    signal_rows: list[dict] = []  # events on companies already judged: listed, not judged again
     for file_row in read_intake_files(state, today):
         outcomes = [add_company(item, item["source"], False) for item in file_row.pop("items")]
-        file_row["new"], file_row["kept"] = sum(o in ("kept", "held") for o in outcomes), sum(o == "kept" for o in outcomes)
+        attached = file_row.pop("signals")
+        signal_rows.extend(attached)
+        file_row["new"] = sum(o in ("kept", "held") for o in outcomes) + len(attached)
+        file_row["kept"] = sum(o == "kept" for o in outcomes) + len(attached)
         health.append(file_row)
 
     # Companies Will added by hand in the sheet's Intake tab are judged like any other.
@@ -332,6 +383,7 @@ def run(only: str | None, dry_run: bool) -> int:
 
     judged_note = judge.assess(candidates, ROOT / "config")
     file_headline_companies(candidates, state, filters, today)
+    candidates.extend(signal_rows)
     # A headline the judge found irrelevant is noise, not a rejected lead: it goes to the
     # dropped list for auditing and never reaches the sheet. Rejected companies do reach the Archive tab.
     noise = [c for c in candidates if c["kind"] == "article" and c["bucket"] in ("No use case", "Not a company")]
