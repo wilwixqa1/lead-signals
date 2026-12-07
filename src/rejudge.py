@@ -6,7 +6,8 @@ Reads out/candidates_all.csv, runs the same two passes as the daily run
 
 Run with:  python -m src.rejudge        (or change rejudge-now.txt on GitHub)
 If rejudge-now.txt starts with the word "headlines", only rows that came from a news headline
-are judged again and every other row is left exactly as it is.
+are judged again; if it starts with "x", only rows from the X sources. Every other row is left
+exactly as it is.
 """
 from __future__ import annotations
 
@@ -32,12 +33,14 @@ def main() -> int:
     # Only some sources state a company's website (YC does). For the rest, a website saved by an
     # earlier run is this script's own finding and may be wrong, so it is found again from scratch.
     sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text())["sources"]
-    gives_website = {s["name"] for s in sources if s["type"] == "yc"}
+    x_sources = {s["name"] for s in sources if s["type"] in ("x_search", "grok_x_search")}
+    gives_website = {s["name"] for s in sources if s["type"] == "yc"} | x_sources
 
     before = collections.Counter(r["bucket"] for r in rows)
     trigger = ROOT / "rejudge-now.txt"
-    headlines_only = trigger.exists() and trigger.read_text().strip().lower().startswith("headlines")
-    untouched = {id(r) for r in rows if headlines_only and not r["headline"]}
+    scope = (trigger.read_text().split() or [""])[0].lower() if trigger.exists() else ""
+    headlines_only, x_only = scope == "headlines", scope == "x"
+    untouched = {id(r) for r in rows if (headlines_only and not r["headline"]) or (x_only and r["source"] not in x_sources)}
     for r in rows:
         if id(r) in untouched:
             continue
@@ -56,8 +59,8 @@ def main() -> int:
             r["bucket"], r["reason"] = "Competitor", "On the competitor or customer list."
 
     note = judge.assess(to_judge, ROOT / "config")
-    if headlines_only:
-        note = "Headlines only. " + note
+    if headlines_only or x_only:
+        note = ("Headlines only. " if headlines_only else "X sources only. ") + note
     after = collections.Counter(r["bucket"] for r in rows)
 
     with all_file.open("w", newline="") as f:

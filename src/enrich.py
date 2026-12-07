@@ -162,7 +162,7 @@ def enrich_one(c: dict) -> None:
             c["_evidence"] = page_text(_get(c["link"]), 3000)
             c["_site_status"] = "article read"
             return
-        if not c.get("website") and c.get("link") and not c.get("_from_headline"):
+        if not c.get("website") and c.get("link") and not c.get("_from_headline") and not c.get("_from_post"):
             # A directory's page about the member: categories, chains, what it does. Useful by itself,
             # and sometimes it links to the member's site (Circle's does not).
             directory_page = _get(c["link"])

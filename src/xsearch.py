@@ -237,6 +237,11 @@ def collect_x_search(src: dict, since: dt.datetime, filters: dict):
         ) if handle else None
         if handle in excluded:
             continue
+        site = _profile_site(profile)
+        site_host = urlparse(site).netloc.lower().removeprefix("www.")
+        if site_host and site_host in named:  # same website as a company already listed: the same company
+            continue
+        named.add(site_host or company.lower())
         bio = (profile or {}).get("description", "").strip()
         what = (row.get("what") or "").strip()
         items.append({

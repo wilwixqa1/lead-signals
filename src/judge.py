@@ -23,6 +23,7 @@ from . import enrich, sitefinder
 API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
 WORKERS = 8
+POST_LINK = re.compile(r"https?://(www\.)?(x|twitter)\.com/")
 BUCKETS = ["Good", "Good, uses a competitor", "Unsure", "No use case", "Competitor", "Existing customer"]
 LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the second names the provider to displace
 
@@ -163,6 +164,11 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
         survivors = [c for c in survivors if c["bucket"] != "No use case"]
         if not survivors:
             return note
+
+    # A company found through a post on X comes with one sentence. Look it up the same way.
+    from_posts = [c for c in survivors if c["kind"] == "company" and not c.get("_from_headline") and POST_LINK.match(c.get("link") or "")]
+    if from_posts:
+        note += ". " + sitefinder.research_post_companies(from_posts)
 
     note += ". " + enrich.enrich(survivors)
     second = SECOND_PASS % (json.dumps(BUCKETS), rubric)
