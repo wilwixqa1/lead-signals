@@ -1,4 +1,5 @@
 {
+ "alerts_seen": {},
  "articles": {
   "https://a16zcrypto.com/posts/article/ai-writing-hallmarks-for-founders": "2026-12-05",
   "https://a16zcrypto.com/posts/article/building-networks-for-agents": "2026-12-05",
@@ -169,6 +170,7 @@
   "https://cointelegraph.com/news/trump-media-reveals-bitcoin-backed-loan-terms-as-btc-plunges-12": "2026-12-05",
   "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report": "2026-12-05",
   "https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs": "2026-12-05",
+  "https://cointelegraph.com/news/uk-plans-tokenized-securities-framework-mid-2028": "2026-12-07",
   "https://cointelegraph.com/news/upbit-parent-cofounder-tenders-resignation-regulatory-hurdles": "2026-12-05",
   "https://cointelegraph.com/news/us-economy-loses-6000-jobs-november-fed-rate-decision": "2026-12-05",
   "https://cointelegraph.com/news/what-happened-in-crypto-today": "2026-12-05",
@@ -238,6 +240,10 @@
   "https://fintech.global/2026/12/04/social-media-firms-face-ofcom-crackdown-on-scam-ads": "2026-12-05",
   "https://fintech.global/2026/12/04/three-awards-withheld-as-fincrime-judges-raise-the-bar": "2026-12-05",
   "https://fintech.global/2026/12/04/vivox-ai-taps-axel-weber-to-chair-its-advisory-board": "2026-12-05",
+  "https://fintech.global/2026/12/07/fast-ai-answers-could-leave-compliance-teams-exposed": "2026-12-07",
+  "https://fintech.global/2026/12/07/fed-opens-fednow-to-intermediaries-for-cross-border-flows": "2026-12-07",
+  "https://fintech.global/2026/12/07/method-security-bets-140m-on-sovereign-cyber-defence": "2026-12-07",
+  "https://fintech.global/2026/12/07/the-costly-mistake-of-choosing-all-in-or-no-ai-in-compliance": "2026-12-07",
   "https://sifted.eu/articles/11-early-stage-belgian-startups-to-watch-according-to-vcs": "2026-12-05",
   "https://sifted.eu/articles/13-cybersecurity-startups-to-watch-according-to-vcs": "2026-12-05",
   "https://sifted.eu/articles/ai-neolabs-benevolent-capital-podcast": "2026-12-05",
@@ -413,6 +419,8 @@
   "https://www.paymentsdive.com/news/how-b2b-payments-are-evolving/876145": "2026-12-05",
   "https://www.paymentsdive.com/news/how-paypal-is-wooing-merchants/876278": "2026-12-05",
   "https://www.paymentsdive.com/news/inside-blocks-16b-legal-spending/876142": "2026-12-05",
+  "https://www.paymentsdive.com/spons/payments-were-just-the-beginning-heres-what-comes-next-for-platforms/875815": "2026-12-07",
+  "https://www.paymentsdive.com/spons/the-67-signal-why-card-issuers-should-act-on-flexible-credentials-2/876470": "2026-12-07",
   "https://www.pymnts.com/api/2026/new-york-times-shuts-down-apis-after-content-scraping-suits": "2026-12-07",
   "https://www.pymnts.com/authentication/digital-identity/2026/nearly-3-in-10-companies-skip-digital-identity-checks-on-credit-applications": "2026-12-07",
   "https://www.pymnts.com/big-tech/2026/google-and-apple-court-holiday-shoppers-as-meta-confronts-scam-ads": "2026-12-07",
@@ -442,6 +450,8 @@
   "https://www.theblock.co/news/business/2026-12-04-twenty-one-capital-leapfrogs-metaplanet-second-largest-bitcoin-treasury-btc-sinks-48000-450750": "2026-12-05",
   "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777": "2026-12-05",
   "https://www.theblock.co/news/business/2026-12-06-michael-saylor-strategy-bitcoin-purchase-quantum-transition-450824": "2026-12-07",
+  "https://www.theblock.co/news/business/2026-12-07-japans-sbi-seturion-450877": "2026-12-07",
+  "https://www.theblock.co/news/business/2026-12-07-lloyds-launches-blockchain-wallet-for-tokenized-deposits-and-money-market-funds-450872": "2026-12-07",
   "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816": "2026-12-07",
   "https://www.theblock.co/news/ecosystems/2026-12-04-ai-threat-equally-if-not-more-worrisome-than-quantum-threat-aptos-ceo-says-450668": "2026-12-05",
   "https://www.theblock.co/news/ecosystems/2026-12-04-elon-musk-says-bitcoins-future-is-good-sees-no-immediate-risk-to-crypto-from-ai-450156": "2026-12-05",
@@ -1046,6 +1056,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/airtm"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 341 employees; Expand cross-border digital dollar and stablecoin payment infrastructure",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/6465701"
     }
    ]
   },
@@ -1339,6 +1355,18 @@
     }
    ]
   },
+  "alpaca": {
+   "first_seen": "2026-12-07",
+   "name": "Alpaca",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "In the news (Builders in Fintech): Won FINRA approval to custody and clear tokenised stocks. The weekly update lists this as a headline item, but gives no deal size or investor.",
+     "source": "News search (Claude)",
+     "url": "https://newsletter.buildersinfintech.ai/p/weekly-update-161"
+    }
+   ]
+  },
   "alpend": {
    "first_seen": "2026-12-05",
    "name": "Alpend",
@@ -1360,6 +1388,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/alphagrowth"
+    }
+   ]
+  },
+  "alphapoint": {
+   "first_seen": "2026-12-07",
+   "name": "Alphapoint",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 90 employees; Expand institutional-grade digital asset infrastructure across Treasury, Trading, and Liquidity; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/3098980"
     }
    ]
   },
@@ -1505,6 +1545,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/ampli"
+    }
+   ]
+  },
+  "anchoragedigitalwealth": {
+   "first_seen": "2026-12-07",
+   "name": "Anchorage Digital Wealth",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 12 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/19014827"
     }
    ]
   },
@@ -2571,6 +2623,18 @@
     }
    ]
   },
+  "basistheory": {
+   "first_seen": "2026-12-07",
+   "name": "Basis Theory",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 68 employees; Hiring on Linkedin; 2 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/73960351"
+    }
+   ]
+  },
   "batesgroup": {
    "first_seen": "2026-12-05",
    "name": "Bates Group LLC",
@@ -3001,6 +3065,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/bitpay"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 147 employees; Expand global crypto and stablecoin payment adoption among merchants and enterprises; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/2903458"
     }
    ]
   },
@@ -3088,6 +3158,18 @@
     }
    ]
   },
+  "bittrex": {
+   "first_seen": "2026-12-07",
+   "name": "Bittrex",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 201 employees; Maintain robust security and regulatory compliance for digital asset trading",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/16131936"
+    }
+   ]
+  },
   "bitwage": {
    "first_seen": "2026-12-05",
    "name": "Bitwage",
@@ -3109,6 +3191,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/bitwave"
+    }
+   ]
+  },
+  "bitwiseassetmanagement": {
+   "first_seen": "2026-12-07",
+   "name": "Bitwise Asset Management",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 138 employees; Expand and diversify digital asset investment products; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18275282"
     }
    ]
   },
@@ -3727,6 +3821,18 @@
     }
    ]
   },
+  "brevanhowarddigital": {
+   "first_seen": "2026-12-07",
+   "name": "Brevan Howard Digital",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Investment Management; 42 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/80221485"
+    }
+   ]
+  },
   "brian": {
    "first_seen": "2026-12-05",
    "name": "Brian",
@@ -4228,6 +4334,18 @@
     }
    ]
   },
+  "celiawallet": {
+   "first_seen": "2026-12-07",
+   "name": "Celia Wallet",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 29 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/83068597"
+    }
+   ]
+  },
   "cellulant": {
    "first_seen": "2026-12-05",
    "name": "Cellulant",
@@ -4687,6 +4805,18 @@
     }
    ]
   },
+  "cmtdigital": {
+   "first_seen": "2026-12-07",
+   "name": "CMT Digital",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Capital Markets; 30 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/11289063"
+    }
+   ]
+  },
   "cngn": {
    "first_seen": "2026-12-05",
    "name": "cNGN",
@@ -4783,6 +4913,18 @@
     }
    ]
   },
+  "cohencapitalmarkets": {
+   "first_seen": "2026-12-07",
+   "name": "Cohen & Company Capital Markets",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Investment Banking; 40 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/79849665"
+    }
+   ]
+  },
   "coinbax": {
    "first_seen": "2026-12-05",
    "name": "Coinbax",
@@ -4828,6 +4970,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/coincover"
+    }
+   ]
+  },
+  "coincrowd": {
+   "first_seen": "2026-12-07",
+   "name": "CoinCROWD",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 15 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/80083041"
     }
    ]
   },
@@ -4960,6 +5114,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/coinme"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 65 employees; Scale regulated crypto and stablecoin payments infrastructure for enterprises; 1 senior leadership hire",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/3705948"
     }
    ]
   },
@@ -5603,6 +5763,168 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/cryptio"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Blockchain Services; 152 employees; Scale as the leading institutional-grade crypto accounting and compliance platform",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/11423070"
+    }
+   ]
+  },
+  "cryptoandbitcointrading": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto and Bitcoin Trading",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 12 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/13363610"
+    }
+   ]
+  },
+  "cryptobank": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Bank",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 27 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/71257812"
+    }
+   ]
+  },
+  "cryptobitcoinminingandinvestmentslimited": {
+   "first_seen": "2026-12-07",
+   "name": "CRYPTO BITCOIN MINING AND INVESTMENTS LIMITED",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Banking; 29 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/20711642"
+    }
+   ]
+  },
+  "cryptoblockchain": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Blockchain",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 21 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/74884858"
+    }
+   ]
+  },
+  "cryptocointrader": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Coin Trader",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Capital Markets; 45 employees; 1 connection",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/27453271"
+    }
+   ]
+  },
+  "cryptoconsultant": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Consultant",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 13 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/16249607"
+    }
+   ]
+  },
+  "cryptodispensers": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Dispensers",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 10 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/28599589"
+    }
+   ]
+  },
+  "cryptofinancegroup": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Finance Group",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 271 employees; Expand regulated institutional digital\u2011asset services across Europe; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/11157850"
+    }
+   ]
+  },
+  "cryptogarage": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Garage",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 21 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/14447384"
+    }
+   ]
+  },
+  "cryptoglobalunited": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Global United",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Blockchain Services; 191 employees; Expand and sustain the CGU play-to-earn gaming ecosystem",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/76641558"
+    }
+   ]
+  },
+  "cryptoinvesty": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Investy",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Investment Management; 13 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/66753052"
+    }
+   ]
+  },
+  "cryptoitalia": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Italia",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 20 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/14035908"
+    }
+   ]
+  },
+  "cryptomarket": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Market",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 31 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/93092940"
     }
    ]
   },
@@ -5630,6 +5952,18 @@
     }
    ]
   },
+  "cryptominingandmoney": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Mining and Money",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 15 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18484769"
+    }
+   ]
+  },
   "cryptonia": {
    "first_seen": "2026-12-05",
    "name": "Cryptonia",
@@ -5651,6 +5985,90 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/cryptorefills"
+    }
+   ]
+  },
+  "cryptoriskmetricsgmbh": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Risk Metrics GmbH",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Blockchain Services; 13 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/98112679"
+    }
+   ]
+  },
+  "cryptostaking": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Staking",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 31 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/76630368"
+    }
+   ]
+  },
+  "cryptotrader": {
+   "first_seen": "2026-12-07",
+   "name": "CrypTo Trader",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 57 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/77739143"
+    }
+   ]
+  },
+  "cryptotrading": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Trading",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 48 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/93083889"
+    }
+   ]
+  },
+  "cryptotutors": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Tutors",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Blockchain Services; 11 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/68601226"
+    }
+   ]
+  },
+  "cryptouniversity": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto University",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 21 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/69190516"
+    }
+   ]
+  },
+  "cryptovoucher": {
+   "first_seen": "2026-12-07",
+   "name": "Crypto Voucher",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 14 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/27203670"
     }
    ]
   },
@@ -6383,6 +6801,78 @@
     }
    ]
   },
+  "digitalasset": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Asset",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 381 employees; Scale the Canton Network as core on\u2011chain infrastructure for regulated capital markets; 1 funding event; Hiring on Linkedin; 6 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/9482329"
+    }
+   ]
+  },
+  "digitalassetresearch": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Asset Research",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 15 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/11234444"
+    }
+   ]
+  },
+  "digitalassets": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Assets",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 18 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/73868765"
+    }
+   ]
+  },
+  "digitalassetsassociationdaa": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Assets Association (DAA)",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 14 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/99019609"
+    }
+   ]
+  },
+  "digitalcommercegroup": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Commerce Group",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 115 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18123886"
+    }
+   ]
+  },
+  "digitalentrepreneur": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Entrepreneur",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Investment Advice; 15 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/26503680"
+    }
+   ]
+  },
   "digitalhealthdocs": {
    "first_seen": "2026-12-05",
    "name": "Digital Health Docs Holdings, Inc.",
@@ -6393,6 +6883,42 @@
      "signal": "Filed Form D: $280,000 sold of $500,000 offered",
      "source": "SEC Form D filings",
      "url": "https://www.sec.gov/Archives/edgar/data/2166122/000216612226000001/"
+    }
+   ]
+  },
+  "digitalprime": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Prime Technologies",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 14 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/15795770"
+    }
+   ]
+  },
+  "digitalreserve": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Reserve",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 18 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/8596029"
+    }
+   ]
+  },
+  "digitalstrategies": {
+   "first_seen": "2026-12-07",
+   "name": "Digital Strategies",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Venture Capital and Private Equity Principals; 15 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/10164190"
     }
    ]
   },
@@ -7284,6 +7810,18 @@
     }
    ]
   },
+  "etana": {
+   "first_seen": "2026-12-07",
+   "name": "Etana",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 28 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/10272105"
+    }
+   ]
+  },
   "etherisc": {
    "first_seen": "2026-12-05",
    "name": "Etherisc",
@@ -7528,6 +8066,18 @@
      "signal": "X post by @0xfairblock: Launched Yieldshield, which brings confidential stablecoin yield to Robinhood Chain, Ethereum, Arbitrum and Base",
      "source": "X search",
      "url": "https://x.com/0xfairblock/status/2128499329744642115"
+    }
+   ]
+  },
+  "falconx": {
+   "first_seen": "2026-12-07",
+   "name": "FalconX",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 503 employees; Expand and deepen institutional prime brokerage across digital asset markets; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18758988"
     }
    ]
   },
@@ -7853,6 +8403,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/first-digital"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 80 employees; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/30971112"
     }
    ]
   },
@@ -8093,6 +8649,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/formance"
+    }
+   ]
+  },
+  "formidium": {
+   "first_seen": "2026-12-07",
+   "name": "Formidium",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 498 employees; Scale global AI-native fund administration footprint; Hiring on Linkedin; 2 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/82301960"
     }
    ]
   },
@@ -8410,6 +8978,18 @@
     }
    ]
   },
+  "galileofinancial": {
+   "first_seen": "2026-12-07",
+   "name": "Galileo Financial Technologies",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 440 employees; Expand and deepen API-based core banking and payments infrastructure adoption",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/26606"
+    }
+   ]
+  },
   "gamesgg": {
    "first_seen": "2026-12-05",
    "name": "GAMES.GG",
@@ -8671,6 +9251,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/globachain"
+    }
+   ]
+  },
+  "globaldigitalassetcryptocurrencyassociation": {
+   "first_seen": "2026-12-07",
+   "name": "Global Digital Asset & Cryptocurrency Association",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 41 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/68749198"
     }
    ]
   },
@@ -9130,6 +9722,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/hana-wallet"
+    }
+   ]
+  },
+  "hapiapp": {
+   "first_seen": "2026-12-07",
+   "name": "Hapi App",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 73 employees; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/65451725"
     }
    ]
   },
@@ -10179,6 +10783,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/ipor-labs-ag"
+    }
+   ]
+  },
+  "iracedigitalbank": {
+   "first_seen": "2026-12-07",
+   "name": "IRACE Digital Bank",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Banking; 81 employees; 1 senior leadership hire",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/112047985"
     }
    ]
   },
@@ -11275,6 +11891,18 @@
     }
    ]
   },
+  "laserdigital": {
+   "first_seen": "2026-12-07",
+   "name": "Laser Digital",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 121 employees; Bridge traditional finance and digital asset markets for institutional clients; 2 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/81559072"
+    }
+   ]
+  },
   "lasofinance": {
    "first_seen": "2026-12-05",
    "name": "Laso Finance",
@@ -11609,6 +12237,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/linea"
+    }
+   ]
+  },
+  "linen": {
+   "first_seen": "2026-12-07",
+   "name": "Linen",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 62 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/33239412"
     }
    ]
   },
@@ -12020,6 +12660,18 @@
     }
    ]
   },
+  "m1": {
+   "first_seen": "2026-12-07",
+   "name": "M1",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 236 employees; Expand and deepen the integrated \u2018Finance Super App\u2019 across investing, cash, and borrowing",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/9457061"
+    }
+   ]
+  },
   "m31capital": {
    "first_seen": "2026-12-05",
    "name": "M31 Capital",
@@ -12150,6 +12802,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/marilyn-pr"
+    }
+   ]
+  },
+  "marketsgroup": {
+   "first_seen": "2026-12-07",
+   "name": "Markets Group",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 242 employees; Expand and deepen global investment forum footprint",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/9227011"
     }
    ]
   },
@@ -12349,6 +13013,18 @@
      "signal": "X post by @MarcoDeMeireles: Closed a $22M Series A and returned the money; the CEO also turned down acquisition offers",
      "source": "X search",
      "url": "https://x.com/MarcoDeMeireles/status/2128111955831292025"
+    }
+   ]
+  },
+  "merchante": {
+   "first_seen": "2026-12-07",
+   "name": "MerchantE",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 152 employees; Provide comprehensive, multi-channel payment processing solutions; 1 senior leadership hire",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/33783779"
     }
    ]
   },
@@ -13083,6 +13759,18 @@
     }
    ]
   },
+  "mrcmerchantriskcouncil": {
+   "first_seen": "2026-12-07",
+   "name": "MRC | Merchant Risk Council",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 150 employees; 2 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/92936"
+    }
+   ]
+  },
   "mtpelerin": {
    "first_seen": "2026-12-05",
    "name": "Mt Pelerin",
@@ -13092,6 +13780,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/mt-pelerin"
+    }
+   ]
+  },
+  "mudrex": {
+   "first_seen": "2026-12-07",
+   "name": "Mudrex",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 171 employees; Expand global access to diversified digital and traditional asset investing; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/27449860"
     }
    ]
   },
@@ -14750,6 +15450,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/partna"
+    }
+   ]
+  },
+  "paxos": {
+   "first_seen": "2026-12-07",
+   "name": "Paxos",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 316 employees; Expand regulated blockchain infrastructure for enterprises; Hiring on Linkedin; 3 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/10928677"
     }
    ]
   },
@@ -16870,6 +17582,18 @@
     }
    ]
   },
+  "samsungnext": {
+   "first_seen": "2026-12-07",
+   "name": "Samsung Next",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Venture Capital and Private Equity Principals; 68 employees; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/17877868"
+    }
+   ]
+  },
   "sana": {
    "first_seen": "2026-12-05",
    "name": "Sana",
@@ -17257,6 +17981,18 @@
     }
    ]
   },
+  "seturion": {
+   "first_seen": "2026-12-07",
+   "name": "Seturion",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "In the news: Japan\u2019s SBI joins Nasdaq Ventures-led funding round for European tokenized settlement platform Seturion",
+     "source": "The Block",
+     "url": "https://www.theblock.co/news/business/2026-12-07-japans-sbi-seturion-450877"
+    }
+   ]
+  },
   "shadowexchange": {
    "first_seen": "2026-12-05",
    "name": "Shadow Exchange",
@@ -17350,6 +18086,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/shift-markets"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 66 employees; Expand and enhance white-label multi-asset trading infrastructure; 1 connection; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/484286"
     }
    ]
   },
@@ -17581,6 +18323,18 @@
     }
    ]
   },
+  "slowventures": {
+   "first_seen": "2026-12-07",
+   "name": "Slow Ventures",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Venture Capital and Private Equity Principals; 21 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/8455842"
+    }
+   ]
+  },
   "smartblockisland": {
    "first_seen": "2026-12-05",
    "name": "Smart Block Island",
@@ -17698,6 +18452,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/sollpay"
+    }
+   ]
+  },
+  "solusfinance": {
+   "first_seen": "2026-12-07",
+   "name": "Solusfinance",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 14 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/90405276"
     }
    ]
   },
@@ -19174,6 +19940,18 @@
     }
    ]
   },
+  "talverofkaimpactpaymentsrecruiting": {
+   "first_seen": "2026-12-07",
+   "name": "Talvero (fka IMPACT Payments Recruiting)",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 23 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/123453953"
+    }
+   ]
+  },
   "tapnob": {
    "first_seen": "2026-12-05",
    "name": "Tapnob",
@@ -19195,6 +19973,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/taran-app"
+    }
+   ]
+  },
+  "tatum": {
+   "first_seen": "2026-12-07",
+   "name": "Tatum",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Blockchain Services; 80 employees; Expand unified multi-chain blockchain infrastructure and Data API coverage",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/29015043"
     }
    ]
   },
@@ -19333,6 +20123,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/the-connecter"
+    }
+   ]
+  },
+  "thecrypto": {
+   "first_seen": "2026-12-07",
+   "name": "The Crypto Company",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 16 employees; 1 connection",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18065731"
     }
    ]
   },
@@ -19685,6 +20487,18 @@
     }
    ]
   },
+  "towerbankinternational": {
+   "first_seen": "2026-12-07",
+   "name": "Towerbank International Inc.",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Banking; 298 employees; Positioning as a leading crypto\u2011friendly bank in Latin America; 1 senior leadership hire",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/109143"
+    }
+   ]
+  },
   "towerexchange": {
    "first_seen": "2026-12-05",
    "name": "Tower Exchange",
@@ -19779,6 +20593,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/transak"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 127 employees; Expand global compliant crypto and stablecoin payment infrastructure; 2 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/19145672"
     }
    ]
   },
@@ -20079,6 +20899,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/tychi-labs"
+    }
+   ]
+  },
+  "tzerogroup": {
+   "first_seen": "2026-12-07",
+   "name": "tZERO Group, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 62 employees; Hiring on Linkedin",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/11091650"
     }
    ]
   },
@@ -20709,6 +21541,18 @@
     }
    ]
   },
+  "vessel": {
+   "first_seen": "2026-12-07",
+   "name": "Vessel",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @_Kaaelaa_ (found by Grok): launch",
+     "source": "Grok X search",
+     "url": "https://x.com/_Kaaelaa_/status/2129839683811106892"
+    }
+   ]
+  },
   "veya": {
    "first_seen": "2026-12-07",
    "name": "veya",
@@ -20718,6 +21562,18 @@
      "signal": "X post by @withveya: Teaser post about agent spending safeguards",
      "source": "X search",
      "url": "https://x.com/withveya/status/2127404865538396369"
+    }
+   ]
+  },
+  "vgs": {
+   "first_seen": "2026-12-07",
+   "name": "VGS",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 540 employees; Scale leadership in payment tokenization and trusted credential infrastructure; Hiring on Linkedin; 2 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18142614"
     }
    ]
   },
@@ -21030,6 +21886,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/wavebridge"
+    }
+   ]
+  },
+  "wavedigitalassets": {
+   "first_seen": "2026-12-07",
+   "name": "Wave Digital Assets",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 50 employees",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/18802934"
     }
    ]
   },
@@ -21788,6 +22656,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/zero-hash"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 265 employees; Expand regulated crypto, stablecoin, and tokenized asset infrastructure for financial institutions and enterprises; 1 connection; Hiring on Linkedin; 4 senior leadership hires",
+     "source": "Sales Navigator",
+     "url": "https://www.linkedin.com/sales/company/28836266"
     }
    ]
   },
@@ -21900,210 +22774,213 @@
    ]
   }
  },
- "last_run": "2026-12-07T09:43:48",
+ "intake_files": {
+  "2026-12-07-sales-navigator.csv": "d867321a917de7f70c658eaf31ee7a3ce40ce9b414c1d86f20fa84034fdd8935"
+ },
+ "last_run": "2026-12-07T10:31:27",
  "source_totals": {
   "Alliance": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Base blog": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Circle Alliance Directory": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "CoinDesk": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Cointelegraph": {
    "failed": 0,
-   "items": 0,
-   "runs": 1,
+   "items": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Cointelegraph business": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Cointelegraph stablecoin": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Colosseum blog": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Connecting the Dots in Fintech": {
-   "failed": 1,
+   "failed": 2,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "DL News": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Decrypt": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "FinSMEs": {
-   "failed": 1,
+   "failed": 2,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "FinTech Global": {
    "failed": 0,
-   "items": 0,
-   "runs": 1,
+   "items": 4,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Finextra": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Finovate blog": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Fintech Futures": {
    "failed": 0,
    "items": 1,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "GlobeNewswire stablecoin": {
-   "failed": 1,
+   "failed": 2,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Grok X search": {
    "failed": 0,
-   "items": 0,
-   "runs": 1,
+   "items": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Mastercard Start Path": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "News search (Claude)": {
    "failed": 0,
-   "items": 19,
-   "runs": 1,
+   "items": 20,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "PYMNTS": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Payments Dive": {
    "failed": 0,
-   "items": 0,
-   "runs": 1,
+   "items": 2,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "SEC Form D filings": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Sifted": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Tearsheet": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "TechCrunch fintech": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "TechCrunch venture": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "The Block": {
    "failed": 0,
-   "items": 0,
-   "runs": 1,
+   "items": 2,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "The Paypers": {
-   "failed": 1,
+   "failed": 2,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "This Week in Fintech": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "X search": {
    "failed": 0,
    "items": 1,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "Y Combinator directory": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "a16z CSX": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   },
   "a16z Speedrun": {
    "failed": 0,
    "items": 0,
-   "runs": 1,
+   "runs": 2,
    "since": "2026-12-07"
   }
  },
