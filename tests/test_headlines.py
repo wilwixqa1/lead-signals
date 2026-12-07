@@ -21,14 +21,29 @@ class HeadlineResearch(unittest.TestCase):
         response = mock.Mock()
         response.json.return_value = {"content": [{"type": "text", "text": answer}]}
         with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"}), mock.patch.object(sitefinder.requests, "post", return_value=response):
-            note = sitefinder.research_headlines(rows)
-        self.assertIn("found a company behind 1", note)
+            note, extras = sitefinder.research_headlines(rows)
+        self.assertIn("found 1 companies behind them", note)
+        self.assertEqual(extras, [])
         first, second = rows
         self.assertEqual((first["kind"], first["company"], first["website"]), ("company", "Acme Pay", "https://acmepay.com"))
         self.assertEqual(first["provider_mentioned"], "Privy")
         self.assertTrue(first["signal"].startswith("In the news: Acme Pay raises"))
         self.assertIn("Seed, $4M", first["_evidence"])
         self.assertEqual((second["kind"], second["bucket"]), ("article", "No use case"))
+
+    def test_a_round_up_gives_one_row_per_company(self):
+        rows = [headline("Fintech funding round-up: Acme Pay, Beta Bank and more")]
+        answer = ('[{"n": 1, "companies": ['
+                  '{"company": "Acme Pay", "website": "https://acmepay.com", "what": "Stablecoin payroll.", "stage": "Seed, $4M", "onchain": "yes", "provider": ""},'
+                  '{"company": "Beta Coin Card", "website": "", "what": "A crypto card.", "stage": "Series A, $12M", "onchain": "yes", "provider": "Privy"}]}]')
+        response = mock.Mock()
+        response.json.return_value = {"content": [{"type": "text", "text": answer}]}
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"}), mock.patch.object(sitefinder.requests, "post", return_value=response):
+            note, extras = sitefinder.research_headlines(rows)
+        self.assertEqual(rows[0]["company"], "Acme Pay")
+        self.assertEqual([(e["company"], e["kind"], e["provider_mentioned"]) for e in extras], [("Beta Coin Card", "company", "Privy")])
+        self.assertEqual(extras[0]["headline"], rows[0]["headline"])  # both rows keep the article as their signal
+        self.assertIn("1 of them from round-ups", note)
 
     def test_headline_companies_are_merged_remembered_and_checked_against_the_lists(self):
         def found(company, source, link):

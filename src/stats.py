@@ -25,7 +25,7 @@ HEADERS = [
 ]
 KINDS = {
     "rss": "News", "yc": "Accelerator", "directory": "Directory", "page_watch": "Accelerator page",
-    "sec_form_d": "Funding filings", "defillama": "Funding list", "x_search": "X", "grok_x_search": "X",
+    "sec_form_d": "Funding filings", "defillama": "Funding list", "x_search": "X", "grok_x_search": "X", "claude_news_search": "News search",
 }
 LEADS = ("Good", "Good, uses a competitor")
 NOT_A_LEAD = ("No use case", "Not a company", "Competitor")

@@ -64,6 +64,8 @@ def main() -> int:
                 r["bucket"], r["reason"] = "Competitor", "On the competitor list."
 
     note = judge.assess(to_judge, ROOT / "config")
+    known = {id(r) for r in rows}
+    rows.extend(r for r in to_judge if id(r) not in known)  # a round-up article adds a row per company
     if headlines_only or x_only:
         note = ("Headlines only. " if headlines_only else "X sources only. ") + note
     after = collections.Counter(r["bucket"] for r in rows)

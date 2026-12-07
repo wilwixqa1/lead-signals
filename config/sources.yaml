@@ -1,5 +1,5 @@
 # Every source the daily run reads. One entry per source.
-#   type: rss | defillama | yc | sec_form_d | directory | page_watch | x_search | grok_x_search
+#   type: rss | defillama | yc | sec_form_d | directory | page_watch | x_search | grok_x_search | claude_news_search
 #   priority: P0 | P1 | P2 (same ranking as the Lead Sources Registry sheet)
 #   enabled: false keeps a source listed but skipped
 #   group: sources with the same group are one line on the Stats tab (default: the source's own name)
@@ -285,3 +285,31 @@ sources:
           keyword searches (for example "introducing" "agent wallet", "now live" "embedded wallet",
           "we just launched" stablecoin). Skip token launches, airdrops, recap threads, influencers,
           blockchains themselves, wallet or custody providers, and large established companies.
+
+  # ---------- News search ----------
+  # Claude reads the day's raises and launches itself. This reaches funding pages that refuse the
+  # script and reads lists of deals properly.
+  #   pages      Claude opens the page and lists every deal on it. A few cents a page.
+  #   questions  an open web search of up to max_searches searches. Roughly $0.25 a question.
+  - name: News search (Claude)
+    type: claude_news_search
+    segment: both
+    priority: P0
+    max_searches: 5
+    max_results: 20
+    pages:
+      - name: RootData fundraising
+        url: https://www.rootdata.com/Fundraising
+      - name: Crypto Fundraising
+        url: https://crypto-fundraising.info/
+      - name: The Paypers
+        url: https://thepaypers.com/news
+    questions:
+      - name: fintechs moving on-chain
+        ask: >-
+          Find fintech companies that are not crypto companies (payments, payroll, cross-border transfers,
+          neobanks, treasury and B2B payment platforms, marketplaces) and that announced a stablecoin, crypto
+          or tokenization product, or raised money to build one. Also look for this week's fintech funding
+          round-ups and take the relevant companies from them. Good searches: fintech launches stablecoin
+          payouts; fintech adds stablecoin accounts; payments startup raises stablecoin; fintech funding
+          round-up this week; neobank launches crypto wallet.

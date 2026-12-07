@@ -24,7 +24,7 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-from . import xsearch
+from . import newssearch, xsearch
 
 UA = "lead-signals/1.0 (prospecting research; contact wilwendt123@gmail.com)"
 BROWSER_UA = (
@@ -401,4 +401,5 @@ COLLECTORS = {
     "page_watch": collect_page_watch,
     "x_search": xsearch.collect_x_search,
     "grok_x_search": xsearch.collect_grok_x_search,
+    "claude_news_search": newssearch.collect_news_search,
 }

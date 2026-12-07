@@ -31,6 +31,8 @@ LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the seco
 
 FIRST_PASS = """You are screening sales leads. This is a quick first pass on a one-line description.
 Candidates are either a company (name, description, signal) or a news headline that may name a company.
+A headline for a round-up (several funding rounds or launches in one article) is always kept as "Unsure":
+the companies in it are looked up next.
 Throw out only what clearly does not fit. If a candidate might fit, keep it as "Unsure" or "Good":
 its website will be read before the final decision.
 
@@ -171,13 +173,18 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
     # company behind it by web search; from then on it is an ordinary company candidate.
     headlines = [c for c in survivors if c["kind"] == "article"]
     if headlines:
-        note += ". " + sitefinder.research_headlines(headlines)
-        survivors = [c for c in survivors if c["bucket"] in (*LEADS, "Unsure", "Unjudged")]
+        headline_note, extras = sitefinder.research_headlines(headlines)
+        note += ". " + headline_note
+        candidates.extend(extras)  # a round-up article gives one row per company in it
+        survivors = [c for c in survivors + extras if c["bucket"] in (*LEADS, "Unsure", "Unjudged")]
         if not survivors:
             return note
 
     # A company found through a post on X comes with one sentence. Look it up the same way.
-    from_posts = [c for c in survivors if c["kind"] == "company" and not c.get("_from_headline") and POST_LINK.match(c.get("link") or "")]
+    from_posts = [
+        c for c in survivors if c["kind"] == "company" and not c.get("_from_headline")
+        and (POST_LINK.match(c.get("link") or "") or str(c.get("signal", "")).startswith("In the news ("))
+    ]
     if from_posts:
         note += ". " + sitefinder.research_post_companies(from_posts)
 
