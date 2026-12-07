@@ -92,11 +92,11 @@ HOW TO USE THE EVIDENCE
 - Prefer what the website says over the one-line listing when they differ.
 
 EXAMPLES (Will's own calls, 2026-12-07)
-- BVNK: stablecoin payments infrastructure, being acquired by Mastercard. A buyer and an active target, not a competitor. Stage: Growth.
+- BVNK: stablecoin payments infrastructure, being acquired by Mastercard. A buyer, not a competitor. Stage: Growth.
 - Bridge: a stablecoin API that includes wallets. Runs on Turnkey: existing customer, not a competitor.
 - Cofund: a treasury and payroll wallet product for businesses. Uses Privy. "Good, uses a competitor".
-- Cashflow: a personal finance app on Solana built on Squads. A lead. Squads itself is a Turnkey customer.
-- FlowFi: a stablecoin DeFi app where users connect their own wallet. It partners with Turnkey. Apps like it are leads.
+- Cashflow: a personal finance app on Solana built on Squads. A lead.
+- FlowFi: a stablecoin DeFi app where users connect their own wallet. Apps like it are leads.
 - Arc Network (Circle's blockchain) and AUDC (issues the AUDD stablecoin): both have a use case. Stage is Large or Growth, which is a note, not a rejection.
 - Chainlink: an oracle and data network. "No use case" is right.
 - Rain: stablecoin card and payments infrastructure, Series C. A use case exists; Stage: Growth.
