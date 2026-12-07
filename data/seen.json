@@ -852,6 +852,18 @@
     }
    ]
   },
+  "agentlock": {
+   "first_seen": "2026-12-07",
+   "name": "AgentLock",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @AgentLockHQ: Launched AgentLock with mainnet execution",
+     "source": "X search",
+     "url": "https://x.com/AgentLockHQ/status/2129288202154344560"
+    }
+   ]
+  },
   "agently": {
    "first_seen": "2026-12-05",
    "name": "Agently",
@@ -861,6 +873,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/agently"
+    }
+   ]
+  },
+  "agentmall": {
+   "first_seen": "2026-12-07",
+   "name": "AgentMall",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @nelithb: Launched AgentMall, pitched for holiday shopping",
+     "source": "X search",
+     "url": "https://x.com/nelithb/status/2128917219488727236"
     }
    ]
   },
@@ -1211,6 +1235,12 @@
      "signal": "YC Spring 2026, team of 1",
      "source": "Y Combinator directory",
      "url": "https://www.ycombinator.com/companies/allowance"
+    },
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @syedasanaaa: Product launch: one-time virtual cards for AI agents (described by a third party, not the company)",
+     "source": "X search",
+     "url": "https://x.com/syedasanaaa/status/2127390873902338326"
     }
    ]
   },
@@ -1235,6 +1265,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/allscale"
+    },
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @ohmybird_app: Raised a $5M seed round from YZi Labs and Animoca",
+     "source": "X search",
+     "url": "https://x.com/ohmybird_app/status/2129199181176988000"
     }
    ]
   },
@@ -1494,6 +1530,18 @@
     }
    ]
   },
+  "antseed": {
+   "first_seen": "2026-12-07",
+   "name": "Antseed",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @CryptoRank_VCs: $3.3M funding round led by 1confirmation and Spark Capital, with Collider Ventures",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2127789769828504032"
+    }
+   ]
+  },
   "anyalpha": {
    "first_seen": "2026-12-05",
    "name": "AnyAlpha",
@@ -1503,6 +1551,18 @@
      "signal": "YC Fall 2026, team of 2",
      "source": "Y Combinator directory",
      "url": "https://www.ycombinator.com/companies/anyalpha"
+    }
+   ]
+  },
+  "anystock": {
+   "first_seen": "2026-12-07",
+   "name": "Anystock",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @anystock_xyz: Launched Anystock, a multi-chain tokenized stock routing product",
+     "source": "X search",
+     "url": "https://x.com/anystock_xyz/status/2127734469524083070"
     }
    ]
   },
@@ -1796,6 +1856,18 @@
     }
    ]
   },
+  "arlprotocol": {
+   "first_seen": "2026-12-07",
+   "name": "ARL Protocol",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @ARLPROTOCOL: Went live in the x402 Bazaar, Virtuals ACP, Coinbase AgentKit, ElizaOS and n8n",
+     "source": "X search",
+     "url": "https://x.com/ARLPROTOCOL/status/2127458540734533689"
+    }
+   ]
+  },
   "armai": {
    "first_seen": "2026-12-05",
    "name": "ARMAI Technologies",
@@ -1853,6 +1925,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/artisan"
+    },
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @stablemove: Reported as a launch customer of Stripe's managed stablecoin card program",
+     "source": "X search",
+     "url": "https://x.com/stablemove/status/2129191558478004239"
     }
    ]
   },
@@ -3664,6 +3742,18 @@
     }
    ]
   },
+  "brokexprotocol": {
+   "first_seen": "2026-12-07",
+   "name": "Brokex Protocol",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @BrokexFi (found by Grok): launched mainnet",
+     "source": "Grok X search",
+     "url": "https://x.com/BrokexFi/status/2129729403198624022"
+    }
+   ]
+  },
   "btguru": {
    "first_seen": "2026-12-05",
    "name": "BTguru",
@@ -3868,6 +3958,18 @@
     }
    ]
   },
+  "callmint": {
+   "first_seen": "2026-12-07",
+   "name": "CallMint",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @UseCallMint: Introduced the marketplace; $CMINT token coming to Robinhood Chain",
+     "source": "X search",
+     "url": "https://x.com/UseCallMint/status/2127994582713749771"
+    }
+   ]
+  },
   "camusocpa": {
    "first_seen": "2026-12-05",
    "name": "Camuso CPA",
@@ -4010,6 +4112,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/cashmerelabs"
+    }
+   ]
+  },
+  "cassa": {
+   "first_seen": "2026-12-07",
+   "name": "Cassa",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @LucaB_Cassa: Launched a tokenized Yen carry trade product on Monad",
+     "source": "X search",
+     "url": "https://x.com/LucaB_Cassa/status/2127767964069880181"
     }
    ]
   },
@@ -4569,6 +4683,18 @@
     }
    ]
   },
+  "codex": {
+   "first_seen": "2026-12-07",
+   "name": "Codex",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @RiooETH: $30M Series A led by Pantera",
+     "source": "X search",
+     "url": "https://x.com/RiooETH/status/2127341048192254045"
+    }
+   ]
+  },
   "codexfx": {
    "first_seen": "2026-12-05",
    "name": "Codex FX",
@@ -5084,6 +5210,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/continuous-future"
+    }
+   ]
+  },
+  "contra": {
+   "first_seen": "2026-12-07",
+   "name": "Contra",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @stablemove: Reported as adding a stablecoin card for freelancers through Stripe's managed program",
+     "source": "X search",
+     "url": "https://x.com/stablemove/status/2129191558478004239"
     }
    ]
   },
@@ -5826,6 +5964,18 @@
     }
    ]
   },
+  "debifi": {
+   "first_seen": "2026-12-07",
+   "name": "Debifi",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @debificom: New funding round with investment from Tether (amount not stated)",
+     "source": "X search",
+     "url": "https://x.com/debificom/status/2128874326841585803"
+    }
+   ]
+  },
   "debiti": {
    "first_seen": "2026-12-05",
    "name": "Debiti",
@@ -5920,6 +6070,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/defactor"
+    }
+   ]
+  },
+  "defidebificom": {
+   "first_seen": "2026-12-07",
+   "name": "DeFi (debificom)",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @CryptoRank_VCs: Funding round led by Fulgur Ventures and Tether (amount not given)",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2127785195495477425"
     }
    ]
   },
@@ -6176,6 +6338,18 @@
     }
    ]
   },
+  "dinaria": {
+   "first_seen": "2026-12-07",
+   "name": "Dinaria",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @FNN_HQ: Launched Dinaria Connect, a US dollar accounts product, in partnership with BVNK",
+     "source": "X search",
+     "url": "https://x.com/FNN_HQ/status/2127757457338327126"
+    }
+   ]
+  },
   "districtxyz": {
    "first_seen": "2026-12-05",
    "name": "District.xyz",
@@ -6305,6 +6479,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/doux"
+    }
+   ]
+  },
+  "dowprotocol": {
+   "first_seen": "2026-12-07",
+   "name": "Dow Protocol",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @anchovies_gm: $10.5M seed round backed by Animoca Brands and HashKey",
+     "source": "X search",
+     "url": "https://x.com/anchovies_gm/status/2128318186215076191"
     }
    ]
   },
@@ -6767,6 +6953,18 @@
     }
    ]
   },
+  "elypx402network": {
+   "first_seen": "2026-12-07",
+   "name": "Elypx402 Network",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @Elypx402: Announced the product, built on Elysium",
+     "source": "X search",
+     "url": "https://x.com/Elypx402/status/2127818741878870160"
+    }
+   ]
+  },
   "emeraldcap": {
    "first_seen": "2026-12-05",
    "name": "EmeraldCap.LLC",
@@ -7224,6 +7422,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/fairblock"
+    },
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @0xfairblock: Launched Yieldshield, which brings confidential stablecoin yield to Robinhood Chain, Ethereum, Arbitrum and Base",
+     "source": "X search",
+     "url": "https://x.com/0xfairblock/status/2128499329744642115"
     }
    ]
   },
@@ -7345,6 +7549,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/fig-finance"
+    }
+   ]
+  },
+  "fikro": {
+   "first_seen": "2026-12-07",
+   "name": "Fikro",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @Fikro_Mkt: Launched BD Crew on Celo mainnet, an agent that takes paid jobs over x402 and pays for its own data",
+     "source": "X search",
+     "url": "https://x.com/Fikro_Mkt/status/2129848818489585849"
     }
    ]
   },
@@ -7938,6 +8154,18 @@
     }
    ]
   },
+  "frida": {
+   "first_seen": "2026-12-07",
+   "name": "Frida",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @alexyango: Introduced 'Agentic Commerce 2.0', a proof of concept for new agentic commerce use cases",
+     "source": "X search",
+     "url": "https://x.com/alexyango/status/2129043983020241175"
+    }
+   ]
+  },
   "frwd": {
    "first_seen": "2026-12-05",
    "name": "frwd labs",
@@ -8226,6 +8454,18 @@
     }
    ]
   },
+  "ghost": {
+   "first_seen": "2026-12-07",
+   "name": "Ghost Labs",
+   "signals": [
+    {
+     "date": "2026-12-06",
+     "signal": "X post by @ghostlabshq (found by Grok): launched V2",
+     "source": "Grok X search",
+     "url": "https://x.com/ghostlabshq/status/2129594301097377938"
+    }
+   ]
+  },
   "gigastar": {
    "first_seen": "2026-12-05",
    "name": "GigaStar",
@@ -8295,6 +8535,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/glide"
+    }
+   ]
+  },
+  "gloam": {
+   "first_seen": "2026-12-07",
+   "name": "Gloam",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @Rohancjdr: Announced its Starknet launch on December 1",
+     "source": "X search",
+     "url": "https://x.com/Rohancjdr/status/2127954780027068595"
     }
    ]
   },
@@ -8407,6 +8659,18 @@
     }
    ]
   },
+  "goldfishggbr": {
+   "first_seen": "2026-12-07",
+   "name": "Goldfish (GGBR)",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @CryptoRank_VCs: $1M strategic round from Vandergrid",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2128447125386088519"
+    }
+   ]
+  },
   "goldsky": {
    "first_seen": "2026-12-05",
    "name": "Goldsky",
@@ -8440,6 +8704,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/gotsol"
+    }
+   ]
+  },
+  "grabrfi": {
+   "first_seen": "2026-12-07",
+   "name": "GrabrFi",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @bipsiq: Raised $6M led by Bling Capital ($11M total) to build business accounts, euro accounts and credit products",
+     "source": "X search",
+     "url": "https://x.com/bipsiq/status/2127467623881547785"
     }
    ]
   },
@@ -9011,6 +9287,18 @@
     }
    ]
   },
+  "holdfast": {
+   "first_seen": "2026-12-07",
+   "name": "Holdfast",
+   "signals": [
+    {
+     "date": "2026-12-06",
+     "signal": "X post by @HoldfastDev: Released an open test of 35 attacks against AI agent wallets and fixed 3 bugs it found in its own product",
+     "source": "X search",
+     "url": "https://x.com/HoldfastDev/status/2129529267801542696"
+    }
+   ]
+  },
   "homebase": {
    "first_seen": "2026-12-05",
    "name": "Homebase",
@@ -9227,6 +9515,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/hypernative"
+    }
+   ]
+  },
+  "iceberg": {
+   "first_seen": "2026-12-07",
+   "name": "Iceberg",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @eeprincipito: Launch of funded trading accounts with USDC payouts (described by a third party, tied to a token launch)",
+     "source": "X search",
+     "url": "https://x.com/eeprincipito/status/2128884547764822512"
     }
    ]
   },
@@ -9704,6 +10004,18 @@
     }
    ]
   },
+  "invo": {
+   "first_seen": "2026-12-07",
+   "name": "Invo",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @CryptoRank_VCs: Strategic funding round from Hwke Digital (amount not given)",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2127699644444500334"
+    }
+   ]
+  },
   "invora": {
    "first_seen": "2026-12-05",
    "name": "Invora",
@@ -9956,6 +10268,36 @@
     }
    ]
   },
+  "justoken": {
+   "first_seen": "2026-12-07",
+   "name": "Justoken",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @CryptoRank_VCs: $10M Series A led by Borderless Capital, Bunge Ventures, Tuesday Capital and Visa",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2128796055059693716"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @PANONYGroup (found by Grok): Raised $10M Series A",
+     "source": "Grok X search",
+     "url": "https://x.com/PANONYGroup/status/2129832544585806267"
+    }
+   ]
+  },
+  "justokenformerlyagrotoken": {
+   "first_seen": "2026-12-07",
+   "name": "Justoken (formerly Agrotoken)",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @lavanyalakshma2: $10M Series A backed by Visa and Ripple",
+     "source": "X search",
+     "url": "https://x.com/lavanyalakshma2/status/2129205398343442509"
+    }
+   ]
+  },
   "kaiko": {
    "first_seen": "2026-12-05",
    "name": "Kaiko",
@@ -10001,6 +10343,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/kaleido"
+    }
+   ]
+  },
+  "kalibre": {
+   "first_seen": "2026-12-07",
+   "name": "Kalibre",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @TradeKalibre: Product launch (\"Introducing KALIBRE\")",
+     "source": "X search",
+     "url": "https://x.com/TradeKalibre/status/2129102073618919838"
     }
    ]
   },
@@ -10169,6 +10523,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/kenluk-fintech-procurement-solutions"
+    }
+   ]
+  },
+  "kerniq": {
+   "first_seen": "2026-12-07",
+   "name": "KERNIQ",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @kerniqxyz: Introduced the KERNIQ product",
+     "source": "X search",
+     "url": "https://x.com/kerniqxyz/status/2128570195434525099"
     }
    ]
   },
@@ -10485,6 +10851,30 @@
     }
    ]
   },
+  "konnex": {
+   "first_seen": "2026-12-07",
+   "name": "Konnex",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @Tony_0xy: Raised $15M",
+     "source": "X search",
+     "url": "https://x.com/Tony_0xy/status/2128865576345071624"
+    }
+   ]
+  },
+  "kora": {
+   "first_seen": "2026-12-07",
+   "name": "Kora",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @thekorahq: Went live with a session introducing OneRail, which brings stablecoins and traditional rails together",
+     "source": "X search",
+     "url": "https://x.com/thekorahq/status/2128511832063119389"
+    }
+   ]
+  },
   "korbit": {
    "first_seen": "2026-12-05",
    "name": "Korbit",
@@ -10758,6 +11148,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/lataim"
+    }
+   ]
+  },
+  "latens": {
+   "first_seen": "2026-12-07",
+   "name": "Latens",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @LatensCompute: Shipped x402 GPU execution for agents in its SDK and MCP server v1.4.0, following the live settlement layer",
+     "source": "X search",
+     "url": "https://x.com/LatensCompute/status/2128685730901762283"
     }
    ]
   },
@@ -11338,6 +11740,18 @@
     }
    ]
   },
+  "lumepay": {
+   "first_seen": "2026-12-07",
+   "name": "Lumepay",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @lumepayofficial: Launched 'Pay By Stables' for settling with overseas suppliers in stablecoins",
+     "source": "X search",
+     "url": "https://x.com/lumepayofficial/status/2128130527219650882"
+    }
+   ]
+  },
   "lumma": {
    "first_seen": "2026-12-05",
    "name": "Lumma",
@@ -11769,6 +12183,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/meow-technologies"
+    },
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @MarcoDeMeireles: Closed a $22M Series A and returned the money; the CEO also turned down acquisition offers",
+     "source": "X search",
+     "url": "https://x.com/MarcoDeMeireles/status/2128111955831292025"
     }
    ]
   },
@@ -11986,6 +12406,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/metl"
+    }
+   ]
+  },
+  "microai": {
+   "first_seen": "2026-12-07",
+   "name": "MicroAi",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @usemicroaixyz: Launched its official home and product on Arc mainnet",
+     "source": "X search",
+     "url": "https://x.com/usemicroaixyz/status/2127971347066446059"
     }
    ]
   },
@@ -12738,6 +13170,18 @@
     }
    ]
   },
+  "neosoul": {
+   "first_seen": "2026-12-07",
+   "name": "NeoSoul",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @Kanij365092: Launched NeoTrade, which gives AI agents access to tokenized US stocks and ETFs on BNB Chain",
+     "source": "X search",
+     "url": "https://x.com/Kanij365092/status/2128834217752870942"
+    }
+   ]
+  },
   "neox": {
    "first_seen": "2026-12-05",
    "name": "Neox",
@@ -13230,6 +13674,18 @@
     }
    ]
   },
+  "octarine": {
+   "first_seen": "2026-12-07",
+   "name": "Octarine",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @octarinefi: Published a post on what it is building to fix slow exits from tokenized funds",
+     "source": "X search",
+     "url": "https://x.com/octarinefi/status/2128478054510907790"
+    }
+   ]
+  },
   "odinaudit": {
    "first_seen": "2026-12-05",
    "name": "Odin Audit",
@@ -13531,6 +13987,18 @@
     }
    ]
   },
+  "openuvault": {
+   "first_seen": "2026-12-07",
+   "name": "OpenUVault",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @CryptoRank_VCs: $2M seed round at a $20M valuation, led by HorizonArc Ventures",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2127343145809739878"
+    }
+   ]
+  },
   "openvpp": {
    "first_seen": "2026-12-05",
    "name": "OpenVPP",
@@ -13600,6 +14068,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/opsfi"
+    }
+   ]
+  },
+  "optra": {
+   "first_seen": "2026-12-07",
+   "name": "Optra",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @OptraAgent: Launched 'The Feed', a social feed of autonomous options agents",
+     "source": "X search",
+     "url": "https://x.com/OptraAgent/status/2127526334352306245"
     }
    ]
   },
@@ -13783,6 +14263,36 @@
     }
    ]
   },
+  "ownflow": {
+   "first_seen": "2026-12-07",
+   "name": "OwnFlow",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @ownflowfi (found by Grok): launched product",
+     "source": "Grok X search",
+     "url": "https://x.com/ownflowfi/status/2128784130838323711"
+    }
+   ]
+  },
+  "ozav": {
+   "first_seen": "2026-12-07",
+   "name": "OZAV",
+   "signals": [
+    {
+     "date": "2026-12-06",
+     "signal": "X post by @BFB: Raised R$18M (~$3.2M) pre-seed led by Saasholic, with Antler and angels",
+     "source": "X search",
+     "url": "https://x.com/BFB/status/2129638326793613621"
+    },
+    {
+     "date": "2026-12-06",
+     "signal": "X post by @BFB (found by Grok): Raised ~$3.2M pre-seed",
+     "source": "Grok X search",
+     "url": "https://x.com/BFB/status/2129638326793613621"
+    }
+   ]
+  },
   "p100": {
    "first_seen": "2026-12-05",
    "name": "P100",
@@ -13828,6 +14338,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/pact"
+    },
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @PauloCamara80: $7M Series A led by Tether, plus a Payactiv collaboration for on-chain earned wage access",
+     "source": "X search",
+     "url": "https://x.com/PauloCamara80/status/2128621124984402055"
     }
    ]
   },
@@ -14008,6 +14524,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/pareto"
+    }
+   ]
+  },
+  "paretocredit": {
+   "first_seen": "2026-12-07",
+   "name": "Pareto Credit",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @AboutRWAs: $10M seed round led by Base10 Partners",
+     "source": "X search",
+     "url": "https://x.com/AboutRWAs/status/2128516887419990447"
     }
    ]
   },
@@ -14383,6 +14911,18 @@
     }
    ]
   },
+  "perptools": {
+   "first_seen": "2026-12-07",
+   "name": "PerpTools",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @0x_zozo: $3M pre-seed co-led by DEXForce (DEXTools' venture arm) and Orderly Network",
+     "source": "X search",
+     "url": "https://x.com/0x_zozo/status/2128784928058098077"
+    }
+   ]
+  },
   "petl": {
    "first_seen": "2026-12-05",
    "name": "Petl",
@@ -14697,6 +15237,18 @@
     }
    ]
   },
+  "primus": {
+   "first_seen": "2026-12-07",
+   "name": "Primus Labs",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @csamdereli: $6.5M pre-seed and seed round led by Dispersion Capital, Symbolic and VanEck, with Samsung Next and Alchemy",
+     "source": "X search",
+     "url": "https://x.com/csamdereli/status/2128098639541117176"
+    }
+   ]
+  },
   "princeps": {
    "first_seen": "2026-12-05",
    "name": "PRINCEPS",
@@ -14706,6 +15258,18 @@
      "signal": "YC Summer 2026, team of 2",
      "source": "Y Combinator directory",
      "url": "https://www.ycombinator.com/companies/princeps"
+    }
+   ]
+  },
+  "priors": {
+   "first_seen": "2026-12-07",
+   "name": "Priors",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "X post by @priors_trade: Weekly product update: x402 facilitator now accepts payments from smart accounts, plus new MCP and elizaOS plugin releases",
+     "source": "X search",
+     "url": "https://x.com/priors_trade/status/2129127919129600117"
     }
    ]
   },
@@ -15096,6 +15660,18 @@
     }
    ]
   },
+  "quilloprotocol": {
+   "first_seen": "2026-12-07",
+   "name": "Quillo Protocol",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @quillo_protocol: Announced the product, launching soon on Elysium",
+     "source": "X search",
+     "url": "https://x.com/quillo_protocol/status/2128901957746123103"
+    }
+   ]
+  },
   "quotientsolutions": {
    "first_seen": "2026-12-05",
    "name": "Quotient Solutions, Inc.",
@@ -15166,6 +15742,30 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/radom"
+    }
+   ]
+  },
+  "raenest": {
+   "first_seen": "2026-12-07",
+   "name": "Raenest",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @RaenestHQ: Launched Raenest Vault, a way for businesses to save and earn across different currencies",
+     "source": "X search",
+     "url": "https://x.com/RaenestHQ/status/2127362871889707230"
+    }
+   ]
+  },
+  "rafafinance": {
+   "first_seen": "2026-12-07",
+   "name": "RAFA Finance",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @CryptoRank_VCs: $21M funding round from Botwork and Tides Network",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2127784889579606431"
     }
    ]
   },
@@ -15699,6 +16299,18 @@
     }
    ]
   },
+  "rialto": {
+   "first_seen": "2026-12-07",
+   "name": "Rialto",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @nice012023: $5M seed round backed by Robinhood and Tandem",
+     "source": "X search",
+     "url": "https://x.com/nice012023/status/2128380213243310253"
+    }
+   ]
+  },
   "rift": {
    "first_seen": "2026-12-05",
    "name": "Rift",
@@ -15708,6 +16320,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/rift"
+    },
+    {
+     "date": "2026-12-01",
+     "signal": "X post by @JArroyoFerrer: Launched on Solana",
+     "source": "X search",
+     "url": "https://x.com/JArroyoFerrer/status/2127812478335684735"
     }
    ]
   },
@@ -15744,6 +16362,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/ripe-money"
+    }
+   ]
+  },
+  "riptide": {
+   "first_seen": "2026-12-07",
+   "name": "Riptide",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @riptide_elysium: Announces the launch of the Riptide whale liquidation markets product",
+     "source": "X search",
+     "url": "https://x.com/riptide_elysium/status/2127455421455843504"
     }
    ]
   },
@@ -16122,6 +16752,18 @@
     }
    ]
   },
+  "satsterminal": {
+   "first_seen": "2026-12-07",
+   "name": "SatsTerminal",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @CryptoRank_VCs: Strategic funding round from Stacks Endowment (amount not given)",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2128776231889899645"
+    }
+   ]
+  },
   "savea": {
    "first_seen": "2026-12-05",
    "name": "Savea",
@@ -16203,6 +16845,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/scvdstore"
+    }
+   ]
+  },
+  "sealai": {
+   "first_seen": "2026-12-07",
+   "name": "Seal AI",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @echulshin: Product in private beta on iOS",
+     "source": "X search",
+     "url": "https://x.com/echulshin/status/2127945724575047838"
     }
    ]
   },
@@ -16437,6 +17091,18 @@
     }
    ]
   },
+  "sharegain": {
+   "first_seen": "2026-12-07",
+   "name": "Sharegain",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @digitalasset: Partnered with Digital Asset and went live on Canton with tokenized securities lending",
+     "source": "X search",
+     "url": "https://x.com/digitalasset/status/2128148322401825168"
+    }
+   ]
+  },
   "sherlock": {
    "first_seen": "2026-12-05",
    "name": "Sherlock",
@@ -16614,6 +17280,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/singapore-gulf-bank-sgb"
+    }
+   ]
+  },
+  "singulo": {
+   "first_seen": "2026-12-07",
+   "name": "Singulo",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @SingulosXYZ: Announced its x402 facilitator, with gasless payments for agents (marketplace still coming soon)",
+     "source": "X search",
+     "url": "https://x.com/SingulosXYZ/status/2127363058293186684"
     }
    ]
   },
@@ -17204,6 +17882,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/sproutly"
+    }
+   ]
+  },
+  "sqlcards": {
+   "first_seen": "2026-12-07",
+   "name": "SQL Cards",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @SqlCards_: Launched SQL Cards, with Apple Pay and Google Pay support",
+     "source": "X search",
+     "url": "https://x.com/SqlCards_/status/2129779337201107163"
     }
    ]
   },
@@ -18366,6 +19056,18 @@
     }
    ]
   },
+  "termix": {
+   "first_seen": "2026-12-07",
+   "name": "TermiX",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @yohakujpn: x402 agent API marketplace went live and the app reached the top 10 AI agent dApps on BNB Chain, backed by YZi Labs",
+     "source": "X search",
+     "url": "https://x.com/yohakujpn/status/2128789073347399782"
+    }
+   ]
+  },
   "teroxx": {
    "first_seen": "2026-12-05",
    "name": "Teroxx",
@@ -18510,6 +19212,18 @@
     }
    ]
   },
+  "till": {
+   "first_seen": "2026-12-07",
+   "name": "Till",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @PaywithTill: Introduced the product, built for the Aevum Builder Challenge on QDay",
+     "source": "X search",
+     "url": "https://x.com/PaywithTill/status/2127385483567411448"
+    }
+   ]
+  },
   "tiltpay": {
    "first_seen": "2026-12-05",
    "name": "Tilt Pay",
@@ -18519,6 +19233,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/tilt-pay"
+    }
+   ]
+  },
+  "timmypayanyway": {
+   "first_seen": "2026-12-07",
+   "name": "Timmy (Pay Any Way)",
+   "signals": [
+    {
+     "date": "2026-12-06",
+     "signal": "X post by @TimmyCrypto78: Launched 'Pay Any Way', which lets an agent settle a purchase even when it holds the wrong coin",
+     "source": "X search",
+     "url": "https://x.com/TimmyCrypto78/status/2129394403668033681"
     }
    ]
   },
@@ -18896,6 +19622,18 @@
     }
    ]
   },
+  "treasuresfinance": {
+   "first_seen": "2026-12-07",
+   "name": "Treasures Finance",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @baseapac (found by Grok): launched Treasures Swap",
+     "source": "Grok X search",
+     "url": "https://x.com/baseapac/status/2128506301294784729"
+    }
+   ]
+  },
   "tresfinance": {
    "first_seen": "2026-12-05",
    "name": "TRES Finance",
@@ -19088,6 +19826,24 @@
     }
    ]
   },
+  "twilight": {
+   "first_seen": "2026-12-07",
+   "name": "Twilight",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @CryptoRank_VCs: $5.3M pre-seed round with Sequoia among the investors",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2128516440122892400"
+    },
+    {
+     "date": "2026-12-06",
+     "signal": "X post by @BFB (found by Grok): Raised $5.3M pre-seed",
+     "source": "Grok X search",
+     "url": "https://x.com/BFB/status/2129516830519636099"
+    }
+   ]
+  },
   "tychi": {
    "first_seen": "2026-12-05",
    "name": "Tychi Labs",
@@ -19157,6 +19913,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/unblockpay"
+    }
+   ]
+  },
+  "unifi": {
+   "first_seen": "2026-12-07",
+   "name": "UniFi",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @abhi3700: Launched UniFi 2.0",
+     "source": "X search",
+     "url": "https://x.com/abhi3700/status/2129801060005089427"
     }
    ]
   },
@@ -19327,6 +20095,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/usv-dapp"
+    }
+   ]
+  },
+  "utexo": {
+   "first_seen": "2026-12-07",
+   "name": "Utexo",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @MozahidoG: Tether-led seed round (amount not stated)",
+     "source": "X search",
+     "url": "https://x.com/MozahidoG/status/2127438095570370994"
     }
    ]
   },
@@ -19510,6 +20290,18 @@
     }
    ]
   },
+  "velmorapay": {
+   "first_seen": "2026-12-07",
+   "name": "Velmora Pay",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @VelmoraPay: Launched the product; docs are open",
+     "source": "X search",
+     "url": "https://x.com/VelmoraPay/status/2128127287337885961"
+    }
+   ]
+  },
   "velora": {
    "first_seen": "2026-12-05",
    "name": "Velora",
@@ -19688,6 +20480,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/vertex-protocol"
+    }
+   ]
+  },
+  "veya": {
+   "first_seen": "2026-12-07",
+   "name": "veya",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "X post by @withveya: Teaser post about agent spending safeguards",
+     "source": "X search",
+     "url": "https://x.com/withveya/status/2127404865538396369"
     }
    ]
   },
@@ -20269,6 +21073,18 @@
     }
    ]
   },
+  "x402ex": {
+   "first_seen": "2026-12-07",
+   "name": "x402ex",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @x402ex: Launched the exchange, supporting Solana, Base, Ethereum, Arbitrum, OP and Polygon",
+     "source": "X search",
+     "url": "https://x.com/x402ex/status/2128112625657557114"
+    }
+   ]
+  },
   "x4t": {
    "first_seen": "2026-12-05",
    "name": "X4T",
@@ -20377,6 +21193,30 @@
     }
    ]
   },
+  "xona": {
+   "first_seen": "2026-12-07",
+   "name": "Xona",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "X post by @xona_agent: Product announcement about letting AI agents pay for and control physical-world devices onchain",
+     "source": "X search",
+     "url": "https://x.com/xona_agent/status/2128474538866549117"
+    }
+   ]
+  },
+  "xonaagent": {
+   "first_seen": "2026-12-07",
+   "name": "Xona Agent",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "X post by @xona_agent: Went live on Enter Elysium, Kinetiq's Layer 2 for Hyperliquid, with 60+ pay-per-use resources",
+     "source": "X search",
+     "url": "https://x.com/xona_agent/status/2128158380862967900"
+    }
+   ]
+  },
   "xorsstudio": {
    "first_seen": "2026-12-05",
    "name": "XORS Studio",
@@ -20386,6 +21226,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/xors-software"
+    }
+   ]
+  },
+  "xpay": {
+   "first_seen": "2026-12-07",
+   "name": "X Pay",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "X post by @xpayllc: Opened whitelist registration for its community sale while promoting its x402 agent payments product",
+     "source": "X search",
+     "url": "https://x.com/xpayllc/status/2128849490165784840"
     }
    ]
   },
@@ -20798,7 +21650,7 @@
    ]
   }
  },
- "last_run": "2026-12-07T07:36:57",
+ "last_run": "2026-12-07T08:12:39",
  "sources": {
   "Alliance": {
    "last_ok": "2026-12-07"
@@ -20845,6 +21697,9 @@
   "Fintech Futures": {
    "last_ok": "2026-12-07"
   },
+  "Grok X search": {
+   "last_ok": "2026-12-07"
+  },
   "Mastercard Start Path": {
    "last_ok": "2026-12-07"
   },
@@ -20873,6 +21728,9 @@
    "last_ok": "2026-12-07"
   },
   "This Week in Fintech": {
+   "last_ok": "2026-12-07"
+  },
+  "X search": {
    "last_ok": "2026-12-07"
   },
   "Y Combinator directory": {
