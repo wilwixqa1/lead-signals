@@ -105,6 +105,17 @@ whether the company can pay for an enterprise plan.
 A listing in a directory (Circle's, for example) is not evidence of funding. A place in an accelerator
 batch (YC, a16z) is evidence of some funding: at least "B".
 
+MARKET (a separate field, for every company)
+"Crypto"   A crypto-native company: its product exists because of blockchains. Exchanges and trading apps
+           for digital assets, DeFi, wallets, stablecoin and token issuers, tokenization platforms,
+           blockchains and their tooling, on-chain AI agents.
+"Fintech"  A financial or payments company whose product is not crypto at its core, whether or not it uses
+           stablecoin rails: banks and neobanks, payment processors, payroll, remittance and cross-border
+           payments, cards, lending, treasury and B2B payment platforms, brokerages for traditional assets.
+"Other"    Neither: general software, AI with no financial product, marketplaces, anything else.
+A stablecoin payments company that sells to ordinary businesses and competes with payment processors is
+"Fintech"; one whose users are crypto traders or protocols is "Crypto".
+
 FUNDING (a separate field)
 What the evidence says about money raised: round, amount, date, lead investor. If the evidence says
 nothing, write "not found". Never guess.

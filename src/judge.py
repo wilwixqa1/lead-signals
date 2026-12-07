@@ -27,6 +27,7 @@ POST_LINK = re.compile(r"https?://([a-z]+\.)?(x|twitter|linkedin)\.com/")
 BUCKETS = ["Good", "Good, uses a competitor", "Existing customer or partner", "Unsure", "Competitor", "No use case", "Not a company"]
 STAGES = ["Early", "Growth", "Large", "Unknown"]
 PRIORITIES = ["A", "B", "C"]
+MARKETS = ["Crypto", "Fintech", "Other"]
 LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the second names the provider to displace
 
 FIRST_PASS = """You are screening sales leads. This is a quick first pass on a one-line description.
@@ -39,7 +40,7 @@ its website will be read before the final decision.
 Reply with a JSON array only, one object per candidate, in the same order:
 {"n": <number>, "bucket": <one of %s>, "company": "<the company that is the lead, or empty if the headline names none>",
  "what_it_does": "<one plain sentence>", "provider": "<wallet or custody provider named, or empty>",
- "stage": "<Early, Growth, Large or Unknown>", "priority": "<A, B or C for a good lead, else empty>",
+ "stage": "<Early, Growth, Large or Unknown>", "market": "<Crypto, Fintech or Other>", "priority": "<A, B or C for a good lead, else empty>",
  "funding": "<what the text says about money raised, or 'not found'>", "reason": "<one sentence>"}
 
 RUBRIC
@@ -63,7 +64,7 @@ own website is then read in a further step.
 Reply with a JSON array only, one object per candidate, in the same order:
 {"n": <number>, "bucket": <one of %s>, "company": "<the company that is the lead>",
  "what_it_does": "<one plain sentence, from the website>", "provider": "<wallet or custody provider it uses, or empty>",
- "website": "<the company's website if the evidence gives one, else empty>", "stage": "<Early, Growth, Large or Unknown>",
+ "website": "<the company's website if the evidence gives one, else empty>", "stage": "<Early, Growth, Large or Unknown>", "market": "<Crypto, Fintech or Other>",
  "priority": "<A, B or C for a good lead, else empty>", "funding": "<round, amount, date and lead investor from the evidence, or 'not found'>",
  "reason": "<one or two sentences citing the evidence>"}
 
@@ -135,6 +136,8 @@ def _run_pass(candidates: list[dict], header: str, with_evidence: bool, batch_si
             c["website"] = c.get("website") or str(a.get("website", ""))
             if a.get("stage") in STAGES:
                 c["stage"] = a["stage"]
+            if a.get("market") in MARKETS:
+                c["market"] = a["market"]
             c["priority"] = a["priority"] if a.get("priority") in PRIORITIES and c["bucket"] in LEADS else ""
             if str(a.get("funding") or "").strip():
                 c["funding"] = str(a["funding"]).strip()

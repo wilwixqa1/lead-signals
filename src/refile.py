@@ -8,6 +8,7 @@ asks for the bucket and stage under the rubric as it stands now.
 Run with:  python -m src.refile            every company
            python -m src.refile missing    only good leads that have no priority yet
            python -m src.refile unsure     only the rows now filed as Unsure
+           python -m src.refile market     only fill in Crypto / Fintech / Other where it is missing
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ whether the site could be read). Ignore their conclusions: the rules they follow
 
 Reply with a JSON array only, one object per company, in the same order:
 {"n": <number>, "bucket": <one of %s>, "stage": "<Early, Growth, Large or Unknown>",
+ "market": "<Crypto, Fintech or Other>",
  "priority": "<A, B or C for a good lead, else empty>", "funding": "<what the notes say about money raised, or 'not found'>",
  "provider": "<the wallet or custody provider it uses, 'in-house' if it built its own, or empty>",
  "reason": "<one or two plain sentences: the facts that decide it>"}
@@ -37,6 +39,53 @@ Reply with a JSON array only, one object per company, in the same order:
 RUBRIC
 %s
 """
+
+
+MARKET_HEADER = """Say which market each company below belongs to. Reply with a JSON array only, one object per
+company, in the same order: {"n": <number>, "market": "<Crypto, Fintech or Other>"}
+
+%s
+"""
+
+
+def fill_market() -> int:
+    """Give every company a market where it has none. Small answers, so large batches."""
+    all_file = OUT / "candidates_all.csv"
+    with all_file.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    rubric = judge._rubric(ROOT / "config")
+    definition = rubric[rubric.index("MARKET (a separate field"):rubric.index("FUNDING (a separate field)")]
+    api_key = os.environ["ANTHROPIC_API_KEY"].strip()
+    todo = [r for r in rows if r.get("company") and r.get("market") not in judge.MARKETS]
+
+    def one(batch: list[dict]) -> int:
+        lines = [f"{i}. {r['company']}: {r['what_it_does'][:220]}" for i, r in enumerate(batch, 1)]
+        done = 0
+        for a in judge._ask(api_key, MARKET_HEADER % definition + "\nCOMPANIES\n" + "\n".join(lines)):
+            try:
+                r = batch[int(a["n"]) - 1]
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if a.get("market") in judge.MARKETS:
+                r["market"], done = a["market"], done + 1
+        return done
+
+    done = 0
+    for size in (60, 20):
+        left = [r for r in todo if r.get("market") not in judge.MARKETS]
+        batches = [left[i : i + size] for i in range(0, len(left), size)]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for future in [pool.submit(one, b) for b in batches]:
+                try:
+                    done += future.result()
+                except Exception as exc:  # noqa: BLE001
+                    print(f"batch failed: {type(exc).__name__}: {exc}")
+    with all_file.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore", restval="")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{done} of {len(todo)} companies given a market:", collections.Counter(r.get("market") or "none" for r in rows if r.get("company")).most_common())
+    return 0
 
 
 def main(only_missing: bool = False, only_unsure: bool = False) -> int:
@@ -50,7 +99,7 @@ def main(only_missing: bool = False, only_unsure: bool = False) -> int:
 
     todo = []
     for r in rows:
-        for field in ("stage", "priority", "funding"):
+        for field in ("stage", "market", "priority", "funding"):
             r[field] = r.get(field) or ""
         key = company_key(r["company"]) if r["company"] else ""
         if key and key in customers:
@@ -86,6 +135,8 @@ def main(only_missing: bool = False, only_unsure: bool = False) -> int:
             r["stage"] = a["stage"] if a.get("stage") in judge.STAGES else "Unknown"
             r["priority"] = a["priority"] if a.get("priority") in judge.PRIORITIES and r["bucket"] in judge.LEADS else ""
             r["funding"] = str(a.get("funding") or "").strip() or "not found"
+            if a.get("market") in judge.MARKETS:
+                r["market"] = a["market"]
             r["provider_mentioned"] = str(a.get("provider") or "").strip() or r["provider_mentioned"]
             r["reason"] = str(a.get("reason") or "").strip() + (f" | Earlier notes: {earlier[:260]}" if earlier else "")
             r["_done"] = True
@@ -124,4 +175,6 @@ def main(only_missing: bool = False, only_unsure: bool = False) -> int:
 
 
 if __name__ == "__main__":
+    if "market" in sys.argv[1:]:
+        sys.exit(fill_market())
     sys.exit(main(only_missing="missing" in sys.argv[1:], only_unsure="unsure" in sys.argv[1:]))

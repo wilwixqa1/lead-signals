@@ -2,10 +2,11 @@
 
 Run with:  python -m unittest tests.test_sheet -v
 """
+import re
 import unittest
 
 from src import sheet_logic as logic
-from src.sheets import LeadsSheet
+from src.sheets import LeadsSheet, col
 
 
 class FakeTab:
@@ -18,6 +19,9 @@ class FakeTab:
     def row_values(self, n):
         return list(self.grid[n - 1]) if len(self.grid) >= n else []
 
+    def reorder_noop(self):
+        pass
+
     def freeze(self, rows=0, cols=0):
         self.frozen = rows
 
@@ -28,11 +32,13 @@ class FakeTab:
     def update(self, values, range_name, value_input_option=None):
         if ":" in range_name:  # one column, written as typed-in text so Google makes it a link
             assert value_input_option == "USER_ENTERED"
-            col, start = ord(range_name[0]) - 65, int(range_name[1:].split(":")[0]) - 1
+            letters = re.match(r"[A-Z]+", range_name).group(0)
+            start = int(range_name[len(letters):].split(":")[0]) - 1
+            col_at = sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(letters))) - 1
             for i, (value,) in enumerate(values):
                 assert value is None or value.startswith("http")
                 if value is not None:
-                    self.linked.append((start + i, col, value))
+                    self.linked.append((start + i, col_at, value))
             return
         assert value_input_option == "RAW"
         start = int(range_name[1:]) - 1
@@ -51,7 +57,7 @@ class FakeTab:
         line[col - 1] = value
 
     def batch_clear(self, ranges):
-        assert ranges == ["A2:" + chr(64 + len(logic.NEW_HEADERS))]
+        assert len(ranges) == 1 and ranges[0].startswith("A2:")
         del self.grid[1:]
 
     def clear(self):
@@ -76,6 +82,9 @@ class FakeBook:
     def del_worksheet(self, ws):
         self.tabs.remove(ws)
 
+    def reorder_worksheets(self, tabs):
+        self.tabs = list(tabs)
+
     def fetch_sheet_metadata(self, params=None):
         return {"sheets": []}
 
@@ -90,11 +99,26 @@ def cand(company="", bucket="Good", source="DefiLlama Raises", signal="Raised $4
 
 
 class SheetFlow(unittest.TestCase):
+    def test_reload_keeps_notes_and_sent_companies(self):
+        book = FakeBook()
+        sheet = LeadsSheet(book)
+        sheet.sync([cand("Alpha"), cand("Beta"), cand("Gamma", bucket="No use case")], "2026-12-05")
+        new = sheet.tabs["New leads"]
+        rows = [dict(zip(new.grid[0], r)) for r in new.grid[1:]]
+        new.set(2 + [r["Company"] for r in rows].index("Alpha"), "Action", "Send")
+        new.set(2 + [r["Company"] for r in rows].index("Beta"), "Your note", "ask about payroll")
+        text = sheet.reload([cand("Alpha"), cand("Beta"), cand("Delta"), cand("Gamma", bucket="No use case")], "2026-12-06")
+        self.assertIn("reloaded", text)
+        rows = [dict(zip(new.grid[0], r)) for r in new.grid[1:]]
+        self.assertEqual(sorted(r["Company"] for r in rows), ["Beta", "Delta"])  # Alpha was sent, so it stays in In outreach
+        self.assertEqual(next(r for r in rows if r["Company"] == "Beta")["Your note"], "ask about payroll")
+        self.assertEqual([r[logic.OUTREACH_HEADERS.index("Company")] for r in sheet.tabs["In outreach"].grid[1:]], ["Alpha"])
+
     def test_inbox_empties_as_will_works(self):
         book = FakeBook()
         sheet = LeadsSheet(book)
         self.assertEqual([t.title for t in book.tabs], ["New leads", "In outreach", "Archive", "Intake"])
-        self.assertEqual(len(book.validations), 2)  # the Send/Skip dropdown and the bucket colours, set once
+        self.assertEqual(len(book.validations), 2)  # the Send/Skip dropdown and the colour rules on New leads, set once
         new, outreach, archive, intake = (sheet.tabs[t] for t in ["New leads", "In outreach", "Archive", "Intake"])
 
         # Day 1: four candidates. The rejected one goes straight to Archive.
@@ -143,7 +167,7 @@ class SheetFlow(unittest.TestCase):
 
         # Opening the same sheet again must not rebuild headers or add a second dropdown.
         LeadsSheet(book)
-        self.assertEqual(len(book.validations), 2)  # the Send/Skip dropdown and the bucket colours, set once
+        self.assertEqual(len(book.validations), 4)  # a dropdown and colour rules on New leads and on Today, each set once
         self.assertEqual(new.grid[0], logic.NEW_HEADERS)
 
 

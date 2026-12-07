@@ -1,4 +1,4 @@
-"""Offline checks for the Attio half: Will's rules, matching, and the daily list. No network."""
+"""Offline checks for the Attio half: Will's rules, matching, the status shown, and the daily list. No network."""
 import datetime as dt
 import unittest
 
@@ -15,63 +15,90 @@ def status(**fields):
 
 class Rules(unittest.TestCase):
     def test_wills_rules(self):
-        self.assertEqual(status(), "Never contacted")
+        self.assertEqual(status(), "In Attio, untouched")
         self.assertEqual(status(status="Customer"), "Customer")
         self.assertEqual(status(deal_stage="Closed Won"), "Customer")
-        self.assertEqual(status(deal_stage="Negotiation", owner="Sam AE"), "Open deal with AE")
-        self.assertEqual(status(owner="Lena B", last="2026-10-01"), "Another owner, active")        # contact 2 months ago
-        self.assertEqual(status(owner="Lena B", last="2026-03-01"), "Gone quiet")                   # 9 months ago: Will may work it
-        self.assertEqual(status(owner="Will Wendt", last="2026-11-20"), "Will is working it")
-        self.assertEqual(status(deal_stage="Closed Lost", lost_on="2026-09-01"), "Closed lost, under 6 months")
-        self.assertEqual(status(deal_stage="Closed Lost", lost_on="2026-02-01"), "Closed lost, 6 to 12 months")
-        self.assertEqual(status(deal_stage="Closed Lost", lost_on="2025-06-01"), "Closed lost, over 12 months")
-        self.assertEqual(status(deal_stage="Closed Lost"), "Closed lost, under 6 months")            # no date: treated as recent
-        self.assertEqual(status(owner="Lena B"), "Another owner, active")                           # owned, no date: leave it
-        self.assertEqual(status(status="gone quiet"), "Gone quiet")                                 # a status already given is kept
+        self.assertEqual(status(deal_stage="Negotiation", owner="Sam AE"), "With AE")
+        self.assertEqual(status(deal_stage="Qualification", owner="Sam R"), "Another BDR")
+        self.assertEqual(status(owner="Sam R", last="2026-10-01"), "Another BDR")                  # contact 2 months ago
+        self.assertEqual(status(owner="Sam R", last="2026-03-01"), "Gone quiet 6+ months")         # 9 months ago: Will may work it
+        self.assertEqual(status(owner="Will Wendt", last="2026-11-20"), "Mine, in progress")
+        self.assertEqual(status(owner="Will Wendt"), "Mine, not started")
+        self.assertEqual(status(deal_stage="Closed Lost", lost_on="2026-09-01"), "Lost recently")
+        self.assertEqual(status(deal_stage="Closed Lost", lost_on="2026-02-01"), "Lost 6 to 12 months ago")
+        self.assertEqual(status(deal_stage="Closed Lost", lost_on="2025-06-01"), "Lost over a year ago")
+        self.assertEqual(status(deal_stage="Closed Lost"), "Lost recently")                         # no date: treated as recent
+        self.assertEqual(status(owner="Sam R"), "Another BDR")                                     # owned, no date: leave it
+        self.assertEqual(status(status="gone quiet"), "Gone quiet 6+ months")                       # an older name is understood
+        self.assertEqual(status(status="Open deal with AE"), "With AE")
 
     def test_an_export_of_people_is_grouped_by_company_and_matched_by_website_first(self):
         export = [
-            {"Name": "Ana", "Company": "Acme Pay", "Domains": "acmepay.com", "Owner": "Lena B", "Last interaction": "Mar 1, 2026"},
-            {"Name": "Bo", "Company": "Acme Pay", "Domains": "acmepay.com, acme.io", "Owner": "Lena B", "Last interaction": "2026-11-15"},
+            {"Name": "Ana", "Company": "Acme Pay", "Domains": "acmepay.com", "Owner": "Sam R", "Last interaction": "Mar 1, 2026"},
+            {"Name": "Bo", "Company": "Acme Pay", "Domains": "acmepay.com, acme.io", "Owner": "Sam R", "Last interaction": "2026-11-15"},
             {"Name": "Cy", "Company": "Rain", "Domains": "rain.insure", "Status": "Customer"},
         ]
         index = attio.build_index([], export, "2026-12-07")
         acme = attio.look_up(index, "ACME Pay Inc.", "https://www.acmepay.com/about")
-        self.assertEqual((acme["attio_status"], acme["match"]), ("Another owner, active", "website"))   # the newer contact decides
+        self.assertEqual((acme["attio_status"], acme["match"]), ("Another BDR", "website"))   # the newer contact decides
         self.assertEqual(attio.look_up(index, "Acme", "https://acme.io")["match"], "website")
         self.assertIsNone(attio.look_up(index, "Nobody Here", "https://nobody.example"))
+
+    def test_the_status_a_bdr_sees(self):
+        summary = [
+            {"Company": "Acme Pay", "Domains": "acmepay.com", "Attio status": "With AE", "Owner": "Jordan Lee"},
+            {"Company": "Rain", "Domains": "rain.insure", "Attio status": "Customer"},
+        ]
+        index = attio.build_index(summary, [], "2026-12-07")
+        acme = {"Company": "Acme Pay", "Website": "https://acmepay.com", "Key": "c:acmepay", "Stage": "Growth"}
+        logic.decorate(acme, index, "2026-12-07")
+        self.assertEqual(acme["Status"], "With AE: Jordan Lee")
+        self.assertEqual(logic.group(acme), 3)
+        fresh = {"Company": "Brand New Co", "Website": "https://brandnew.example", "Key": "c:brandnewco", "Signal": "Raised a seed", "Signal date": "2026-12-05"}
+        logic.decorate(fresh, index, "2026-12-07")
+        self.assertEqual((fresh["Status"], logic.group(fresh)), ("Net new", 0))
+        self.assertEqual(fresh["Why now"], "2026-12-05: Raised a seed")
+        self.assertIn("linkedin.com/search/results/people", fresh["Find people"])
+        self.assertEqual(fresh["Who to contact"], "Founder or CTO")
         # A different company that happens to share a short name must not be blocked on the name alone.
-        row = {"Company": "Rain", "Website": "https://www.rain.xyz", "Key": "c:rain"}
-        logic.annotate(row, index)
-        self.assertEqual(row["Attio status"], "Unsure match")
+        rain = {"Company": "Rain", "Website": "https://www.rain.xyz", "Key": "c:rain"}
+        logic.decorate(rain, index, "2026-12-07")
+        self.assertEqual((rain["Status"], logic.group(rain)), ("Check match", 1))
+        unchecked = {"Company": "Anyone", "Website": "", "Key": "c:anyone"}
+        logic.decorate(unchecked, {}, "2026-12-07")
+        self.assertEqual(unchecked["Status"], "Not checked")
 
 
-def lead(company, priority="A", bucket="Good", signal_date="", attio_status="", action="", stage="Early"):
-    return {"Company": company, "Priority": priority, "Bucket": bucket, "Signal date": signal_date, "Attio status": attio_status,
-            "Action": action, "Stage": stage, "Signal": "Raised a seed round", "Key": "c:" + company.lower().replace(" ", ""), "Website": ""}
+def lead(company, priority="A", bucket="Good", signal_date="", status="Net new", action="", stage="Early", funding="not found"):
+    return {"Company": company, "Priority": priority, "Bucket": bucket, "Signal date": signal_date, "Status": status, "Action": action,
+            "Stage": stage, "Funding": funding, "Signal": "Raised a seed round", "Key": "c:" + company.lower().replace(" ", ""), "Website": ""}
 
 
 class Today(unittest.TestCase):
-    def test_the_daily_list_takes_only_free_leads_and_puts_fresh_events_first(self):
+    def test_the_daily_list_takes_only_free_leads_and_puts_fresh_funded_ones_first(self):
         leads = [
-            lead("Old A"), lead("Fresh A", signal_date="2026-12-05"), lead("Customer A", attio_status="Customer"),
-            lead("Lena A", attio_status="Another owner, active"), lead("Quiet A", attio_status="Gone quiet"),
+            lead("Old A"), lead("Fresh A", signal_date="2026-12-05"), lead("Customer A", status="Customer"),
+            lead("Owned A", status="Another BDR: Sam Rivera"), lead("Quiet A", status="Gone quiet 6+ months"),
             lead("Sent A", action="Send"), lead("Watch C", priority="C"), lead("Fresh B", priority="B", signal_date="2026-12-06"),
-            lead("Lost Recently", attio_status="Closed lost, under 6 months"), lead("Big B", priority="B", stage="Growth"),
+            lead("Lost Recently", status="Lost recently"), lead("Big B", priority="B", stage="Growth"),
+            lead("Funded A", funding="$5M seed"), lead("Check A", status="Check match"),
         ]
-        rows = logic.build_today(leads, "2026-12-07", checked=True)
-        names = [r["Company"] for r in rows]
-        self.assertEqual(names, ["Fresh A", "Old A", "Quiet A", "Fresh B", "Big B"])
-        self.assertEqual([r["Outreach"] for r in rows], ["Personal email"] * 3 + ["Automated"] * 2)
-        self.assertEqual(rows[1]["Attio status"], "Not in Attio")
-        self.assertEqual(rows[4]["Who to contact"], "Head of Product or Payments; Head of Engineering")
+        rows = logic.build_today(leads, "2026-12-07")
+        self.assertEqual([r["Company"] for r in rows], ["Fresh A", "Funded A", "Old A", "Quiet A", "Fresh B", "Big B"])
+        self.assertEqual([r["Outreach"] for r in rows], ["Personal email"] * 4 + ["Automated"] * 2)
+        self.assertEqual([r["#"] for r in rows], [1, 2, 3, 4, 5, 6])
 
     def test_never_more_than_25_and_at_most_10_personal_when_there_are_enough_automated(self):
         leads = [lead(f"A{i}") for i in range(30)] + [lead(f"B{i}", priority="B") for i in range(40)]
-        rows = logic.build_today(leads, "2026-12-07", checked=False)
+        rows = logic.build_today(leads, "2026-12-07")
         self.assertEqual(len(rows), 25)
         self.assertEqual(sum(r["Priority"] == "A" for r in rows), 10)
-        self.assertEqual(rows[0]["Attio status"], "Attio not checked yet")
+
+    def test_send_or_skip_on_the_today_tab_reaches_the_lead(self):
+        inbox = [lead("Acme"), lead("Beta")]
+        applied = logic.apply_today_actions(inbox, [{"Key": "c:acme", "Action": "Skip", "Your note": "too small"}, {"Key": "c:beta", "Action": ""}])
+        self.assertEqual(applied, 1)
+        self.assertEqual((inbox[0]["Action"], inbox[0]["Your note"], inbox[1]["Action"]), ("Skip", "too small", ""))
 
 
 if __name__ == "__main__":

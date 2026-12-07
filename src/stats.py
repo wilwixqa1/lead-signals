@@ -22,7 +22,9 @@ HEADERS = [
     "Of those, using a competitor", "Unsure", "Not a lead", "Existing customers",
     "Sent to outreach", "Skipped by Will", "Found in last 30 days", "A or B in last 30 days",
     "Last company found", "Items read since tracking began", "Runs", "Runs that failed",
+    "Good leads: crypto", "Good leads: fintech",
 ]
+MARKETS = ["Crypto", "Fintech", "Other"]
 KINDS = {
     "rss": "News", "yc": "Accelerator", "directory": "Directory", "page_watch": "Accelerator page",
     "sec_form_d": "Funding filings", "defillama": "Funding list", "x_search": "X", "grok_x_search": "X", "claude_news_search": "News search",
@@ -46,6 +48,7 @@ def build(today: str, totals: dict, health: list[dict] | None = None, outreach: 
             rows = [r for r in csv.DictReader(f) if r.get("company")]
 
     line = collections.defaultdict(lambda: collections.Counter())
+    by_market = collections.defaultdict(lambda: collections.Counter())
     last_found: dict[str, str] = {}
     for r in rows:
         g = group_of.get(r["source"], r["source"])
@@ -53,6 +56,21 @@ def build(today: str, totals: dict, health: list[dict] | None = None, outreach: 
         c["found"] += 1
         c["recent"] += recent
         last_found[g] = max(last_found.get(g, ""), r["date_found"])
+        market = r.get("market") if r.get("market") in MARKETS else "Not set"
+        m = by_market[market]
+        m["found"] += 1
+        m["recent"] += recent
+        if r["bucket"] in LEADS:
+            m[r.get("priority") or "B"] += 1
+            m["competitor"] += r["bucket"] == "Good, uses a competitor"
+            m["recent_ab"] += recent and (r.get("priority") or "B") in ("A", "B")
+            c["good_" + market] += 1
+        elif r["bucket"] == "Unsure":
+            m["unsure"] += 1
+        elif r["bucket"] in NOT_A_LEAD:
+            m["no"] += 1
+        elif r["bucket"].startswith("Existing customer"):
+            m["customer"] += 1
         if r["bucket"] in LEADS:
             c[r.get("priority") or "B"] += 1
             c["competitor"] += r["bucket"] == "Good, uses a competitor"
@@ -78,6 +96,7 @@ def build(today: str, totals: dict, health: list[dict] | None = None, outreach: 
             group, kind, status, c["found"], c["A"], c["B"], c["C"], c["competitor"], c["unsure"], c["no"], c["customer"],
             c["sent"], c["skipped"], c["recent"], c["recent_ab"], last_found.get(group, ""),
             sum(x.get("items", 0) for x in t), max([x.get("runs", 0) for x in t] or [0]), sum(x.get("failed", 0) for x in t),
+            c["good_Crypto"], c["good_Fintech"],
         ])
         seen.add(group)
 
@@ -102,7 +121,17 @@ def build(today: str, totals: dict, health: list[dict] | None = None, outreach: 
 
     table.sort(key=lambda t: (-t[4], -t[5], -t[3], t[0]))
     total = ["ALL SOURCES", "", ""] + [sum(t[i] for t in table) for i in range(3, 15)] + [max([t[15] for t in table] or [""])]
-    total += [sum(t[16] for t in table), max([t[17] for t in table] or [0]), sum(t[18] for t in table)]
-    note = [f"Updated {today}. A company found by two sources is counted under both. "
+    total += [sum(t[16] for t in table), max([t[17] for t in table] or [0]), sum(t[18] for t in table), sum(t[19] for t in table), sum(t[20] for t in table)]
+
+    # Crypto versus fintech, under the same column headings. Each company row is counted once here.
+    markets = []
+    for name in MARKETS + ["Not set"]:
+        m = by_market.get(name)
+        if not m:
+            continue
+        markets.append([f"MARKET: {name}", "", "", m["found"], m["A"], m["B"], m["C"], m["competitor"], m["unsure"], m["no"], m["customer"],
+                        "", "", m["recent"], m["recent_ab"], "", "", "", "", "", ""])
+    note = [f"Updated {today}. The MARKET lines split every company into crypto and fintech: 'Companies found' is the total, "
+            "and Priority A, B and C are the good leads. A company found by two sources is counted under both sources. "
             "'Items read' and 'Runs' count from 2026-12-07, when tracking began."]
-    return [HEADERS, total] + table + [[""], note]
+    return [HEADERS, total] + markets + [[""]] + table + [[""], note]

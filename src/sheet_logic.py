@@ -1,53 +1,61 @@
 """What should change in the leads sheet on each run. Pure logic, no Google calls.
 
-The sheet has four tabs:
-  New leads    the inbox: leads Will has not acted on. Column A is a Send / Skip dropdown.
+The sheet is laid out for a BDR's morning:
+  Today        the 25 companies to reach out to today. Will works from here: Send or Skip on each.
+  New leads    the full pool, best first. The same Send / Skip works here.
   In outreach  leads he chose to Send.
-  Archive      leads he Skipped, and leads the judge rejected.
+  Archive      leads he Skipped, and companies judged not a lead.
   Intake       companies he adds by hand; the next run judges them like any other.
+Columns run from "what do I need to decide" on the left to "why the system thinks so" on the right.
 Rows are dicts keyed by the header names below.
 """
 from __future__ import annotations
 
 import datetime as dt
 import re
+from urllib.parse import quote_plus
 
 from . import attio
 from .keys import row_key
 
 NEW_HEADERS = [
-    "Action", "Company", "Priority", "Bucket", "Attio status", "Owner", "Last contacted", "Provider named", "Stage", "Funding",
-    "Signal", "What it does", "Link", "Website", "Your note", "Attio note",
-    "Source", "Signal date", "Date found", "Reason", "Other signals", "Headline", "Key",
+    # decide
+    "Action", "Company", "Priority", "Status", "Why now", "Funding", "Provider named", "Market", "Stage",
+    "What it does", "Website", "Who to contact", "Find people", "Link", "Your note",
+    # where it stands at Turnkey
+    "Owner", "Last contacted", "Attio note",
+    # why the system thinks so
+    "Bucket", "Source", "Signal date", "Date found", "Signal", "Other signals", "Reason", "Headline", "Key",
 ]
 OUTREACH_HEADERS = ["New signal since sent"] + NEW_HEADERS[1:] + ["Moved on"]
 ARCHIVE_HEADERS = ["Why archived"] + NEW_HEADERS[1:] + ["Moved on"]
 INTAKE_HEADERS = ["Company name or website", "Note", "Status (filled in by the script)"]
 TODAY_HEADERS = [
-    "#", "Company", "Priority", "Outreach", "Why today", "What it does", "Funding", "Provider named", "Attio status",
-    "Attio note", "Who to contact", "Website", "Link", "Key",
+    "Action", "#", "Company", "Priority", "Status", "Outreach", "Why now", "Funding", "Provider named", "Market",
+    "What it does", "Who to contact", "Find people", "Website", "Link", "Your note", "Key",
 ]
 TODAY_SIZE, TODAY_PERSONAL = 25, 10  # the daily list: 25 companies, at most 10 of them needing a personal email
-ATTIO_COLUMNS = ("Attio status", "Owner", "Last contacted", "Attio note")
+WORKED_OUT = ("Status", "Why now", "Who to contact", "Find people", "Owner", "Last contacted", "Attio note")  # refreshed every run
+LINK_COLUMNS = ("Website", "Find people", "Link")
 
-# The last name is the old combined bucket, kept so rows written before 2026-12-07 still sort correctly.
+# The last names are older buckets, kept so rows written before 2026-12-07 still sort correctly.
 REJECT_BUCKETS = {
     "No use case", "Not a company", "Competitor", "Existing customer or partner",
-    "Existing customer", "Has a provider or is a competitor",  # names used before 2026-12-07
+    "Existing customer", "Has a provider or is a competitor",
 }
 FRESH_DAYS = 45
+LEAD_BUCKETS = ("Good", "Good, uses a competitor")
 BUCKET_ORDER = {"Good": 0, "Good, uses a competitor": 1, "Unsure": 2, "Unjudged": 3}
 
 
 def candidate_to_row(c: dict) -> dict:
-    return {
-        "Action": "",
+    row = {h: "" for h in NEW_HEADERS}
+    row.update({
         "Company": c.get("company", ""),
         "Bucket": c.get("bucket", "Unjudged"),
         "Signal": c.get("signal", ""),
         "What it does": c.get("what_it_does", ""),
         "Link": c.get("link", ""),
-        "Your note": "",
         "Source": c.get("source", ""),
         "Signal date": c.get("signal_date", ""),
         "Date found": c.get("date_found", ""),
@@ -55,13 +63,81 @@ def candidate_to_row(c: dict) -> dict:
         "Website": c.get("website", ""),
         "Provider named": c.get("provider_mentioned", ""),
         "Stage": c.get("stage") or "",
+        "Market": c.get("market") or "",
         "Priority": c.get("priority") or "",
-        "Attio status": "", "Owner": "", "Last contacted": "", "Attio note": "",
         "Funding": c.get("funding") or "",
         "Other signals": c.get("repeat_signal", "").removeprefix("yes: also ").strip(),
         "Headline": c.get("headline", ""),
         "Key": row_key(c.get("company", ""), c.get("link", "")),
-    }
+    })
+    return row
+
+
+def status_base(row: dict) -> str:
+    """The status without a person's name: "With AE: Jordan Lee" is "With AE"."""
+    return str(row.get("Status", "")).split(":")[0].strip()
+
+
+def group(row: dict) -> int:
+    """0 free to work, 1 needs a look first, 2 lost too recently, 3 somebody else's or a customer."""
+    base = status_base(row)
+    if base in attio.OPEN or base in ("", attio.NOT_CHECKED):
+        return 0
+    if base == attio.UNSURE:
+        return 1
+    return 2 if base in attio.HOLD else 3
+
+
+def decorate(row: dict, attio_index: dict | None, today: str) -> None:
+    """Fill the columns that are worked out fresh on every run: where the company stands, why now, who to contact."""
+    for column in WORKED_OUT:
+        row[column] = ""
+    found = attio.look_up(attio_index or {}, row.get("Company", ""), row.get("Website", ""))
+    if not attio_index:
+        row["Status"] = attio.NOT_CHECKED
+    elif not found:
+        row["Status"] = "Net new"
+    else:
+        status = found["attio_status"]
+        # A short name matching on the name alone must not block a lead (Rain the insurer is not Rain the card company).
+        if found["match"] == "name only" and len(row.get("Key", "")) < 9 and status in attio.BLOCKED + attio.HOLD:
+            status = attio.UNSURE
+        owner = found.get("owner", "")
+        row["Status"] = f"{status}: {owner}" if status in attio.WITH_OWNER and owner else status
+        row["Owner"] = owner
+        row["Last contacted"] = str(attio.parse_date(found.get("last", "")) or "")
+        row["Attio note"] = (found.get("note", "") or "")[:300]
+
+    # Why now: the newest thing known about the company.
+    when = str(row.get("Signal date", ""))[:10]
+    later = [s.strip() for s in str(row.get("Other signals", "")).split("; ") if s.strip()]
+    newest = next((s for s in reversed(later) if when and s[:4].isdigit()), "")
+    why = re.sub(r"^\d{4}-\d{2}-\d{2}: ", "", newest) if newest else row.get("Signal", "")
+    row["Why now"] = (f"{when}: " if when else "") + str(why)[:240]
+
+    row["Who to contact"] = (
+        "Head of Product or Payments; Head of Engineering" if row.get("Stage") in ("Growth", "Large") else "Founder or CTO"
+    )
+    if row.get("Company"):
+        roles = "product OR payments OR engineering" if row.get("Stage") in ("Growth", "Large") else "founder OR CTO"
+        row["Find people"] = "https://www.linkedin.com/search/results/people/?keywords=" + quote_plus(f"{row['Company']} {roles}")
+
+
+def _days_old(row: dict, today: str) -> int:
+    try:
+        return (dt.date.fromisoformat(today[:10]) - dt.date.fromisoformat(str(row.get("Signal date", ""))[:10])).days
+    except ValueError:
+        return 10_000  # no date: a listing, not an event
+
+
+def _funding_known(row: dict) -> int:
+    text = str(row.get("Funding", "")).strip().lower()
+    return 0 if text and not text.startswith("not found") else 1
+
+
+def _freedom(row: dict) -> int:
+    base = status_base(row)
+    return attio.OPEN.index(base) if base in attio.OPEN else len(attio.OPEN)
 
 
 def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[str], today: str,
@@ -69,7 +145,7 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
     """Decide what moves where.
 
     Returns a dict with:
-      new_leads   the full New leads tab as it should now read, strongest first
+      new_leads   the full New leads tab as it should now read, best first
       to_outreach rows to append to In outreach
       to_archive  rows to append to Archive
       flags       {key: text} for In outreach rows that got a fresh signal
@@ -114,78 +190,57 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
             kept.append(row)
             by_key[key] = row
 
-    # Best first. Good leads by priority (A, then B, then C), then Unsure. Inside each level: leads with
-    # more than one signal, then leads with a fresh event (a raise, launch or news in the last
-    # FRESH_DAYS days) before plain directory listings, then the newest.
     for row in kept:
-        annotate(row, attio_index)
+        decorate(row, attio_index, today)
 
+    # Best first. What Will can work comes before what he cannot. Inside that: priority A, B, C, then
+    # Unsure; a fresh event (a raise, launch or news in the last FRESH_DAYS days) before a plain listing;
+    # known funding before unknown; the freer status first; then the newest.
     def level(row: dict) -> float:
-        if row.get("Attio status") in attio.BLOCKED:
-            return 5  # a customer or somebody else's account: shown, but below everything Will can work
-        if row.get("Bucket") in BUCKET_ORDER and BUCKET_ORDER[row["Bucket"]] <= 1:
+        if row.get("Bucket") in LEAD_BUCKETS:
             return {"A": 0, "B": 1, "C": 2}.get(str(row.get("Priority", "")).strip(), 1.5)
         return 3 if row.get("Bucket") == "Unsure" else 4
 
-    def fresh(row: dict) -> int:
-        when = str(row.get("Signal date", ""))[:10]
-        try:
-            age = (dt.date.fromisoformat(today[:10]) - dt.date.fromisoformat(when)).days
-        except ValueError:
-            return 1  # no date: a listing, not an event
-        return 0 if age <= FRESH_DAYS else 1
-
     kept.sort(key=lambda r: str(r.get("Signal date", "") or r.get("Date found", "")), reverse=True)
-    kept.sort(key=lambda r: (level(r), 0 if r.get("Other signals") else 1, fresh(r), BUCKET_ORDER.get(r.get("Bucket", ""), 4)))
+    kept.sort(key=lambda r: (
+        group(r), level(r), 0 if _days_old(r, today) <= FRESH_DAYS else 1, _funding_known(r), _freedom(r),
+        0 if r.get("Other signals") else 1,
+    ))
     return {"new_leads": kept, "to_outreach": to_outreach, "to_archive": to_archive, "flags": flags, "feedback": feedback}
 
 
-def annotate(row: dict, attio_index: dict | None) -> None:
-    """Fill the four Attio columns of a row from what the sheet's Attio tabs say. Blank when unknown."""
-    for column in ATTIO_COLUMNS:
-        row[column] = ""
-    found = attio.look_up(attio_index or {}, row.get("Company", ""), row.get("Website", ""))
-    if not found:
-        return
-    status = found["attio_status"]
-    # A name-only match is trusted for good news about nobody; a block needs the website to agree,
-    # unless the name is long enough to be unlikely to be a coincidence.
-    if found["match"] == "name only" and len(row.get("Key", "")) < 9 and status in attio.BLOCKED:
-        status = "Unsure match"
-    row["Attio status"] = status
-    row["Owner"] = found.get("owner", "")
-    row["Last contacted"] = str(attio.parse_date(found.get("last", "")) or "")
-    row["Attio note"] = (found.get("note", "") or "")[:300]
+def apply_today_actions(new_leads: list[dict], today_rows: list[dict]) -> int:
+    """Carry a Send or Skip chosen on the Today tab over to the same company on New leads."""
+    by_key = {r.get("Key", ""): r for r in new_leads if r.get("Key")}
+    applied = 0
+    for row in today_rows:
+        action = str(row.get("Action", "")).strip()
+        lead = by_key.get(row.get("Key", ""))
+        if lead is None or action.lower() not in ("send", "skip"):
+            continue
+        lead["Action"] = action
+        if str(row.get("Your note", "")).strip():
+            lead["Your note"] = row["Your note"]
+        applied += 1
+    return applied
 
 
-def build_today(new_leads: list[dict], today: str, checked: bool) -> list[dict]:
+def build_today(new_leads: list[dict], today: str) -> list[dict]:
     """The daily list: the companies to reach out to today, best first.
 
-    Eligible: a good lead of priority A or B, free to contact by Attio (or not in Attio at all), and
-    not yet acted on. Ranked: A before B, a fresh event first, then how free it is in Attio, then
-    no provider before one that uses a competitor.
+    Eligible: a good lead of priority A or B that Will is free to work and has not acted on.
+    Ranked: a fresh event first (the last 14 days, newest first), then known funding, then the freer
+    status, then no provider before one that uses a competitor. At most TODAY_PERSONAL of them are
+    priority A (a personal email each); the rest are priority B (automated).
     """
-    day = dt.date.fromisoformat(today[:10])
-
-    def days_old(row: dict) -> int:
-        try:
-            return (day - dt.date.fromisoformat(str(row.get("Signal date", ""))[:10])).days
-        except ValueError:
-            return 10_000
-
-    def freedom(row: dict) -> int:
-        status = row.get("Attio status", "")
-        return attio.OPEN.index(status) if status in attio.OPEN else 0  # not in Attio at all: never contacted
-
     eligible = [
         r for r in new_leads
-        if r.get("Bucket") in ("Good", "Good, uses a competitor") and r.get("Priority") in ("A", "B")
-        and not str(r.get("Action", "")).strip()
-        and (not r.get("Attio status") or r.get("Attio status") in attio.OPEN)
+        if r.get("Bucket") in LEAD_BUCKETS and r.get("Priority") in ("A", "B")
+        and not str(r.get("Action", "")).strip() and group(r) == 0
     ]
     eligible.sort(key=lambda r: (
-        0 if days_old(r) <= 14 else 1, days_old(r) if days_old(r) <= 14 else 0, freedom(r),
-        0 if r.get("Bucket") == "Good" else 1,
+        0 if _days_old(r, today) <= 14 else 1, _days_old(r, today) if _days_old(r, today) <= 14 else 0,
+        _funding_known(r), _freedom(r), 0 if r.get("Bucket") == "Good" else 1,
     ))
     # One company can sit on two rows under slightly different names; keep the better-ranked one.
     seen_sites, unique = set(), []
@@ -195,33 +250,15 @@ def build_today(new_leads: list[dict], today: str, checked: bool) -> list[dict]:
             continue
         seen_sites.add(site)
         unique.append(r)
-    eligible = unique
-    personal = [r for r in eligible if r["Priority"] == "A"][:TODAY_PERSONAL]
-    automated = [r for r in eligible if r["Priority"] == "B"][:TODAY_SIZE - len(personal)]
-    spare = [r for r in eligible if r["Priority"] == "A"][TODAY_PERSONAL:TODAY_PERSONAL + TODAY_SIZE - len(personal) - len(automated)]
-
-    def latest_signal(row: dict) -> str:
-        """The newest thing known about the company: the last later signal if there is one."""
-        later = [s.strip() for s in str(row.get("Other signals", "")).split("; ") if s.strip()]
-        dated = [s for s in later if s[:10] == str(row.get("Signal date", ""))[:10] or s[:4].isdigit()]
-        return dated[-1] if dated and str(row.get("Signal date", "")) else row.get("Signal", "")
-
-    def who(row: dict) -> str:
-        if row.get("Stage") in ("Growth", "Large"):
-            return "Head of Product or Payments; Head of Engineering"
-        return "Founder or CTO"
+    personal = [r for r in unique if r["Priority"] == "A"][:TODAY_PERSONAL]
+    automated = [r for r in unique if r["Priority"] == "B"][:TODAY_SIZE - len(personal)]
+    spare = [r for r in unique if r["Priority"] == "A"][TODAY_PERSONAL:TODAY_PERSONAL + TODAY_SIZE - len(personal) - len(automated)]
 
     rows = []
     for number, r in enumerate(personal + spare + automated, 1):
-        when = str(r.get("Signal date", ""))[:10]
         rows.append({
-            "#": number, "Company": r.get("Company", ""), "Priority": r.get("Priority", ""),
+            **{h: r.get(h, "") for h in TODAY_HEADERS}, "Action": "", "#": number, "Your note": "",
             "Outreach": "Personal email" if r.get("Priority") == "A" else "Automated",
-            "Why today": (latest_signal(r) + (f" ({when})" if when else ""))[:260],
-            "What it does": r.get("What it does", ""), "Funding": r.get("Funding", ""), "Provider named": r.get("Provider named", ""),
-            "Attio status": r.get("Attio status", "") or ("Not in Attio" if checked else "Attio not checked yet"),
-            "Attio note": r.get("Attio note", ""), "Who to contact": who(r), "Website": r.get("Website", ""),
-            "Link": r.get("Link", ""), "Key": r.get("Key", ""),
         })
     return rows
 

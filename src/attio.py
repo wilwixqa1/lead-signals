@@ -17,15 +17,31 @@ from urllib.parse import urlparse
 
 from .keys import company_key
 
-STATUSES = [
-    "Never contacted", "Gone quiet", "Closed lost, over 12 months", "Closed lost, 6 to 12 months",
-    "Closed lost, under 6 months", "Will is working it", "Another owner, active", "Open deal with AE",
-    "Has a Turnkey account", "Customer", "Unsure match",
+# One plain status per company, in words a BDR would use. Free to work comes first, best first.
+OPEN = [
+    "Mine, not started",        # one of Will's own accounts with no contact yet
+    "Net new, signed up",       # created a Turnkey account and never used it: warm
+    "Net new",                  # not in Attio at all: nobody at Turnkey is talking to them
+    "In Attio, untouched",      # on file (the target list, a form fill) but never contacted
+    "Gone quiet 6+ months",
+    "Lost over a year ago",
+    "Lost 6 to 12 months ago",
 ]
-# Free to contact, best first. Anything else is somebody's account, a customer, or too recent.
-OPEN = ["Never contacted", "Gone quiet", "Closed lost, over 12 months", "Closed lost, 6 to 12 months"]
-# "Has a Turnkey account" is a company already using Turnkey self-serve: known to Turnkey, not a cold lead.
-BLOCKED = ["Will is working it", "Another owner, active", "Open deal with AE", "Has a Turnkey account", "Customer"]
+HOLD = ["Lost recently"]        # may be worked later; never on today's list
+BLOCKED = ["Mine, in progress", "Another BDR", "With AE", "Self-serve user", "Customer"]
+UNSURE = "Check match"          # a short name matched on the name alone
+NOT_CHECKED = "Not checked"     # no Attio data on the sheet at all
+STATUSES = OPEN + HOLD + BLOCKED + [UNSURE]
+WITH_OWNER = ("Another BDR", "With AE")  # shown with the person's name, as "With AE: Jordan Lee"
+
+# Names used before 2026-12-07 (and in the first context file given to Will's Turnkey Claude).
+OLD_NAMES = {
+    "never contacted": "In Attio, untouched", "gone quiet": "Gone quiet 6+ months",
+    "closed lost, over 12 months": "Lost over a year ago", "closed lost, 6 to 12 months": "Lost 6 to 12 months ago",
+    "closed lost, under 6 months": "Lost recently", "will is working it": "Mine, in progress",
+    "another owner, active": "Another BDR", "open deal with ae": "With AE",
+    "has a turnkey account": "Self-serve user", "customer": "Customer", "unsure match": "Check match",
+}
 ME = ("will wendt", "william wendt", "wendt")
 
 # What a column may be called in an export. First match wins; matching ignores case and punctuation.
@@ -91,6 +107,9 @@ def work_out_status(record: dict, today: dt.date) -> str:
     for known in STATUSES:
         if _norm(given) == _norm(known):
             return known
+    for old_name, known in OLD_NAMES.items():
+        if _norm(given) == _norm(old_name):
+            return known
     stage = _norm(f"{given} {record.get('deal_stage', '')}")
     mine = any(name in _norm(f"{record.get('owner', '')} {record.get('last_by', '')}") for name in ME)
     last = parse_date(record.get("last", ""))
@@ -101,16 +120,20 @@ def work_out_status(record: dict, today: dt.date) -> str:
     if "lost" in stage or "churn" in stage or "disqualif" in stage:
         since = _months(parse_date(record.get("lost_on", "")) or last, today)
         if since is None or since < 6:
-            return "Closed lost, under 6 months"  # no date recorded is treated as recent, to be safe
-        return "Closed lost, 6 to 12 months" if since < 12 else "Closed lost, over 12 months"
+            return "Lost recently"  # no date recorded is treated as recent, to be safe
+        return "Lost 6 to 12 months ago" if since < 12 else "Lost over a year ago"
     if _norm(record.get("deal_stage", "")):  # a deal that is neither won nor lost is open
-        return "Will is working it" if mine else "Open deal with AE"
+        if mine:
+            return "Mine, in progress"
+        return "Another BDR" if _norm(record.get("deal_stage", "")) == "qualification" else "With AE"
     if quiet_for is None:
         owner = _norm(record.get("owner", ""))
-        return "Another owner, active" if owner and not mine else "Never contacted"
+        if mine:
+            return "Mine, not started"
+        return "Another BDR" if owner else "In Attio, untouched"
     if quiet_for < 6:
-        return "Will is working it" if mine else "Another owner, active"
-    return "Gone quiet"
+        return "Mine, in progress" if mine else "Another BDR"
+    return "Gone quiet 6+ months"
 
 
 def build_index(summary_rows: list[dict], export_rows: list[dict], today: str) -> dict:

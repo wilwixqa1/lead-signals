@@ -31,7 +31,7 @@ OUT = ROOT / "out"
 
 COLUMNS = [
     "date_found", "bucket", "company", "what_it_does", "source", "signal", "signal_date",
-    "link", "website", "provider_mentioned", "stage", "priority", "funding", "reason", "headline", "kind", "backfill", "repeat_signal",
+    "link", "website", "provider_mentioned", "stage", "market", "priority", "funding", "reason", "headline", "kind", "backfill", "repeat_signal",
 ]
 
 # How far back each source type looks the first time it runs (days).
