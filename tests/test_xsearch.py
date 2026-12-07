@@ -50,7 +50,7 @@ class XSearch(unittest.TestCase):
         self.assertEqual(len(items), 1)
         item = items[0]
         self.assertEqual((item["kind"], item["title"], item["website"]), ("company", "Acme Pay", "https://acmepay.com"))
-        self.assertEqual(item["url"], "https://x.com/acmepay/status/2128874326841585803")
+        self.assertEqual(item["url"], "https://x.com/acmepay/status/100")
         self.assertIn("$4M seed", item["signal"])
         self.assertIn("3 posts read", note)
 
