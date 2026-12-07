@@ -368,6 +368,7 @@
   "https://www.fintechfutures.com/job-cuts-new-hires/ripjar-appointment-cameron-sterret-president-north-america": "2026-12-05",
   "https://www.fintechfutures.com/job-cuts-new-hires/stacks-coo-farid-sedjelmaci-departure": "2026-12-05",
   "https://www.fintechfutures.com/job-cuts-new-hires/the-mojaloop-foundation-sanmi-akinmusire-coo-appointment": "2026-12-05",
+  "https://www.fintechfutures.com/job-cuts-new-hires/us-bank-names-shankar-arumugavelu-as-new-chief-information-and-technology-officer": "2026-12-07",
   "https://www.fintechfutures.com/job-cuts-new-hires/wealthsimple-appointment-farhan-thawar-chief-technical-operating-officer": "2026-12-05",
   "https://www.fintechfutures.com/job-cuts-new-hires/worldpay-co-founder-david-sear-joins-freemarket-as-executive-chairman": "2026-12-05",
   "https://www.fintechfutures.com/lendtech/bravo-selects-mangopay-to-unify-debt-repayments-infrastructure": "2026-12-05",
@@ -1554,6 +1555,12 @@
      "signal": "X post by @CryptoRank_VCs: $3.3M funding round led by 1confirmation and Spark Capital, with Collider Ventures",
      "source": "X search",
      "url": "https://x.com/CryptoRank_VCs/status/2127789769828504032"
+    },
+    {
+     "date": "2026-12-01",
+     "signal": "In the news (RootData fundraising): Funding of $3.3M (round type not shown); investors include 1confirmation and Spark Capital (+13 others)",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -2259,6 +2266,18 @@
      "signal": "YC Fall 2026, team of 2",
      "source": "Y Combinator directory",
      "url": "https://www.ycombinator.com/companies/avout"
+    }
+   ]
+  },
+  "awsamazonwebservices": {
+   "first_seen": "2026-12-07",
+   "name": "AWS (Amazon Web Services)",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "In the news (The Paypers): Launched AgentCore payments, which adds checkout to shopping agents.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -3249,6 +3268,18 @@
     }
    ]
   },
+  "blockbooster": {
+   "first_seen": "2026-12-07",
+   "name": "BlockBooster",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "In the news (RootData fundraising): Strategic round, $2.5M; investors: Mirana Ventures and Conflux",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
+    }
+   ]
+  },
   "blockcellar": {
    "first_seen": "2026-12-05",
    "name": "BlockCellar",
@@ -3958,6 +3989,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/caddy-finance"
+    },
+    {
+     "date": "2026-12-01",
+     "signal": "In the news (RootData fundraising): Funding round (round type and amount not shown); investor: Stacks Endowment",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -5834,6 +5871,18 @@
     }
    ]
   },
+  "daimo": {
+   "first_seen": "2026-12-07",
+   "name": "Daimo",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "In the news (RootData fundraising): Acquisition (M&A, amount not shown); acquirer: Lighter",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
+    }
+   ]
+  },
   "daimopay": {
    "first_seen": "2026-12-05",
    "name": "Daimo Pay",
@@ -5988,6 +6037,12 @@
      "signal": "X post by @debificom: New funding round with investment from Tether (amount not stated)",
      "source": "X search",
      "url": "https://x.com/debificom/status/2128874326841585803"
+    },
+    {
+     "date": "2026-12-01",
+     "signal": "In the news (RootData fundraising): Funding round (round type and amount not shown); investors include Tether and Fulgur Ventures (+4 others)",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -6362,6 +6417,24 @@
      "signal": "X post by @FNN_HQ: Launched Dinaria Connect, a US dollar accounts product, in partnership with BVNK",
      "source": "X search",
      "url": "https://x.com/FNN_HQ/status/2127757457338327126"
+    },
+    {
+     "date": "2026-12-03",
+     "signal": "In the news (Fintech Ledger): Launched Dinaria Connect, powered by BVNK. It gives named US dollar accounts, domestic US payment connectivity and stablecoin conversion.",
+     "source": "News search (Claude)",
+     "url": "https://thefintechledger.substack.com/p/quantum-fud-fintech-loses-its-mind"
+    }
+   ]
+  },
+  "dipocket": {
+   "first_seen": "2026-12-07",
+   "name": "Dipocket",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "In the news (RootData fundraising): Acquired by Rain (M&A, amount not shown)",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -6434,6 +6507,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/dlt-finance"
+    },
+    {
+     "date": "2026-12-01",
+     "signal": "In the news (RootData fundraising): M&A, amount listed as tens of millions of dollars; investor/acquirer: Uphold",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -7580,6 +7659,18 @@
     {
      "date": "2026-12-07",
      "signal": "X post by @Fikro_Mkt: Launched BD Crew on Celo mainnet, an agent that takes paid jobs over x402 and pays for its own data",
+     "source": "X search",
+     "url": "https://x.com/Fikro_Mkt/status/2129848818489585849"
+    }
+   ]
+  },
+  "fikrobdcrew": {
+   "first_seen": "2026-12-07",
+   "name": "Fikro (BD Crew)",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @Fikro_Mkt: Built BD Crew, an agent that takes paid jobs over x402 on Celo mainnet and pays for data within an on-chain spend cap",
      "source": "X search",
      "url": "https://x.com/Fikro_Mkt/status/2129848818489585849"
     }
@@ -10295,6 +10386,18 @@
     }
    ]
   },
+  "jpyc": {
+   "first_seen": "2026-12-07",
+   "name": "JPYC",
+   "signals": [
+    {
+     "date": "2026-11-30",
+     "signal": "In the news (RootData fundraising): Funding of \u00a5300M (round type not shown); investor: Yokohama Capital",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
+    }
+   ]
+  },
   "junction": {
    "first_seen": "2026-12-05",
    "name": "Junction",
@@ -10322,6 +10425,12 @@
      "signal": "X post by @PANONYGroup (found by Grok): Raised $10M Series A",
      "source": "Grok X search",
      "url": "https://x.com/PANONYGroup/status/2129832544585806267"
+    },
+    {
+     "date": "2026-12-05",
+     "signal": "In the news (RootData fundraising): Series A, $10M; investors include Borderless Capital and Ripple (+4 others)",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -12140,6 +12249,18 @@
     }
    ]
   },
+  "mdaqglobal": {
+   "first_seen": "2026-12-07",
+   "name": "M-DAQ Global",
+   "signals": [
+    {
+     "date": "2026-12-02",
+     "signal": "In the news (Fintech Ledger): Added USDC funding, receipt and conversion to its international payments platform.",
+     "source": "News search (Claude)",
+     "url": "https://thefintechledger.substack.com/p/quantum-fud-fintech-loses-its-mind"
+    }
+   ]
+  },
   "mecash": {
    "first_seen": "2026-12-05",
    "name": "meCash",
@@ -12689,6 +12810,12 @@
      "signal": "Filed Form D: $188,931,405 sold of $274,104,455 offered",
      "source": "SEC Form D filings",
      "url": "https://www.sec.gov/Archives/edgar/data/2106292/000210629226000002/"
+    },
+    {
+     "date": "2026-12-04",
+     "signal": "In the news (The Paypers): Strategic investment from Microsoft's M12. The page shows no amount.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -13389,6 +13516,18 @@
     }
    ]
   },
+  "noah": {
+   "first_seen": "2026-12-07",
+   "name": "Noah",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "In the news (Behind Fintech): Launched a platform with Catena that lets AI agents start and run business payments, including supplier payments, international payroll and treasury, using stablecoins or fiat in 60+ currenc",
+     "source": "News search (Claude)",
+     "url": "https://behindfintech.substack.com/p/behind-fintech-daily-04-december"
+    }
+   ]
+  },
   "node101": {
    "first_seen": "2026-12-05",
    "name": "node101",
@@ -14011,6 +14150,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/openpayd"
+    },
+    {
+     "date": "2026-12-03",
+     "signal": "In the news (Crowdfund Insider): Announced a partnership with Triple-A to let businesses receive stablecoin payments and settle them in fiat over UK Faster Payments and SEPA.",
+     "source": "News search (Claude)",
+     "url": "https://www.crowdfundinsider.com/2026/12/327159-openpayd-triple-a-partnership-links-stablecoin-cross-border-payments-to-uk-faster-payments-and-european-sepa-rails/"
     }
    ]
   },
@@ -14329,6 +14474,12 @@
      "signal": "X post by @BFB (found by Grok): Raised ~$3.2M pre-seed",
      "source": "Grok X search",
      "url": "https://x.com/BFB/status/2129638326793613621"
+    },
+    {
+     "date": "2026-12-04",
+     "signal": "In the news (Signalbase (citing Brazil Journal)): Raised a R$18M (about $3.2M) seed round led by SaaSholic, with Antler and angel investors, to build its stablecoin banking platform.",
+     "source": "News search (Claude)",
+     "url": "https://www.trysignalbase.com/news/funding/ozav-raises-3-2m-seed-round-for-stablecoin-banking-platform"
     }
    ]
   },
@@ -18285,6 +18436,18 @@
     }
    ]
   },
+  "stitch": {
+   "first_seen": "2026-12-07",
+   "name": "Stitch",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "In the news (The Paypers): Strategic investment from Invenfin, Remgro's venture arm. The page shows no amount.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
+    }
+   ]
+  },
   "stoa": {
    "first_seen": "2026-12-05",
    "name": "Stoa",
@@ -18547,6 +18710,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/superintent"
+    }
+   ]
+  },
+  "superplanet": {
+   "first_seen": "2026-12-07",
+   "name": "Superplanet",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "In the news (RootData fundraising): Funding round (round type and amount not shown); investor: Metaplanet",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -19886,6 +20061,12 @@
      "signal": "X post by @BFB (found by Grok): Raised $5.3M pre-seed",
      "source": "Grok X search",
      "url": "https://x.com/BFB/status/2129516830519636099"
+    },
+    {
+     "date": "2026-12-04",
+     "signal": "In the news (RootData fundraising): Pre-Seed, $5.3M; investors include Sequoia Capital and Rob Witoff (+1 other)",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
     }
    ]
   },
@@ -21719,7 +21900,213 @@
    ]
   }
  },
- "last_run": "2026-12-07T09:03:50",
+ "last_run": "2026-12-07T09:43:48",
+ "source_totals": {
+  "Alliance": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Base blog": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Circle Alliance Directory": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "CoinDesk": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Cointelegraph": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Cointelegraph business": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Cointelegraph stablecoin": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Colosseum blog": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Connecting the Dots in Fintech": {
+   "failed": 1,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "DL News": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Decrypt": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "FinSMEs": {
+   "failed": 1,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "FinTech Global": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Finextra": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Finovate blog": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Fintech Futures": {
+   "failed": 0,
+   "items": 1,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "GlobeNewswire stablecoin": {
+   "failed": 1,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Grok X search": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Mastercard Start Path": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "News search (Claude)": {
+   "failed": 0,
+   "items": 19,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "PYMNTS": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Payments Dive": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "SEC Form D filings": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Sifted": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Tearsheet": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "TechCrunch fintech": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "TechCrunch venture": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "The Block": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "The Paypers": {
+   "failed": 1,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "This Week in Fintech": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "X search": {
+   "failed": 0,
+   "items": 1,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "Y Combinator directory": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "a16z CSX": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  },
+  "a16z Speedrun": {
+   "failed": 0,
+   "items": 0,
+   "runs": 1,
+   "since": "2026-12-07"
+  }
+ },
  "sources": {
   "Alliance": {
    "last_ok": "2026-12-07"
@@ -21770,6 +22157,9 @@
    "last_ok": "2026-12-07"
   },
   "Mastercard Start Path": {
+   "last_ok": "2026-12-07"
+  },
+  "News search (Claude)": {
    "last_ok": "2026-12-07"
   },
   "PYMNTS": {
