@@ -20,11 +20,12 @@ from .keys import company_key
 STATUSES = [
     "Never contacted", "Gone quiet", "Closed lost, over 12 months", "Closed lost, 6 to 12 months",
     "Closed lost, under 6 months", "Will is working it", "Another owner, active", "Open deal with AE",
-    "Customer", "Unsure match",
+    "Has a Turnkey account", "Customer", "Unsure match",
 ]
 # Free to contact, best first. Anything else is somebody's account, a customer, or too recent.
 OPEN = ["Never contacted", "Gone quiet", "Closed lost, over 12 months", "Closed lost, 6 to 12 months"]
-BLOCKED = ["Will is working it", "Another owner, active", "Open deal with AE", "Customer"]
+# "Has a Turnkey account" is a company already using Turnkey self-serve: known to Turnkey, not a cold lead.
+BLOCKED = ["Will is working it", "Another owner, active", "Open deal with AE", "Has a Turnkey account", "Customer"]
 ME = ("will wendt", "william wendt", "wendt")
 
 # What a column may be called in an export. First match wins; matching ignores case and punctuation.
