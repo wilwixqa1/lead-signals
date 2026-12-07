@@ -80,7 +80,7 @@ def _ask(api_key: str, prompt: str) -> list[dict]:
     resp = requests.post(
         API_URL,
         headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]},
+        json={"model": MODEL, "max_tokens": 8000, "messages": [{"role": "user", "content": prompt}]},
         timeout=180,
     )
     resp.raise_for_status()
@@ -161,7 +161,7 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
         return "nothing to judge"
     rubric = _rubric(config_dir)
 
-    judged, failed = _run_pass(candidates, FIRST_PASS % (json.dumps(BUCKETS), rubric), False, 20)
+    judged, failed = _run_pass(candidates, FIRST_PASS % (json.dumps(BUCKETS), rubric), False, 10)
     survivors = [c for c in candidates if c["bucket"] in (*LEADS, "Unsure", "Unjudged")]
     note = f"first pass judged {judged} of {len(candidates)} and kept {len(survivors)} for a closer look"
     if failed:
@@ -250,5 +250,5 @@ def judge_candidates(candidates: list[dict], config_dir: pathlib.Path) -> str:
         return "skipped (no Claude API key set yet), all candidates left as Unjudged"
     if not candidates:
         return "nothing to judge"
-    judged, failed = _run_pass(candidates, FIRST_PASS % (json.dumps(BUCKETS), _rubric(config_dir)), False, 20)
+    judged, failed = _run_pass(candidates, FIRST_PASS % (json.dumps(BUCKETS), _rubric(config_dir)), False, 10)
     return f"{judged} of {len(candidates)} judged by {MODEL}" + (f", {failed} batches failed" if failed else "")
