@@ -24,6 +24,8 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
+from . import xsearch
+
 UA = "lead-signals/1.0 (prospecting research; contact wilwendt123@gmail.com)"
 BROWSER_UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -397,4 +399,6 @@ COLLECTORS = {
     "sec_form_d": collect_sec_form_d,
     "directory": collect_directory,
     "page_watch": collect_page_watch,
+    "x_search": xsearch.collect_x_search,
+    "grok_x_search": xsearch.collect_grok_x_search,
 }

@@ -20,6 +20,7 @@ import yaml
 
 from . import judge, sheets
 from .collectors import COLLECTORS, PAGE_SAMPLES, FetchError, now_utc
+from .xsearch import NotConfigured
 from .keys import company_key, url_key
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -32,7 +33,8 @@ COLUMNS = [
 ]
 
 # How far back each source type looks the first time it runs (days).
-FIRST_RUN_DAYS = {"rss": 3, "defillama": 30, "sec_form_d": 5, "yc": 365, "directory": 0, "page_watch": 0}
+FIRST_RUN_DAYS = {"rss": 3, "defillama": 30, "sec_form_d": 5, "yc": 365, "directory": 0, "page_watch": 0,
+                  "x_search": 7, "grok_x_search": 7}
 COHORT_WORDS = ["cohort", "batch", "accelerator", "demo day", "announcing", "welcomes", "startups", "selected", "winners"]
 
 
@@ -172,6 +174,10 @@ def run(only: str | None, dry_run: bool) -> int:
             row["status"], row["note"] = "FAILED", str(exc)
             if exc.sample:
                 samples[name] = exc.sample
+            health.append(row)
+            continue
+        except NotConfigured as exc:  # not counted as a first run, so the look-back is kept for later
+            row["status"], row["note"] = "SKIPPED", str(exc)
             health.append(row)
             continue
         except Exception as exc:  # one broken source must never stop the others

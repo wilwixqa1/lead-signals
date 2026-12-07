@@ -1,5 +1,5 @@
 # Every source the daily run reads. One entry per source.
-#   type: rss | defillama | yc | sec_form_d | directory | page_watch
+#   type: rss | defillama | yc | sec_form_d | directory | page_watch | x_search | grok_x_search
 #   priority: P0 | P1 | P2 (same ranking as the Lead Sources Registry sheet)
 #   enabled: false keeps a source listed but skipped
 # Addresses marked "unconfirmed" are best guesses; out/health.md shows after each
@@ -202,3 +202,78 @@ sources:
     segment: both
     priority: P1
     cohort_source: true
+
+  # ---------- X (Twitter) ----------
+  # Two ways of searching X, run side by side so their results can be compared.
+  # Accounts left out of both are listed under x_exclude_accounts in filters.yaml.
+
+  # 1. The X API directly: these exact searches, then Claude reads the posts.
+  #    X bills about half a cent per post read, so one run costs at most
+  #    (number of searches) x (max_posts_per_search) x $0.005. A normal day is far below that:
+  #    together these searches match about 600 posts a week, roughly $3.
+  - name: X search
+    type: x_search
+    segment: both
+    priority: P0
+    max_posts_per_search: 100
+    searches:
+      - name: funding trackers
+        query: >-
+          (from:RootDataCrypto OR from:PANONYGroup OR from:CryptoRank_VCs)
+      - name: raises
+        query: >-
+          ("we raised" OR "we've raised" OR "has raised" OR "seed round" OR "pre-seed round" OR "Series A")
+          (stablecoin OR stablecoins OR onchain OR "on-chain" OR tokenized OR x402 OR "agentic payments" OR "embedded wallets")
+          -airdrop -giveaway
+      - name: investors announcing a deal
+        query: >-
+          ("we led" OR "proud to back" OR "excited to back" OR "our investment in" OR "why we invested" OR "thrilled to lead")
+          (stablecoin OR stablecoins OR wallet OR onchain OR "on-chain" OR tokenized OR fintech OR "AI agents")
+      - name: product launches
+        query: >-
+          (stablecoin OR stablecoins OR "embedded wallet" OR "embedded wallets" OR x402 OR "agentic payments" OR tokenized)
+          ("we just launched" OR "we're live" OR "is now live" OR "introducing" OR "excited to announce" OR "launching today")
+          is:verified has:links -airdrop -giveaway
+      - name: agent payments
+        query: >-
+          ("agent wallet" OR "agent wallets" OR "agentic payments" OR "agentic commerce" OR x402 OR "pay with stablecoins")
+          ("we just launched" OR "we're live" OR "is now live" OR "introducing" OR "excited to announce" OR "launching today" OR "we built")
+          -airdrop -giveaway
+      - name: stablecoin fintech
+        query: >-
+          ("stablecoin neobank" OR "stablecoin card" OR "stablecoin payroll" OR "stablecoin remittance" OR "stablecoin remittances"
+          OR "stablecoin checkout" OR "USDC payouts" OR "global payouts" OR "dollar accounts")
+          (launch OR launched OR live OR introducing OR raised OR announce) -airdrop -giveaway
+      - name: YC companies
+        query: >-
+          ("YC W27" OR "YC F26" OR "YC S26" OR "(YC") (stablecoin OR stablecoins OR onchain OR wallet OR wallets)
+
+  # 2. Grok does the searching. Each question below is one request to Grok.
+  #    max_cost_usd stops the source for the day once that much has been spent.
+  - name: Grok X search
+    type: grok_x_search
+    segment: both
+    priority: P0
+    model: grok-4.20-0309-non-reasoning
+    max_searches: 8
+    max_results: 12
+    max_cost_usd: 1.00
+    questions:
+      - name: raises
+        ask: >-
+          Search X for posts from the last few days announcing that a startup raised a pre-seed, seed or
+          Series A round, where the startup works on one of: stablecoin payments, payouts or accounts;
+          embedded wallets inside an app; wallets or payments for AI agents; tokenized assets; on-chain
+          trading apps; crypto-enabled fintech. Run several different keyword searches (for example
+          "we raised" stablecoin, "seed round" onchain, "pre-seed" wallet, "led by" stablecoin).
+          Skip token sales, airdrops, blockchains themselves, wallet or custody providers, and large
+          established companies.
+      - name: launches
+        ask: >-
+          Search X for posts from the last few days where a startup announces the launch of its own
+          product, in one of these areas: an app with built-in (embedded) wallets, stablecoin payments,
+          payouts or accounts, a stablecoin neobank or card, wallets or payments for AI agents (x402,
+          agentic payments), tokenized stocks or assets, an on-chain trading app. Run several different
+          keyword searches (for example "introducing" "agent wallet", "now live" "embedded wallet",
+          "we just launched" stablecoin). Skip token launches, airdrops, recap threads, influencers,
+          blockchains themselves, wallet or custody providers, and large established companies.

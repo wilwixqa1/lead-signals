@@ -100,6 +100,28 @@ competitors:
 
 # Names distinctive enough to look for inside article headlines. (Words like
 # "Safe", "Para" or "Circle" are left out here because they match ordinary text.)
+# X accounts whose posts are never read (competitors and the very large). The X search leaves
+# them out of the search itself, so they are not paid for. Grok takes the first ten.
+x_exclude_accounts:
+  - privy_io
+  - turnkeyhq
+  - FireblocksHQ
+  - dynamic_xyz
+  - crossmint
+  - get_para
+  - BitGo
+  - thirdweb
+  - coinbase
+  - circle
+  - magic_labs
+  - Web3Auth
+  - Fordefi
+  - dfnsHQ
+  - MetaMask
+  - phantom
+  - Ledger
+  - base
+
 competitor_mentions:
   - turnkey
   - fireblocks
