@@ -87,12 +87,12 @@ class SheetFlow(unittest.TestCase):
         note, feedback = sheet.sync([
             cand("Acme"),
             cand(headline="Payroll startup raises seed for stablecoin payouts", bucket="Unsure", source="CoinDesk"),
-            cand("WalletCo", bucket="Has a provider or is a competitor"),
+            cand("WalletCo", bucket="Competitor"),
             cand("Twice Inc", bucket="Unjudged", repeat="yes: also Y Combinator directory (YC Fall 2026, team of 4)"),
         ], "2026-12-05")
         names = [r[1] or r[14] for r in new.grid[1:]]
         self.assertEqual(names, ["Twice Inc", "Acme", "Payroll startup raises seed for stablecoin payouts"])  # two signals first
-        self.assertEqual([r[0] for r in archive.grid[1:]], ["Judge: Has a provider or is a competitor"])
+        self.assertEqual([r[0] for r in archive.grid[1:]], ["Judge: Competitor"])
         self.assertEqual(feedback, [])
 
         # Will sends Acme, skips the article with a reason, and adds a company by hand.

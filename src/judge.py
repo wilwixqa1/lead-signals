@@ -23,7 +23,8 @@ from . import enrich, sitefinder
 API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
 WORKERS = 8
-BUCKETS = ["Good", "Unsure", "No use case", "Has a provider or is a competitor"]
+BUCKETS = ["Good", "Good, uses a competitor", "Unsure", "No use case", "Competitor", "Existing customer"]
+LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the second names the provider to displace
 
 FIRST_PASS = """You are screening sales leads. This is a quick first pass on a one-line description.
 Candidates are either a company (name, description, signal) or a news headline that may name a company.
@@ -146,7 +147,7 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
     rubric = _rubric(config_dir)
 
     judged, failed = _run_pass(candidates, FIRST_PASS % (json.dumps(BUCKETS), rubric), False, 20)
-    survivors = [c for c in candidates if c["bucket"] in ("Good", "Unsure", "Unjudged")]
+    survivors = [c for c in candidates if c["bucket"] in (*LEADS, "Unsure", "Unjudged")]
     note = f"first pass judged {judged} of {len(candidates)} and kept {len(survivors)} for a closer look"
     if failed:
         note += f" ({failed} batches failed)"
@@ -156,13 +157,13 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
     note += ". " + enrich.enrich(survivors)
     second = SECOND_PASS % (json.dumps(BUCKETS), rubric)
     judged2, failed2 = _run_pass(survivors, second, True, 8)
-    note += f". Second pass judged {judged2} of {len(survivors)} with that evidence: {sum(c['bucket'] == 'Good' for c in survivors)} Good"
+    note += f". Second pass judged {judged2} of {len(survivors)} with that evidence: {sum(c['bucket'] in LEADS for c in survivors)} good leads"
     if failed2:
         note += f" ({failed2} batches failed)"
 
     # Finalists whose own website has not been read yet (the source gave none): look the site up,
     # read it, and judge once more. Only finalists, because each lookup is a paid web search.
-    finalists = [c for c in survivors if c["bucket"] == "Good" and c["kind"] == "company" and c.get("_site_status") != "website read"]
+    finalists = [c for c in survivors if c["bucket"] in LEADS and c["kind"] == "company" and c.get("_site_status") != "website read"]
     if finalists:
         note += ". " + sitefinder.find_sites([c for c in finalists if not c.get("website")])
         with_site = [c for c in finalists if c.get("website")]
@@ -172,25 +173,33 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
                 c["bucket"] = "Unsure"
                 c["reason"] = "Fits on its directory profile, but its own website could not be found to confirm. " + c["reason"]
         judged3, failed3 = _run_pass(with_site, second, True, 8)
-        note += f". Final check of {len(with_site)} finalists with their websites: {sum(c['bucket'] == 'Good' for c in with_site)} stayed Good"
+        note += f". Final check of {len(with_site)} finalists with their websites: {sum(c['bucket'] in LEADS for c in with_site)} stayed good leads"
         if failed3:
             note += f" ({failed3} batches failed)"
 
     for c in survivors:
         c["reason"] = f"{c['reason']} [{c.get('_site_status', 'site not read')}]"
     note += ". " + apply_provider_check([c for c in survivors if c["bucket"] == "Good" and c["kind"] == "company"])
-    return note + f". {sum(c['bucket'] == 'Good' for c in candidates)} Good in total. Model: {MODEL}"
+    return note + (
+        f". In total: {sum(c['bucket'] == 'Good' for c in candidates)} Good, "
+        f"{sum(c['bucket'] == 'Good, uses a competitor' for c in candidates)} Good that use a competitor. Model: {MODEL}"
+    )
 
 
 def apply_provider_check(finalists: list[dict]) -> str:
-    """Last gate before a lead is called Good: search the web for a provider it already uses."""
+    """Search the web for a provider each Good lead already uses.
+
+    A provider does not disqualify the lead: it moves to "Good, uses a competitor" with the provider
+    named. Only when the provider is Turnkey does it leave the list, as an existing customer.
+    """
     note = sitefinder.check_providers(finalists)
     for c in finalists:
         provider = c.get("_provider_found", "")
         if provider:
-            c["bucket"] = "Has a provider or is a competitor"
+            is_customer = "turnkey" in provider.lower()
+            c["bucket"] = "Existing customer" if is_customer else "Good, uses a competitor"
             c["provider_mentioned"] = provider
-            lead_in = "Existing Turnkey customer. " if "turnkey" in provider.lower() else f"Already uses {provider}. "
+            lead_in = "Existing Turnkey customer. " if is_customer else f"Uses {provider}. "
             c["reason"] = lead_in + c.get("_provider_evidence", "") + " | Before that check: " + c["reason"]
         elif c.get("_provider_checked"):
             c["reason"] += " No provider found by web search."

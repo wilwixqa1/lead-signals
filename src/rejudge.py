@@ -42,7 +42,7 @@ def main() -> int:
     to_judge = [r for r in rows if not (r["kind"] == "company" and company_key(r["company"]) in blocked)]
     for r in rows:
         if r not in to_judge:
-            r["bucket"], r["reason"] = "Has a provider or is a competitor", "On the competitor or customer list."
+            r["bucket"], r["reason"] = "Competitor", "On the competitor or customer list."
 
     note = judge.assess(to_judge, ROOT / "config")
     after = collections.Counter(r["bucket"] for r in rows)

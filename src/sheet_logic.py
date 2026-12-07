@@ -14,15 +14,16 @@ import re
 from .keys import row_key
 
 NEW_HEADERS = [
-    "Action", "Company", "Bucket", "Signal", "What it does", "Link", "Your note", "Source",
-    "Signal date", "Date found", "Reason", "Website", "Provider named", "Other signals", "Headline", "Key",
+    "Action", "Company", "Bucket", "Provider named", "Signal", "What it does", "Link", "Website", "Your note",
+    "Source", "Signal date", "Date found", "Reason", "Other signals", "Headline", "Key",
 ]
 OUTREACH_HEADERS = ["New signal since sent"] + NEW_HEADERS[1:] + ["Moved on"]
 ARCHIVE_HEADERS = ["Why archived"] + NEW_HEADERS[1:] + ["Moved on"]
 INTAKE_HEADERS = ["Company name or website", "Note", "Status (filled in by the script)"]
 
-REJECT_BUCKETS = {"No use case", "Has a provider or is a competitor"}
-BUCKET_ORDER = {"Good": 0, "Unsure": 1, "Unjudged": 2}
+# The last name is the old combined bucket, kept so rows written before 2026-12-07 still sort correctly.
+REJECT_BUCKETS = {"No use case", "Competitor", "Existing customer", "Has a provider or is a competitor"}
+BUCKET_ORDER = {"Good": 0, "Good, uses a competitor": 1, "Unsure": 2, "Unjudged": 3}
 
 
 def candidate_to_row(c: dict) -> dict:
@@ -95,7 +96,7 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
 
     # Strongest first: leads with more than one signal, then by bucket, newest at the top of each group.
     kept.sort(key=lambda r: str(r.get("Date found", "")), reverse=True)
-    kept.sort(key=lambda r: (0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 3)))
+    kept.sort(key=lambda r: (0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 4)))
     return {"new_leads": kept, "to_outreach": to_outreach, "to_archive": to_archive, "flags": flags, "feedback": feedback}
 
 

@@ -1,4 +1,5 @@
-Version 2 (2026-12-05). Tightened after checking the first night's results by hand.
+Version 3 (2026-12-07). A company that uses a competitor's wallets is still a lead: we take those
+meetings and try to switch them. It gets its own bucket and the provider is named.
 Still a draft until Will supplies example companies.
 
 WHAT WE SELL
@@ -7,8 +8,8 @@ programmatic signing and transaction automation, policy controls, and secure sto
 A company needs it when the company itself creates wallets, holds keys or signs blockchain transactions,
 for its users, for AI agents, or for its own treasury and operations.
 
-THE TEST FOR "Good"
-All four must hold.
+THE TEST FOR A GOOD LEAD
+All three must hold.
 1. On-chain need. The product moves or holds stablecoins, crypto or tokenized assets on a blockchain, and
    the company (not the end user's own existing wallet) creates the wallets or does the signing.
    Typical cases: stablecoin payments, payouts, payroll or remittance; a consumer app or neobank that gives
@@ -18,15 +19,22 @@ All four must hold.
    company adding its first on-chain feature. If the evidence shows no size or stage, say so in the reason;
    that alone does not block "Good".
 3. A real company. A team, a product and a website, not a weekend build.
-4. No provider. No wallet or custody provider is named in the text or found in the site's code.
+
+THEN LOOK AT THE PROVIDER
+- "Good": the three hold and no wallet or custody provider is named in the text or found in the site's code.
+- "Good, uses a competitor": the three hold and the company uses another vendor's wallet or custody product:
+  Fireblocks, Privy, BitGo, Dynamic, Fordefi, Dfns, Crossmint, Magic, Web3Auth, Para, thirdweb, Openfort,
+  Coinbase developer wallets, Circle wallets, Alchemy smart wallets, Anchorage, Copper, Utila, Blockradar and
+  similar. This is still a lead. Name the provider.
+- A company that fails the three is "No use case" or "Unsure" as below, whether or not it has a provider.
+  If one is known, still name it.
 
 NOT A LEAD
-"Has a provider or is a competitor"
+"Competitor"
 - It sells wallets, custody, key management or wallet-as-a-service itself.
-- The text or the site's code names a provider it uses: Fireblocks, Privy, BitGo, Dynamic, Fordefi, Dfns,
-  Crossmint, Magic, Web3Auth, Para, thirdweb, Openfort, Coinbase developer wallets, Circle wallets,
-  Alchemy smart wallets, Anchorage, Copper, Utila and similar. Name the provider.
-- If the provider found is Turnkey, it is an existing customer: use this bucket and say "existing Turnkey customer".
+
+"Existing customer"
+- The provider found is Turnkey. Say "existing Turnkey customer".
 
 "No use case"
 - Card rails only. Products that let AI agents or people pay with virtual or physical cards (Visa,
@@ -58,10 +66,10 @@ HOW TO USE THE EVIDENCE
 MISTAKES TO AVOID (found on 2026-12-05)
 - Agentcard, Allowance: marked Good as "agent payments", but both issue one-time virtual Visa cards. Card rails, no use case.
 - Gravy: an AI agent for personal finances on bank accounts. No on-chain movement, no use case.
-- Arbital: a live trading terminal doing hundreds of millions a month in volume that already executes through
-  third-party wallet providers. Not early, and it has a provider.
-- SpotPay (two founders, stablecoin neobank, each user gets a wallet) and Sequence Markets (five people,
-  execution across crypto venues) were correct Good calls.
+- Arbital: a live trading terminal doing hundreds of millions a month in volume. Not early, so not a lead.
+- SpotPay (two founders, stablecoin neobank, each user gets a wallet) was a correct Good call.
+- Sequence Markets (five people, execution across crypto venues) fits the test but already uses Turnkey:
+  an existing customer.
 
 EXAMPLES FROM WILL
 (to be filled in from his three good and three bad examples)
