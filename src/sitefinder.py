@@ -184,7 +184,7 @@ Reply with JSON only, one object per headline, in the same order:
 HEADLINES
 """
 
-COMPANY_PROMPT = """Each item below is a company that was found through a post on X (Twitter) or a news listing, with what it said.
+COMPANY_PROMPT = """Each item below is a company that was found through a post on X (Twitter), a news listing or a prospecting list, with what it said.
 A sales team that sells wallet and key-management infrastructure to early-stage crypto and fintech companies
 wants to know whether the company is worth contacting. That says very little, so search the web for each one.
 

@@ -23,7 +23,7 @@ from . import enrich, sitefinder
 API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
 WORKERS = 8
-POST_LINK = re.compile(r"https?://(www\.)?(x|twitter)\.com/")
+POST_LINK = re.compile(r"https?://([a-z]+\.)?(x|twitter|linkedin)\.com/")
 BUCKETS = ["Good", "Good, uses a competitor", "Existing customer or partner", "Unsure", "Competitor", "No use case", "Not a company"]
 STAGES = ["Early", "Growth", "Large", "Unknown"]
 PRIORITIES = ["A", "B", "C"]
@@ -183,7 +183,8 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
     # A company found through a post on X comes with one sentence. Look it up the same way.
     from_posts = [
         c for c in survivors if c["kind"] == "company" and not c.get("_from_headline")
-        and (POST_LINK.match(c.get("link") or "") or str(c.get("signal", "")).startswith("In the news ("))
+        and (POST_LINK.match(c.get("link") or "") or str(c.get("signal", "")).startswith("In the news (")
+             or " list" in str(c.get("signal", ""))[:40])
     ]
     if from_posts:
         note += ". " + sitefinder.research_post_companies(from_posts)

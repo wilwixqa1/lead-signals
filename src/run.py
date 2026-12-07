@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import hashlib
+import io
 import json
 import os
 import pathlib
@@ -87,6 +89,40 @@ def triage_company(item: dict, filters: dict) -> tuple[bool, str]:
     if key in {company_key(c) for c in filters.get("known_customers", [])}:
         return False, "existing customer"
     return True, ""
+
+
+def read_intake_files(state: dict, today: str) -> list[dict]:
+    """Read CSV files in the intake folder that are new or have changed. One health row per file."""
+    done = state.setdefault("intake_files", {})
+    results = []
+    for path in sorted((ROOT / "intake").glob("*.csv")):
+        raw = path.read_bytes()
+        mark = hashlib.sha256(raw).hexdigest()
+        if done.get(path.name) == mark:
+            continue
+        row = {"source": f"Intake file: {path.name}", "priority": "", "status": "OK", "fetched": 0, "new": 0, "kept": 0, "note": "", "items": []}
+        try:
+            for line in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+                line = {(k or "").strip().lower(): (v or "").strip() for k, v in line.items()}
+                company = line.get("company") or line.get("name") or ""
+                if not company:
+                    continue
+                website = line.get("website", "")
+                if website and not website.startswith("http"):
+                    website = "https://" + website
+                source = line.get("source") or "Sales Navigator"
+                note = line.get("note", "")
+                row["items"].append({
+                    "kind": "company", "source": source, "title": company, "summary": note[:400],
+                    "url": line.get("linkedin") or website, "date": today,
+                    "signal": f"{source} list" + (f": {note}" if note else ""), "website": website,
+                })
+            row["fetched"] = len(row["items"])
+            done[path.name] = mark
+        except Exception as exc:  # noqa: BLE001 - a badly formed file must not stop the run
+            row["status"], row["note"], row["items"] = "FAILED", f"could not read the file: {type(exc).__name__}: {exc}", []
+        results.append(row)
+    return results
 
 
 def file_headline_companies(candidates: list[dict], state: dict, filters: dict, today: str) -> None:
@@ -274,6 +310,12 @@ def run(only: str | None, dry_run: bool) -> int:
         tally["items"] += row["new"]
         state["sources"][name] = {"last_ok": today}
         health.append(row)
+
+    # Lists dropped into the intake folder (Sales Navigator, Clay, anything) are judged like any other source.
+    for file_row in read_intake_files(state, today):
+        outcomes = [add_company(item, item["source"], False) for item in file_row.pop("items")]
+        file_row["new"], file_row["kept"] = sum(o in ("kept", "held") for o in outcomes), sum(o == "kept" for o in outcomes)
+        health.append(file_row)
 
     # Companies Will added by hand in the sheet's Intake tab are judged like any other.
     sheet, sheet_note = None, "skipped (no Google Sheet connected yet), results are in the out folder only"
