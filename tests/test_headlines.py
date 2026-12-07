@@ -48,7 +48,7 @@ class HeadlineResearch(unittest.TestCase):
         self.assertEqual(len(candidates), 4)  # the two Rain headlines are one row
         self.assertIn("Fintech Futures", by_name["Rain"]["repeat_signal"])
         self.assertEqual(by_name["Privy"]["bucket"], "Competitor")
-        self.assertEqual(by_name["Old Friend"]["bucket"], "Existing customer")
+        self.assertEqual(by_name["Old Friend"]["bucket"], "Existing customer or partner")
         self.assertIn("Y Combinator directory", by_name["Seen Before"]["repeat_signal"])
         self.assertIn("rain", state["companies"])
         self.assertEqual(len(state["companies"]["seenbefore"]["signals"]), 2)

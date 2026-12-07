@@ -14,7 +14,7 @@ import re
 from .keys import row_key
 
 NEW_HEADERS = [
-    "Action", "Company", "Bucket", "Provider named", "Signal", "What it does", "Link", "Website", "Your note",
+    "Action", "Company", "Bucket", "Provider named", "Stage", "Signal", "What it does", "Link", "Website", "Your note",
     "Source", "Signal date", "Date found", "Reason", "Other signals", "Headline", "Key",
 ]
 OUTREACH_HEADERS = ["New signal since sent"] + NEW_HEADERS[1:] + ["Moved on"]
@@ -22,7 +22,11 @@ ARCHIVE_HEADERS = ["Why archived"] + NEW_HEADERS[1:] + ["Moved on"]
 INTAKE_HEADERS = ["Company name or website", "Note", "Status (filled in by the script)"]
 
 # The last name is the old combined bucket, kept so rows written before 2026-12-07 still sort correctly.
-REJECT_BUCKETS = {"No use case", "Competitor", "Existing customer", "Has a provider or is a competitor"}
+REJECT_BUCKETS = {
+    "No use case", "Not a company", "Competitor", "Existing customer or partner",
+    "Existing customer", "Has a provider or is a competitor",  # names used before 2026-12-07
+}
+STAGE_ORDER = {"Early": 0, "Unknown": 1, "": 1, "Growth": 2, "Large": 3}  # easiest cold outreach first
 BUCKET_ORDER = {"Good": 0, "Good, uses a competitor": 1, "Unsure": 2, "Unjudged": 3}
 
 
@@ -41,6 +45,7 @@ def candidate_to_row(c: dict) -> dict:
         "Reason": c.get("reason", ""),
         "Website": c.get("website", ""),
         "Provider named": c.get("provider_mentioned", ""),
+        "Stage": c.get("stage") or "",
         "Other signals": c.get("repeat_signal", "").removeprefix("yes: also ").strip(),
         "Headline": c.get("headline", ""),
         "Key": row_key(c.get("company", ""), c.get("link", "")),
@@ -94,9 +99,11 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
             kept.append(row)
             by_key[key] = row
 
-    # Strongest first: leads with more than one signal, then by bucket, newest at the top of each group.
+    # Strongest first: leads with more than one signal, then by bucket, then early-stage before large, newest at the top of each group.
     kept.sort(key=lambda r: str(r.get("Date found", "")), reverse=True)
-    kept.sort(key=lambda r: (0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 4)))
+    kept.sort(key=lambda r: (
+        0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 4), STAGE_ORDER.get(r.get("Stage", ""), 1),
+    ))
     return {"new_leads": kept, "to_outreach": to_outreach, "to_archive": to_archive, "flags": flags, "feedback": feedback}
 
 

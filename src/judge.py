@@ -24,7 +24,8 @@ API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
 WORKERS = 8
 POST_LINK = re.compile(r"https?://(www\.)?(x|twitter)\.com/")
-BUCKETS = ["Good", "Good, uses a competitor", "Unsure", "No use case", "Competitor", "Existing customer"]
+BUCKETS = ["Good", "Good, uses a competitor", "Existing customer or partner", "Unsure", "Competitor", "No use case", "Not a company"]
+STAGES = ["Early", "Growth", "Large", "Unknown"]
 LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the second names the provider to displace
 
 FIRST_PASS = """You are screening sales leads. This is a quick first pass on a one-line description.
@@ -34,7 +35,8 @@ its website will be read before the final decision.
 
 Reply with a JSON array only, one object per candidate, in the same order:
 {"n": <number>, "bucket": <one of %s>, "company": "<the company that is the lead, or empty if the headline names none>",
- "what_it_does": "<one plain sentence>", "provider": "<wallet or custody provider named, or empty>", "reason": "<one sentence>"}
+ "what_it_does": "<one plain sentence>", "provider": "<wallet or custody provider named, or empty>",
+ "stage": "<Early, Growth, Large or Unknown>", "reason": "<one sentence>"}
 
 RUBRIC
 %s
@@ -57,7 +59,8 @@ own website is then read in a further step.
 Reply with a JSON array only, one object per candidate, in the same order:
 {"n": <number>, "bucket": <one of %s>, "company": "<the company that is the lead>",
  "what_it_does": "<one plain sentence, from the website>", "provider": "<wallet or custody provider it uses, or empty>",
- "website": "<the company's website if the evidence gives one, else empty>", "reason": "<one or two sentences citing the evidence>"}
+ "website": "<the company's website if the evidence gives one, else empty>", "stage": "<Early, Growth, Large or Unknown>",
+ "reason": "<one or two sentences citing the evidence>"}
 
 RUBRIC
 %s
@@ -125,6 +128,8 @@ def _run_pass(candidates: list[dict], header: str, with_evidence: bool, batch_si
             c["what_it_does"] = str(a.get("what_it_does", "")) or c["what_it_does"]
             c["provider_mentioned"] = str(a.get("provider", "")) or c["provider_mentioned"]
             c["website"] = c.get("website") or str(a.get("website", ""))
+            if a.get("stage") in STAGES:
+                c["stage"] = a["stage"]
             c["reason"] = str(a.get("reason", ""))
             done += 1
         return done
@@ -161,7 +166,7 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
     headlines = [c for c in survivors if c["kind"] == "article"]
     if headlines:
         note += ". " + sitefinder.research_headlines(headlines)
-        survivors = [c for c in survivors if c["bucket"] != "No use case"]
+        survivors = [c for c in survivors if c["bucket"] in (*LEADS, "Unsure", "Unjudged")]
         if not survivors:
             return note
 
@@ -213,7 +218,7 @@ def apply_provider_check(finalists: list[dict]) -> str:
         provider = c.get("_provider_found", "")
         if provider:
             is_customer = "turnkey" in provider.lower()
-            c["bucket"] = "Existing customer" if is_customer else "Good, uses a competitor"
+            c["bucket"] = "Existing customer or partner" if is_customer else "Good, uses a competitor"
             c["provider_mentioned"] = provider
             lead_in = "Existing Turnkey customer. " if is_customer else f"Uses {provider}. "
             c["reason"] = lead_in + c.get("_provider_evidence", "") + " | Before that check: " + c["reason"]

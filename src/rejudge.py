@@ -28,7 +28,9 @@ def main() -> int:
     with all_file.open(newline="") as f:
         rows = list(csv.DictReader(f))
     filters = load_filters()
-    blocked = {company_key(c) for c in filters.get("competitors", []) + filters.get("known_customers", [])}
+    competitors = {company_key(c) for c in filters.get("competitors", [])}
+    customers = {company_key(c) for c in filters.get("known_customers", [])}
+    blocked = competitors | customers
 
     # Only some sources state a company's website (YC does). For the rest, a website saved by an
     # earlier run is this script's own finding and may be wrong, so it is found again from scratch.
@@ -56,7 +58,10 @@ def main() -> int:
     judged_ids = {id(r) for r in to_judge}
     for r in rows:
         if id(r) not in untouched and id(r) not in judged_ids:
-            r["bucket"], r["reason"] = "Competitor", "On the competitor or customer list."
+            if company_key(r["company"]) in customers:
+                r["bucket"], r["reason"] = "Existing customer or partner", "On the customer list."
+            else:
+                r["bucket"], r["reason"] = "Competitor", "On the competitor list."
 
     note = judge.assess(to_judge, ROOT / "config")
     if headlines_only or x_only:

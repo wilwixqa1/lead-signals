@@ -43,7 +43,7 @@ class FakeTab:
         line[col - 1] = value
 
     def batch_clear(self, ranges):
-        assert ranges == ["A2:P"]
+        assert ranges == ["A2:Q"]
         del self.grid[1:]
 
     def set(self, row, header, value):  # what Will does by hand in the sheet
@@ -90,7 +90,7 @@ class SheetFlow(unittest.TestCase):
             cand("WalletCo", bucket="Competitor"),
             cand("Twice Inc", bucket="Unjudged", repeat="yes: also Y Combinator directory (YC Fall 2026, team of 4)"),
         ], "2026-12-05")
-        names = [r[1] or r[14] for r in new.grid[1:]]
+        names = [r[1] or r[15] for r in new.grid[1:]]
         self.assertEqual(names, ["Twice Inc", "Acme", "Payroll startup raises seed for stablecoin payouts"])  # two signals first
         self.assertEqual([r[0] for r in archive.grid[1:]], ["Judge: Competitor"])
         self.assertEqual(feedback, [])

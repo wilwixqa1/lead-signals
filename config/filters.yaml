@@ -63,9 +63,10 @@ event_words:
   - goes live
   - mainnet
 
-# Competitors and other wallet / key providers. A company with one of these
-# names is never a lead. An article that names one is tagged, so we can see
-# who has already chosen a provider.
+# Competitors: companies whose main business is selling wallet, key-management or custody
+# infrastructure to other companies' developers (see config/rubric.md). A company with one of
+# these names is never a lead. Payment companies that include wallets, consumer wallets,
+# custodians and blockchains are NOT listed here: they are buyers and are judged like anyone else.
 competitors:
   - turnkey
   - fireblocks
@@ -80,26 +81,14 @@ competitors:
   - crossmint
   - para
   - capsule
-  - anchorage
   - utila
   - cubist
   - portal
   - openfort
   - thirdweb
-  - coinbase
-  - circle
-  - ledger
-  - metamask
-  - phantom
-  - safe
-  - blockdaemon
   - mpcvault
   - blockradar
-  - zerohash
-  - zero hash
 
-# Names distinctive enough to look for inside article headlines. (Words like
-# "Safe", "Para" or "Circle" are left out here because they match ordinary text.)
 # X accounts whose posts are never read (competitors and the very large). The X search leaves
 # them out of the search itself, so they are not paid for. Grok takes the first ten.
 x_exclude_accounts:
@@ -140,9 +129,35 @@ competitor_mentions:
   - coinbase
 
 # Existing customers and partners, so they are never listed as leads.
-# Left empty while this repository is public. The names are read from the
-# KNOWN_CUSTOMERS secret instead (comma-separated), so they stay private.
-known_customers: []
+# Only names Turnkey itself has published (case studies and announcements) are written here,
+# because this repository is public. Anything not public is read from the KNOWN_CUSTOMERS
+# secret instead (comma-separated) and added to this list at run time.
+known_customers:
+  - Bridge
+  - Mural
+  - Mural Pay
+  - Alchemy
+  - Polymarket
+  - World App
+  - Flutterwave
+  - Lightspark
+  - Yellow Card
+  - Modern Treasury
+  - Wealthsimple
+  - Anchorage
+  - Anchorage Digital
+  - Catena
+  - Catena Labs
+  - Spectral
+  - Magic Eden
+  - Squads
+  - Pascal
+  - Axiom
+  - Genius
+  - AllScale
+  - Moonshot
+  - Infinex
+  - Faraway
 
 # Funding sources: only rounds at these stages are kept.
 early_rounds:

@@ -20,10 +20,10 @@ from .collectors import now_utc
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILLS = {
     "Good": "C6EFCE", "Good, uses a competitor": "FFE699", "Unsure": "EDEDED",
-    "No use case": "F8CBAD", "Competitor": "F8CBAD", "Existing customer": "BDD7EE",
+    "No use case": "F8CBAD", "Not a company": "F8CBAD", "Competitor": "F4B183", "Existing customer or partner": "BDD7EE",
 }
 WIDTHS = {
-    "Action": 9, "Why archived": 26, "New signal since sent": 24, "Company": 24, "Bucket": 22, "Provider named": 20,
+    "Action": 9, "Why archived": 26, "New signal since sent": 24, "Company": 24, "Bucket": 22, "Provider named": 20, "Stage": 10,
     "Signal": 34, "What it does": 52, "Link": 30, "Website": 26, "Your note": 24, "Source": 22, "Signal date": 12,
     "Date found": 12, "Reason": 70, "Other signals": 34, "Headline": 34, "Key": 10, "Moved on": 12,
 }

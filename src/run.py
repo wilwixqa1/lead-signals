@@ -29,7 +29,7 @@ OUT = ROOT / "out"
 
 COLUMNS = [
     "date_found", "bucket", "company", "what_it_does", "source", "signal", "signal_date",
-    "link", "website", "provider_mentioned", "reason", "headline", "kind", "backfill", "repeat_signal",
+    "link", "website", "provider_mentioned", "stage", "reason", "headline", "kind", "backfill", "repeat_signal",
 ]
 
 # How far back each source type looks the first time it runs (days).
@@ -113,7 +113,7 @@ def file_headline_companies(candidates: list[dict], state: dict, filters: dict, 
         if key in competitors:
             c["bucket"], c["reason"] = "Competitor", "On the competitor list."
         elif key in customers:
-            c["bucket"], c["reason"] = "Existing customer", "On the customer list."
+            c["bucket"], c["reason"] = "Existing customer or partner", "On the customer list."
         signal = {"source": c["source"], "signal": c["signal"], "date": c["signal_date"] or today, "url": c["link"]}
         known = state["companies"].get(key)
         if known:

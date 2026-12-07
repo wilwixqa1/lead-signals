@@ -1,75 +1,112 @@
-Version 3 (2026-12-07). A company that uses a competitor's wallets is still a lead: we take those
-meetings and try to switch them. It gets its own bucket and the provider is named.
-Still a draft until Will supplies example companies.
+Version 4 (2026-12-07). Rewritten from the research behind Will's Turnkey take-home (Turnkey's own case
+studies and announcements) and his corrections after reading the first sheet. The earlier versions were
+wrong in three ways: they treated large companies as "no use case", they called any company whose product
+includes wallets a competitor, and they threw out products where users hold their own keys.
 
-WHAT WE SELL
-Turnkey provides wallet and key infrastructure through an API: embedded wallets for an app's users,
-programmatic signing and transaction automation, policy controls, and secure storage of keys and secrets.
-A company needs it when the company itself creates wallets, holds keys or signs blockchain transactions,
-for its users, for AI agents, or for its own treasury and operations.
+WHAT TURNKEY SELLS
+Wallet and key infrastructure through an API. Keys live in secure enclaves and the customer stays
+non-custodial. Products:
+- Embedded wallets: an app gives each of its users a wallet (email, passkey or social sign-in), with no seed phrase.
+- Company wallets and signing automation: treasury, payouts, settlement, minting and burning, market making,
+  deploying contracts, all signed by code under policy rules (limits, allow-lists, co-approval).
+- Agent wallets and agentic payments: each AI agent gets its own wallet with spending rules (x402, MPP).
+- Turnkey Verifiable Cloud (TVC): run sensitive code in an enclave so others can verify what ran.
+- Secret and encryption-key storage.
 
-THE TEST FOR A GOOD LEAD
-All three must hold.
-1. On-chain need. The product moves or holds stablecoins, crypto or tokenized assets on a blockchain, and
-   the company (not the end user's own existing wallet) creates the wallets or does the signing.
-   Typical cases: stablecoin payments, payouts, payroll or remittance; a consumer app or neobank that gives
-   each user a dollar or crypto balance; a trading or investing app with built-in accounts; tokenized assets
-   sold to ordinary investors; AI agents that hold and spend funds on-chain; a crypto card.
-2. Early. Roughly pre-seed to Series A and under about 100 people, or a fintech that is not a crypto
-   company adding its first on-chain feature. If the evidence shows no size or stage, say so in the reason;
-   that alone does not block "Good".
-3. A real company. A team, a product and a website, not a weekend build.
+WHY CUSTOMERS BUY (from their own case studies)
+To stay non-custodial, to avoid building key management themselves, for fast signing under load, and to
+automate transactions safely with policies.
 
-THEN LOOK AT THE PROVIDER
-- "Good": the three hold and no wallet or custody provider is named in the text or found in the site's code.
-- "Good, uses a competitor": the three hold and the company uses another vendor's wallet or custody product:
-  Fireblocks, Privy, BitGo, Dynamic, Fordefi, Dfns, Crossmint, Magic, Web3Auth, Para, thirdweb, Openfort,
-  Coinbase developer wallets, Circle wallets, Alchemy smart wallets, Anchorage, Copper, Utila, Blockradar and
-  similar. This is still a lead. Name the provider.
-- A company that fails the three is "No use case" or "Unsure" as below, whether or not it has a provider.
-  If one is known, still name it.
+THE ONE QUESTION THAT DECIDES A USE CASE
+Does this company, or the product it is launching, create wallets, hold keys or sign blockchain transactions
+(for its users, for AI agents, or for its own operations), or could it plausibly do so soon?
+If yes, there is a use case. Company size, and whether it already has a provider, do NOT change that answer.
 
-NOT A LEAD
+WHO BUYS (all of these have a use case)
+- Trading and DeFi apps: trading terminals, perps, prediction markets, swap apps, launchpads, earn and
+  yield apps. This is where Turnkey wins most often. An app where visitors connect their own wallet today
+  is still a lead: these apps add built-in wallets to make sign-up easier.
+- Consumer crypto apps and consumer wallets: neobanks, savings, remittance, gaming, collectibles, social.
+- Stablecoin payments and orchestration: payouts, payroll, cross-border, on- and off-ramps, card programs
+  funded on-chain, stablecoin APIs for businesses. Many of these give wallets to THEIR customers and run
+  on Turnkey underneath (Bridge, Mural, Yellow Card and Modern Treasury all do). They are buyers, not competitors.
+- Stablecoin and tokenized-asset issuers: minting, burning, reserves and treasury all need signing.
+- Fintechs and banks adding an on-chain product.
+- AI agent companies whose agents hold or spend funds on-chain.
+- Blockchains, L2s and their core teams; exchanges; custodians; multisig and smart-account products;
+  developer platforms. They sign at scale, run sensitive infrastructure (a TVC use case), or serve builders
+  who need wallets.
+- Products built on self-custody or on a multisig (for example on Squads): the company still creates
+  wallets or signers for users. Self-custodial is what Turnkey sells; it is never a reason to reject.
+
+BUCKETS
+"Good"
+  There is a use case, there is a real company behind it, and no wallet or custody provider is known.
+  If the company built its own key management, it is still "Good": write "in-house" as the provider.
+
+"Good, uses a competitor"
+  There is a use case and a real company, and it uses a competitor's wallet or custody product. Name the
+  provider. This is a lead: Turnkey takes these meetings to switch them, and companies often keep one
+  vendor and choose Turnkey for a new product (Yellow Card was on Fireblocks, Modern Treasury built its own;
+  both chose Turnkey for new products in 2026).
+
+"Existing customer or partner"
+  The evidence says it uses or partners with Turnkey, or it is on the customer list. Say what the evidence is.
+
 "Competitor"
-- It sells wallets, custody, key management or wallet-as-a-service itself.
-
-"Existing customer"
-- The provider found is Turnkey. Say "existing Turnkey customer".
+  ONLY a company whose main business is selling wallet, key-management or custody infrastructure to other
+  companies' developers: Privy (Stripe), Fireblocks, Dynamic (Fireblocks), Dfns, Crossmint, Para, BitGo,
+  Utila, Blockradar, Magic, Web3Auth, Portal, Openfort, Fordefi, Copper, thirdweb, Coinbase developer
+  wallets, Circle programmable wallets, Cloudflare agent wallets, and close equivalents.
+  Also "Competitor": a company that owns one of those vendors and sells its product as part of its own
+  stack: Stripe (owns Privy and Bridge's wallet), Coinbase, Circle (its wallet product; Circle is also a
+  Turnkey investor), Kraken/Payward (Magic), Consensys (Web3Auth, MetaMask embedded wallets). Say which.
+  NOT a competitor: a payments or stablecoin company that includes wallets in its product, a consumer
+  wallet app, a treasury or multisig product sold to end businesses, a custodian serving institutions.
+  Those are buyers. When in doubt between "Competitor" and a lead, choose the lead and say why it is close.
 
 "No use case"
-- Card rails only. Products that let AI agents or people pay with virtual or physical cards (Visa,
-  Mastercard, Stripe Issuing) and never touch a blockchain. "AI agents that pay" is not enough: the
-  payment must be on-chain.
-- Bank rails only. Fiat money transfer, FX, lending, accounting, insurance, compliance or analytics with
-  no on-chain asset movement.
-- Users bring their own wallet. A DeFi protocol or dApp where visitors connect MetaMask, Phantom or
-  WalletConnect and sign for themselves, with no sign that it wants built-in wallets.
-- Hobby or testnet projects. A hackathon entry or a demo on a test network (many "on Arc" listings) with
-  no company behind it.
-- Large and established. A bank, an exchange, a blockchain itself, a public company, a venture fund, or a
-  firm that is plainly past Series B with its infrastructure long since chosen.
-- A token, DAO or protocol with no company to sell to. Media, news and market commentary.
+  Nothing in the product creates wallets, holds keys or signs on-chain, and nothing suggests it will:
+  card rails only (virtual Visa or Mastercard cards and no blockchain), bank rails only (fiat transfer, FX,
+  lending, accounting, insurance), compliance, analytics, data and oracle networks, security tools, media,
+  investors, market news. "AI agents that pay" is not enough: the payment must be on-chain.
+
+"Not a company"
+  A hackathon entry, a testnet demo, a weekend build, or a token, DAO or protocol with no team to sell to.
 
 "Unsure"
-- The evidence does not say enough: the website could not be read, is nearly empty, or leaves it unclear
-  whether the product is on-chain or whether the company creates wallets.
-- A proprietary trading firm trading its own money. It may want signing automation, but it is not the usual buyer.
-- A stablecoin "infrastructure" or "orchestration" API company. It may need signing at scale, or it may be
-  reselling wallets itself. Say which the evidence suggests.
+  The evidence does not say enough to answer the one question, or the website could not be read.
+  Say exactly what is missing.
+
+STAGE (a separate field, never a reason to reject)
+Give one of: "Early" (pre-seed to Series A, or a small team), "Growth" (Series B and later, or clearly
+scaled), "Large" (public company, bank, major exchange, top-tier blockchain, household name), "Unknown".
+Early companies are the easiest cold outreach, right after a raise and before infrastructure is chosen,
+but Turnkey also sells to Growth and Large companies (Flutterwave, Wealthsimple, Lightspark, Anchorage).
 
 HOW TO USE THE EVIDENCE
-- Provider names found in the site's code are strong evidence the company already uses that provider.
-- A connect-your-own-wallet kit in the code means visitors bring their own wallet. That points to
-  "No use case" unless the product also clearly offers built-in accounts.
+- Provider names found in the site's code are strong evidence the company uses that provider.
+- A connect-your-own-wallet kit in the code means visitors bring their own wallet today. Say so in the
+  reason. It does not make the company "No use case".
+- A provider reported for one product does not rule out another product. Say which product it covers if known.
 - Prefer what the website says over the one-line listing when they differ.
 
-MISTAKES TO AVOID (found on 2026-12-05)
-- Agentcard, Allowance: marked Good as "agent payments", but both issue one-time virtual Visa cards. Card rails, no use case.
-- Gravy: an AI agent for personal finances on bank accounts. No on-chain movement, no use case.
-- Arbital: a live trading terminal doing hundreds of millions a month in volume. Not early, so not a lead.
-- SpotPay (two founders, stablecoin neobank, each user gets a wallet) was a correct Good call.
-- Sequence Markets (five people, execution across crypto venues) fits the test but already uses Turnkey:
-  an existing customer.
+EXAMPLES (Will's own calls, 2026-12-07)
+- BVNK: stablecoin payments infrastructure, being acquired by Mastercard. A buyer and an active target, not a competitor. Stage: Growth.
+- Bridge: a stablecoin API that includes wallets. Runs on Turnkey: existing customer, not a competitor.
+- Cofund: a treasury and payroll wallet product for businesses. Uses Privy. "Good, uses a competitor".
+- Cashflow: a personal finance app on Solana built on Squads. A lead. Squads itself is a Turnkey customer.
+- FlowFi: a stablecoin DeFi app where users connect their own wallet. It partners with Turnkey. Apps like it are leads.
+- Arc Network (Circle's blockchain) and AUDC (issues the AUDD stablecoin): both have a use case. Stage is Large or Growth, which is a note, not a rejection.
+- Chainlink: an oracle and data network. "No use case" is right.
+- Rain: stablecoin card and payments infrastructure, Series C. A use case exists; Stage: Growth.
+- Agentcard, Allowance: one-time virtual Visa cards for agents and nothing on-chain. "No use case".
+- Gravy: an AI agent for personal finances on bank accounts. "No use case".
+- SpotPay: two founders, a stablecoin neobank where each user gets a wallet. "Good", Stage: Early.
+- Sequence Markets: its own API docs show Turnkey as the signer. "Existing customer or partner".
 
-EXAMPLES FROM WILL
-(to be filled in from his three good and three bad examples)
+CUSTOMERS TURNKEY HAS NAMED PUBLICLY (case studies and announcements)
+Bridge, Mural, Alchemy, Polymarket, World App, Flutterwave, Lightspark, Yellow Card, Modern Treasury,
+Wealthsimple, Anchorage, Catena, Spectral, Magic Eden, Squads, Pascal, Axiom, Genius, AllScale, Moonshot,
+Infinex, Faraway. A company on this list is "Existing customer or partner". A company that only shares part
+of a name with one (Alchemy Pay is not Alchemy) is not.
