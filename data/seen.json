@@ -137,6 +137,7 @@
   "https://cointelegraph.com/magazine/metaplanet-expands-to-us-and-plunges-15-nvidias-chinese-chips-asia-express": "2026-12-05",
   "https://cointelegraph.com/markets/bitcoin-bounces-50k-analyst-lays-out-key-support-levels": "2026-12-05",
   "https://cointelegraph.com/markets/bitcoin-defends-50k-stocks-us-jobs-miss-nvidia-woes": "2026-12-05",
+  "https://cointelegraph.com/markets/bitcoin-etf-assets-56-billion-quantum-fears": "2026-12-07",
   "https://cointelegraph.com/markets/bitcoin-price-developers-pledge-january-quantum-proposals": "2026-12-05",
   "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security": "2026-12-05",
   "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords": "2026-12-05",
@@ -416,7 +417,10 @@
   "https://www.paymentsdive.com/news/how-paypal-is-wooing-merchants/876278": "2026-12-05",
   "https://www.paymentsdive.com/news/inside-blocks-16b-legal-spending/876142": "2026-12-05",
   "https://www.pymnts.com/api/2026/new-york-times-shuts-down-apis-after-content-scraping-suits": "2026-12-07",
+  "https://www.pymnts.com/authentication/digital-identity/2026/nearly-3-in-10-companies-skip-digital-identity-checks-on-credit-applications": "2026-12-07",
+  "https://www.pymnts.com/big-tech/2026/google-and-apple-court-holiday-shoppers-as-meta-confronts-scam-ads": "2026-12-07",
   "https://www.pymnts.com/consumer-insights/2026/card-switchers-want-bigger-limits-almost-as-much-as-bonuses": "2026-12-05",
+  "https://www.pymnts.com/consumer-insights/2026/the-feds-400-emergency-test-is-showing-its-age": "2026-12-07",
   "https://www.pymnts.com/cryptocurrency/2026/analysts-dismiss-crypto-meltdown-threat-to-us-treasury-bills": "2026-12-05",
   "https://www.pymnts.com/cryptocurrency/2026/bis-says-300-billion-stablecoin-market-is-mostly-outside-us": "2026-12-07",
   "https://www.pymnts.com/cryptocurrency/2026/crypto-ai-security-threat-could-hit-prices-before-wallets": "2026-12-05",
@@ -425,13 +429,16 @@
   "https://www.pymnts.com/cybersecurity/2026/bank-of-england-presses-lenders-adopt-post-quantum-cryptography-fast": "2026-12-05",
   "https://www.pymnts.com/cybersecurity/2026/us-officials-link-recent-cia-and-fbi-hacks-to-chinese-operatives-using-ai": "2026-12-05",
   "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/ai-helps-criminals-conduct-holiday-season-scams": "2026-12-07",
+  "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/companies-find-a-powerful-fraud-defense-in-connected-payments": "2026-12-07",
   "https://www.pymnts.com/economy/markets/2026/kalshi-says-cftc-rule-upends-state-bans-on-sports-event-contracts": "2026-12-05",
   "https://www.pymnts.com/news/artificial-intelligence/2026/docusigns-ai-reads-signed-contracts-to-find-missed-savings": "2026-12-05",
   "https://www.pymnts.com/news/artificial-intelligence/2026/doordash-perplexity-okta-sound-alarm-ai-hackers": "2026-12-05",
   "https://www.pymnts.com/news/artificial-intelligence/2026/open-ai-wants-workers-focused-on-revenue-growth-ahead-of-ipo": "2026-12-07",
+  "https://www.pymnts.com/news/artificial-intelligence/2026/small-businesses-find-their-next-hire-may-be-an-ai-agent": "2026-12-07",
   "https://www.pymnts.com/news/banking/2026/banks-grow-weary-over-cost-of-ai-powered-threat-protections": "2026-12-07",
   "https://www.pymnts.com/news/banking/2026/santander-looks-to-expand-us-retail-banking-footprint": "2026-12-07",
   "https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4": "2026-12-05",
+  "https://www.pymnts.com/news/cross-border-payments/africa/2026/ebanx-says-selling-online-africa-takes-more-than-cards": "2026-12-07",
   "https://www.pymnts.com/news/retail/2026/retailers-turn-christmas-countdowns-into-holiday-spending": "2026-12-05",
   "https://www.pymnts.com/personnel/2026/amazon-cuts-nearly-1000-white-collar-jobs-in-books-kindle-and-amazon-business": "2026-12-05",
   "https://www.theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761": "2026-12-05",
@@ -933,6 +940,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/ahoracrypto"
+    }
+   ]
+  },
+  "ai2earn": {
+   "first_seen": "2026-12-07",
+   "name": "AI2Earn",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @AI2Earn_xyz (found by Grok): Raised $2M in Seed funding.",
+     "source": "Grok X search",
+     "url": "https://x.com/AI2Earn_xyz/status/2129815577221062780"
     }
    ]
   },
@@ -6744,6 +6763,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/edel"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @CryptoRank_VCs: Acquired Supanova, a Canton token launchpad and trading app with an integrated wallet",
+     "source": "X search",
+     "url": "https://x.com/CryptoRank_VCs/status/2129856807531356394"
     }
    ]
   },
@@ -9417,6 +9442,24 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/huma-finance"
+    }
+   ]
+  },
+  "humansignal": {
+   "first_seen": "2026-12-07",
+   "name": "HumanSignal",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @temitope_isola8: Product launch of HumanSignal",
+     "source": "X search",
+     "url": "https://x.com/temitope_isola8/status/2129847812925833588"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @temitope_isola8 (found by Grok): Launch of live app with x402 support for agents",
+     "source": "Grok X search",
+     "url": "https://x.com/temitope_isola8/status/2129847812925833588"
     }
    ]
   },
@@ -19065,6 +19108,12 @@
      "signal": "X post by @yohakujpn: x402 agent API marketplace went live and the app reached the top 10 AI agent dApps on BNB Chain, backed by YZi Labs",
      "source": "X search",
      "url": "https://x.com/yohakujpn/status/2128789073347399782"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @sonsakripto (found by Grok): Launch of x402 API Marketplace",
+     "source": "Grok X search",
+     "url": "https://x.com/sonsakripto/status/2129862981173346778"
     }
    ]
   },
@@ -20699,6 +20748,18 @@
     }
    ]
   },
+  "wafermap": {
+   "first_seen": "2026-12-07",
+   "name": "Wafermap",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @wafermap (found by Grok): Launch of integration between two x402 stacks on Robinhood Chain",
+     "source": "Grok X search",
+     "url": "https://x.com/wafermap/status/2129833295697289464"
+    }
+   ]
+  },
   "walapay": {
    "first_seen": "2026-12-05",
    "name": "Walapay",
@@ -21541,6 +21602,18 @@
     }
    ]
   },
+  "zerohash": {
+   "first_seen": "2026-12-07",
+   "name": "Zero Hash",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "Listed in Circle Alliance Directory",
+     "source": "Circle Alliance Directory",
+     "url": "https://partners.circle.com/partner/zero-hash"
+    }
+   ]
+  },
   "zesions": {
    "first_seen": "2026-12-05",
    "name": "ZESIONS",
@@ -21650,7 +21723,7 @@
    ]
   }
  },
- "last_run": "2026-12-07T08:12:39",
+ "last_run": "2026-12-07T09:03:50",
  "sources": {
   "Alliance": {
    "last_ok": "2026-12-07"
