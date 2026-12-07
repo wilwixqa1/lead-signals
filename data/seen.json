@@ -1,5 +1,37 @@
 {
- "alerts_seen": {},
+ "alerts_seen": {
+  "19b0a59440e958bb": "2026-12-07",
+  "211b6411a5ac3656": "2026-12-07",
+  "261b1d9836f13c51": "2026-12-07",
+  "28c3360b9151a5eb": "2026-12-07",
+  "28e6d049e087fd03": "2026-12-07",
+  "2ea9d398ee097dde": "2026-12-07",
+  "44ade502e03c8e9f": "2026-12-07",
+  "510d0e1f261962c2": "2026-12-07",
+  "55df86a19c901044": "2026-12-07",
+  "58c3c79dc1bdba2b": "2026-12-07",
+  "5df8260a0f348c2c": "2026-12-07",
+  "5e7ef6962cc9855c": "2026-12-07",
+  "638ac5ef5238cc3b": "2026-12-07",
+  "681ef1f55aa877a6": "2026-12-07",
+  "693d70fb10592a93": "2026-12-07",
+  "7125ac43fc067f5b": "2026-12-07",
+  "78315a00e4a86b27": "2026-12-07",
+  "7b6bcf00ef9f7e28": "2026-12-07",
+  "80a924f10aa9dd70": "2026-12-07",
+  "8d9555f46bbb2760": "2026-12-07",
+  "9c729cf54d27fcaf": "2026-12-07",
+  "ad7a3501698fa7d7": "2026-12-07",
+  "aec035bb0f53c0ab": "2026-12-07",
+  "b61be6cbfff2a849": "2026-12-07",
+  "dad51aa81b0ef7ad": "2026-12-07",
+  "ddc06876aee29ebc": "2026-12-07",
+  "e4281bf064830f0f": "2026-12-07",
+  "f91b5484d0e0f8a8": "2026-12-07",
+  "fb88cf4930e464ce": "2026-12-07",
+  "fd064c68262d5680": "2026-12-07",
+  "ffafaaafc6511d9c": "2026-12-07"
+ },
  "articles": {
   "https://a16zcrypto.com/posts/article/ai-writing-hallmarks-for-founders": "2026-12-05",
   "https://a16zcrypto.com/posts/article/building-networks-for-agents": "2026-12-05",
@@ -140,6 +172,7 @@
   "https://cointelegraph.com/markets/bitcoin-defends-50k-stocks-us-jobs-miss-nvidia-woes": "2026-12-05",
   "https://cointelegraph.com/markets/bitcoin-etf-assets-56-billion-quantum-fears": "2026-12-07",
   "https://cointelegraph.com/markets/bitcoin-price-developers-pledge-january-quantum-proposals": "2026-12-05",
+  "https://cointelegraph.com/markets/btc-price-rebounds-low-three-things-know-bitcoin-week": "2026-12-07",
   "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security": "2026-12-05",
   "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords": "2026-12-05",
   "https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses": "2026-12-05",
@@ -221,6 +254,7 @@
   "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks": "2026-12-06",
   "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai": "2026-12-06",
   "https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw": "2026-12-06",
+  "https://decrypt.co/384661/nsa-weighs-security-clearances-for-ai-cryptography-research-report": "2026-12-07",
   "https://decrypt.co/resources/what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding": "2026-12-06",
   "https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security": "2026-12-05",
   "https://finovate.com/3-top-takeaways-from-the-ecbs-progress-report-on-the-digital-euro": "2026-12-05",
@@ -240,9 +274,13 @@
   "https://fintech.global/2026/12/04/social-media-firms-face-ofcom-crackdown-on-scam-ads": "2026-12-05",
   "https://fintech.global/2026/12/04/three-awards-withheld-as-fincrime-judges-raise-the-bar": "2026-12-05",
   "https://fintech.global/2026/12/04/vivox-ai-taps-axel-weber-to-chair-its-advisory-board": "2026-12-05",
+  "https://fintech.global/2026/12/07/ahli-bank-bets-on-finscan-to-tame-real-time-payment-risk": "2026-12-07",
+  "https://fintech.global/2026/12/07/budget-limits-threaten-insurance-training-returns": "2026-12-07",
+  "https://fintech.global/2026/12/07/f5-moves-to-buy-zenity-as-ai-agent-risks-mount": "2026-12-07",
   "https://fintech.global/2026/12/07/fast-ai-answers-could-leave-compliance-teams-exposed": "2026-12-07",
   "https://fintech.global/2026/12/07/fed-opens-fednow-to-intermediaries-for-cross-border-flows": "2026-12-07",
   "https://fintech.global/2026/12/07/method-security-bets-140m-on-sovereign-cyber-defence": "2026-12-07",
+  "https://fintech.global/2026/12/07/redberry-prices-ai-agent-risk-with-new-liability-cover": "2026-12-07",
   "https://fintech.global/2026/12/07/the-costly-mistake-of-choosing-all-in-or-no-ai-in-compliance": "2026-12-07",
   "https://sifted.eu/articles/11-early-stage-belgian-startups-to-watch-according-to-vcs": "2026-12-05",
   "https://sifted.eu/articles/13-cybersecurity-startups-to-watch-according-to-vcs": "2026-12-05",
@@ -364,6 +402,7 @@
   "https://www.fintechfutures.com/blockchain-crypto-digital-assets/deutsche-bank-elliptic-partnership-institutional-digital-asset-custody": "2026-12-05",
   "https://www.fintechfutures.com/cloud-services/georgie-cog-the-cloud-exit-plan": "2026-12-05",
   "https://www.fintechfutures.com/credit-unions-building-societies/coventry-building-society-co-op-bank": "2026-12-05",
+  "https://www.fintechfutures.com/cross-border-payments/national-bank-of-canada-taps-wise-platform-for-international-payments-tech": "2026-12-07",
   "https://www.fintechfutures.com/cross-border-payments/wise-platform-selected-to-power-banco-do-brasils-new-multi-currency-accounts": "2026-12-05",
   "https://www.fintechfutures.com/financial-inclusion/world-banks-ifc-inks-record-7bn-credit-insurance-deal": "2026-12-05",
   "https://www.fintechfutures.com/financial-planning/bank-of-ireland-gimi-financial-literacy": "2026-12-05",
@@ -536,6 +575,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/1shot-api"
+    }
+   ]
+  },
+  "21x": {
+   "first_seen": "2026-12-07",
+   "name": "21X",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted a video arguing tokenizing a security alone doesn't make it better",
+     "source": "Sales Navigator alerts",
+     "url": ""
     }
    ]
   },
@@ -911,6 +962,18 @@
      "signal": "YC Fall 2026, team of 1",
      "source": "Y Combinator directory",
      "url": "https://www.ycombinator.com/companies/ageospatial"
+    }
+   ]
+  },
+  "agora": {
+   "first_seen": "2026-12-07",
+   "name": "Agora",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted that it is hiring for five open roles in December",
+     "source": "Sales Navigator alerts",
+     "url": ""
     }
    ]
   },
@@ -2164,6 +2227,18 @@
     }
    ]
   },
+  "auddaustraliandigitaldollar": {
+   "first_seen": "2026-12-07",
+   "name": "AUDD - Australian Digital Dollar",
+   "signals": [
+    {
+     "date": "2026-12-03",
+     "signal": "Shared an update on demand for local-currency digital money infrastructure",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "auditchain": {
    "first_seen": "2026-12-05",
    "name": "Auditchain Labs",
@@ -2513,6 +2588,18 @@
     }
    ]
   },
+  "bakuun": {
+   "first_seen": "2026-12-07",
+   "name": "Bakuun",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "Posted a team-building pilates outing photo",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "balancedtrust": {
    "first_seen": "2026-12-05",
    "name": "BalancedTrust",
@@ -2777,6 +2864,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/beetransfer"
+    }
+   ]
+  },
+  "belemcapital": {
+   "first_seen": "2026-12-07",
+   "name": "Belem Capital",
+   "signals": [
+    {
+     "date": "2026-12-01",
+     "signal": "Posted that it will take part in Luxembourg Blockchain Week, Dec 8-11",
+     "source": "Sales Navigator alerts",
+     "url": ""
     }
    ]
   },
@@ -4140,6 +4239,18 @@
     }
    ]
   },
+  "candleweb": {
+   "first_seen": "2026-12-07",
+   "name": "Candleweb",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @Candleweb_AI (found by Grok): launch",
+     "source": "Grok X search",
+     "url": "https://x.com/Candleweb_AI/status/2129848391639142792"
+    }
+   ]
+  },
   "canis": {
    "first_seen": "2026-12-05",
    "name": "Canis",
@@ -4403,6 +4514,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/centiiv"
+    }
+   ]
+  },
+  "centrifuge": {
+   "first_seen": "2026-12-07",
+   "name": "Centrifuge",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted a video on ~$164M net inflows into tokenized Treasuries this week",
+     "source": "Sales Navigator alerts",
+     "url": ""
     }
    ]
   },
@@ -7725,6 +7848,18 @@
     }
    ]
   },
+  "enterpay": {
+   "first_seen": "2026-12-07",
+   "name": "EnterPay",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted about a UAE in-store stablecoin (DDSC) pilot by Network International",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "envio": {
    "first_seen": "2026-12-05",
    "name": "Envio",
@@ -11026,6 +11161,18 @@
     }
    ]
   },
+  "justai": {
+   "first_seen": "2026-12-07",
+   "name": "JustAI",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "Posted that its Growth Lead is attending MediaPost Email Insider Summit Dec 6-9",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "justoken": {
    "first_seen": "2026-12-07",
    "name": "Justoken",
@@ -12432,6 +12579,18 @@
     }
    ]
   },
+  "lombardsystems": {
+   "first_seen": "2026-12-07",
+   "name": "Lombard Systems",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted that tokenization speeds collateral movement but doesn't change lender enforcement",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "longswipe": {
    "first_seen": "2026-12-05",
    "name": "Longswipe",
@@ -13049,6 +13208,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/mereey"
+    }
+   ]
+  },
+  "merge": {
+   "first_seen": "2026-12-07",
+   "name": "MERGE",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted a weekly roundup including Mercado Libre's Argentine banking license",
+     "source": "Sales Navigator alerts",
+     "url": ""
     }
    ]
   },
@@ -17339,6 +17510,18 @@
     }
    ]
   },
+  "rockawayx": {
+   "first_seen": "2026-12-07",
+   "name": "RockawayX",
+   "signals": [
+    {
+     "date": "2026-12-04",
+     "signal": "Posted a video on working with RWA issuers and providing liquidity",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "rocketdoctorai": {
    "first_seen": "2026-12-05",
    "name": "ROCKET DOCTOR AI INC.",
@@ -20210,6 +20393,18 @@
     }
    ]
   },
+  "theuniversityoftokyo": {
+   "first_seen": "2026-12-07",
+   "name": "The University of Tokyo",
+   "signals": [
+    {
+     "date": "2026-12-06",
+     "signal": "Posted a photo about a new optical-hardware physics-based AI approach",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "thousandtoken": {
    "first_seen": "2026-12-05",
    "name": "Thousand Token",
@@ -20222,6 +20417,18 @@
     }
    ]
   },
+  "thredd": {
+   "first_seen": "2026-12-07",
+   "name": "Thredd",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "In the news (Payments Wrap Up): Expanding its agentic commerce and stablecoin capabilities across Asia Pacific, to help issuers move from pilot to production.",
+     "source": "News search (Claude)",
+     "url": "https://www.paymentswrapup.com/p/kraken-parent-payward-wins-occ-approval"
+    }
+   ]
+  },
   "thunes": {
    "first_seen": "2026-12-05",
    "name": "Thunes",
@@ -20231,6 +20438,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/thunes"
+    },
+    {
+     "date": "2026-12-07",
+     "signal": "In the news (Builders in Fintech): Agreed to acquire Januar, adding MiCA-licensed stablecoin and euro payment rails. Deal terms were not seen.",
+     "source": "News search (Claude)",
+     "url": "https://newsletter.buildersinfintech.ai/p/weekly-update-161"
     }
    ]
   },
@@ -21058,6 +21271,18 @@
     }
    ]
   },
+  "unitedsiteservices": {
+   "first_seen": "2026-12-07",
+   "name": "United Site Services",
+   "signals": [
+    {
+     "date": "2026-12-05",
+     "signal": "Posted a jobsite safety/hazard awareness message",
+     "source": "Sales Navigator alerts",
+     "url": ""
+    }
+   ]
+  },
   "unlimit": {
    "first_seen": "2026-12-05",
    "name": "Unlimit",
@@ -21067,6 +21292,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/unlimit"
+    }
+   ]
+  },
+  "unnamedagentpaymentsprojectmystiquemide": {
+   "first_seen": "2026-12-07",
+   "name": "Unnamed agent-payments project (MystiqueMide)",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @MystiqueMide: Demoed an agent that handles the whole party payment flow, from guests abroad spraying money to settling vendors.",
+     "source": "X search",
+     "url": "https://x.com/MystiqueMide/status/2129834328381079881"
     }
    ]
   },
@@ -21369,6 +21606,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/velora"
+    }
+   ]
+  },
+  "veltri": {
+   "first_seen": "2026-12-07",
+   "name": "Veltri",
+   "signals": [
+    {
+     "date": "2026-12-07",
+     "signal": "X post by @PANONYGroup (found by Grok): Closed a new funding round at a $45M valuation (amount undisclosed).",
+     "source": "Grok X search",
+     "url": "https://x.com/PANONYGroup/status/2129832774819545163"
     }
    ]
   },
@@ -22775,212 +23024,213 @@
   }
  },
  "intake_files": {
+  "2026-12-07-sales-navigator-alerts.csv": "237ab1c8c4a1391d4ee4b83116576a3c00544d2601805fb3c0963ffbed265656",
   "2026-12-07-sales-navigator.csv": "d867321a917de7f70c658eaf31ee7a3ce40ce9b414c1d86f20fa84034fdd8935"
  },
- "last_run": "2026-12-07T10:31:27",
+ "last_run": "2026-12-07T10:58:42",
  "source_totals": {
   "Alliance": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Base blog": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Circle Alliance Directory": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "CoinDesk": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Cointelegraph": {
    "failed": 0,
-   "items": 1,
-   "runs": 2,
+   "items": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Cointelegraph business": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Cointelegraph stablecoin": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Colosseum blog": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Connecting the Dots in Fintech": {
    "failed": 2,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "DL News": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Decrypt": {
    "failed": 0,
-   "items": 0,
-   "runs": 2,
+   "items": 1,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "FinSMEs": {
-   "failed": 2,
+   "failed": 3,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "FinTech Global": {
    "failed": 0,
-   "items": 4,
-   "runs": 2,
+   "items": 8,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Finextra": {
-   "failed": 0,
+   "failed": 1,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Finovate blog": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Fintech Futures": {
    "failed": 0,
-   "items": 1,
-   "runs": 2,
+   "items": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "GlobeNewswire stablecoin": {
-   "failed": 2,
+   "failed": 3,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Grok X search": {
    "failed": 0,
-   "items": 1,
-   "runs": 2,
+   "items": 3,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Mastercard Start Path": {
-   "failed": 0,
+   "failed": 1,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "News search (Claude)": {
    "failed": 0,
-   "items": 20,
-   "runs": 2,
+   "items": 22,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "PYMNTS": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Payments Dive": {
    "failed": 0,
    "items": 2,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "SEC Form D filings": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Sifted": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Tearsheet": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "TechCrunch fintech": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "TechCrunch venture": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "The Block": {
    "failed": 0,
    "items": 2,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "The Paypers": {
-   "failed": 2,
+   "failed": 3,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "This Week in Fintech": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "X search": {
    "failed": 0,
-   "items": 1,
-   "runs": 2,
+   "items": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "Y Combinator directory": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "a16z CSX": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   },
   "a16z Speedrun": {
    "failed": 0,
    "items": 0,
-   "runs": 2,
+   "runs": 3,
    "since": "2026-12-07"
   }
  },
@@ -23010,7 +23260,7 @@
    "last_ok": "2026-12-07"
   },
   "Connecting the Dots in Fintech": {
-   "last_ok": "2026-12-05"
+   "last_ok": "2026-12-07"
   },
   "DL News": {
    "last_ok": "2026-12-07"
