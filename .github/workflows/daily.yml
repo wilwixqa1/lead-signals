@@ -5,10 +5,11 @@ on:
     # 11:00 UTC = 6:00 am New York in winter, 7:00 am in summer.
     - cron: "0 11 * * *"
   workflow_dispatch: {}
-  # Any change to run-now.txt starts a run straight away (used for tests).
+  # Any change to run-now.txt starts a run straight away (used for tests). So does a new or changed
+  # file in the intake folder, so a list dropped there is on the sheet within minutes.
   push:
     branches: [main]
-    paths: ["run-now.txt"]
+    paths: ["run-now.txt", "intake/**.csv"]
 
 permissions:
   contents: write
@@ -43,4 +44,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data out config/rubric_feedback.md
           git diff --cached --quiet || git commit -m "Daily run $(date -u +%F)"
+          git pull --rebase origin main
           git push

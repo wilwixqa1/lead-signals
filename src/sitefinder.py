@@ -18,6 +18,8 @@ MODEL = os.environ.get("SITE_FINDER_MODEL", "claude-haiku-5-5")
 BATCH = 4
 WORKERS = 4
 
+TAGS = re.compile(r"</?cite[^>]*>")  # citation markup that can appear inside a web-search answer
+
 PROMPT = """Find the official website of each company below. Each line gives the company's name and what it does,
 so you can tell it apart from other companies with a similar name.
 Reply with JSON only: [{"n": 1, "website": "https://..."}, ...]
@@ -113,10 +115,10 @@ def _provider_batch(api_key: str, batch: list[dict]) -> int:
         except (KeyError, ValueError, IndexError, TypeError):
             continue
         c["_provider_checked"] = True
-        provider = str(a.get("provider", "")).strip()
+        provider = TAGS.sub("", str(a.get("provider", ""))).strip()
         if provider:
             c["_provider_found"] = provider
-            c["_provider_evidence"] = f"{str(a.get('evidence', '')).strip()} ({str(a.get('url', '')).strip()})"
+            c["_provider_evidence"] = f"{TAGS.sub('', str(a.get('evidence', ''))).strip()} ({str(a.get('url', '')).strip()})"
             found += 1
     return found
 
@@ -263,6 +265,7 @@ def _research_batch(api_key: str, batch: list[dict], from_posts: bool = False, e
                 answers.append((extra, one))
     named = 0
     for c, a in answers:
+        a = {k: TAGS.sub("", v) if isinstance(v, str) else v for k, v in a.items()}
         company = str(a.get("company") or "").strip()
         what, stage = str(a.get("what") or "").strip(), str(a.get("stage") or "").strip()
         site = str(a.get("website") or "").strip()
