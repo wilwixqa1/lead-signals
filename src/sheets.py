@@ -38,10 +38,16 @@ class LeadsSheet:
         self.book = spreadsheet
         existing = {ws.title: ws for ws in self.book.worksheets()}
         self.tabs = {}
+        self.rearranged: list[str] = []
         for title, headers in TABS.items():
             ws = existing.get(title) or self.book.add_worksheet(title=title, rows=1000, cols=len(headers) + 2)
-            if ws.row_values(1) != headers:
-                ws.update(values=[headers], range_name="A1", value_input_option="RAW")
+            current = ws.row_values(1)
+            if current != headers:
+                if current and title in existing:
+                    self._rearrange(ws, headers)
+                    self.rearranged.append(title)
+                else:
+                    ws.update(values=[headers], range_name="A1", value_input_option="RAW")
                 ws.freeze(rows=1)
             self.tabs[title] = ws
         if "New leads" not in existing:
@@ -51,6 +57,33 @@ class LeadsSheet:
             for title, ws in existing.items():
                 if title not in TABS and not ws.get_all_values():
                     self.book.del_worksheet(ws)
+        elif "New leads" in self.rearranged:
+            # The sheet began life as an uploaded file with colours painted on single cells. Rows move
+            # on every update, so those are cleared once and replaced by rules that follow the text.
+            self._clear_painted_cells()
+            self._add_bucket_colours()
+
+    @staticmethod
+    def _rearrange(ws, headers: list[str]) -> None:
+        """Rewrite a tab whose columns are in an older order, matching each value to its column by name."""
+        values = ws.get_all_values()
+        was = values[0]
+        rows = [dict(zip(was, row + [""] * (len(was) - len(row)))) for row in values[1:]]
+        ws.clear()
+        if getattr(ws, "col_count", 10**9) < len(headers):
+            ws.resize(cols=len(headers) + 2)
+        ws.update(values=[headers] + [[r.get(h, "") for h in headers] for r in rows], range_name="A1", value_input_option="RAW")
+
+    def _clear_painted_cells(self) -> None:
+        requests = [
+            {"repeatCell": {"range": {"sheetId": self.tabs[title].id, "startRowIndex": 1}, "cell": {"userEnteredFormat": {}},
+                            "fields": "userEnteredFormat(backgroundColor,textFormat)"}}
+            for title in ("New leads", "Archive", "In outreach")
+        ]
+        try:
+            self.book.batch_update({"requests": requests})
+        except Exception as exc:  # noqa: BLE001 - appearance only
+            print(f"could not clear old cell colours: {type(exc).__name__}: {exc}")
 
     def _add_action_dropdown(self) -> None:
         ws = self.tabs["New leads"]
@@ -70,6 +103,38 @@ class LeadsSheet:
                 ]
             }
         )
+
+    def reload(self, candidates: list[dict], today: str) -> str:
+        """Replace the list with a freshly judged one, keeping everything Will has done.
+
+        Send and Skip choices are carried out first, as on a daily run. Leads in In outreach and
+        leads he skipped stay where they are. His notes on leads still in the inbox are kept.
+        Everything else in New leads, and every row the judge archived, is rebuilt from `candidates`.
+        """
+        inbox = self._records("New leads")
+        acted = [r for r in inbox if str(r.get("Action", "")).strip().lower() in ("send", "skip")]
+        notes = {r.get("Key", ""): r.get("Your note", "") for r in inbox if r not in acted and str(r.get("Your note", "")).strip()}
+        note, _ = self.sync([], today) if acted else ("", [])
+
+        outreach_keys = {r.get("Key", "") for r in self._records("In outreach")}
+        archive = self._records("Archive")
+        skipped = [r for r in archive if not str(r.get("Why archived", "")).startswith("Judge:")]
+        settled = outreach_keys | {r.get("Key", "") for r in skipped}
+
+        ws = self.tabs["Archive"]
+        ws.batch_clear([f"A2:{chr(64 + len(logic.ARCHIVE_HEADERS))}"])
+        if skipped:
+            ws.update(values=[[r.get(h, "") for h in logic.ARCHIVE_HEADERS] for r in skipped], range_name="A2", value_input_option="RAW")
+        self.tabs["New leads"].batch_clear([f"A2:{chr(64 + len(logic.NEW_HEADERS))}"])
+
+        fresh = [c for c in candidates if logic.candidate_to_row(c)["Key"] not in settled]
+        result, _ = self.sync(fresh, today)
+        if notes:
+            ws, col = self.tabs["New leads"], logic.NEW_HEADERS.index("Your note") + 1
+            for i, row in enumerate(self._records("New leads")):
+                if notes.get(row.get("Key", "")):
+                    ws.update_cell(i + 2, col, notes[row["Key"]])
+        return (note + "; then " if note else "") + "reloaded: " + result
 
     def _make_links_clickable(self, ws, rows: list[dict]) -> None:
         """Write the two link columns again as typed-in text, which Google turns into links.
