@@ -1,0 +1,107 @@
+"""Re-file every company under the current rubric, using the notes already on file.
+
+The cheap way to apply a rule change. rejudge.py reads every website again and searches the web
+again, which costs tens of dollars once the list is large. This reads nothing new: for each row it
+gives Claude what the company does and the notes written when its profile or website was read, and
+asks for the bucket and stage under the rubric as it stands now.
+
+Run with:  python -m src.refile
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import json
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+from . import judge
+from .keys import company_key
+from .run import COLUMNS, OUT, ROOT, load_filters
+
+BATCH = 15
+HEADER = """You are sorting sales leads under a rubric that has just been rewritten. For each company you have
+what it does, the signal that surfaced it, and notes an earlier reviewer wrote after reading its directory
+profile or website under OLDER rules. Use those notes for facts (what the product does, a provider, size,
+whether the site could be read). Ignore their conclusions: the rules they followed have been replaced.
+
+Reply with a JSON array only, one object per company, in the same order:
+{"n": <number>, "bucket": <one of %s>, "stage": "<Early, Growth, Large or Unknown>",
+ "provider": "<the wallet or custody provider it uses, 'in-house' if it built its own, or empty>",
+ "reason": "<one or two plain sentences: the facts that decide it>"}
+
+RUBRIC
+%s
+"""
+
+
+def main() -> int:
+    all_file = OUT / "candidates_all.csv"
+    with all_file.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    filters = load_filters()
+    competitors = {company_key(c) for c in filters.get("competitors", [])}
+    customers = {company_key(c) for c in filters.get("known_customers", [])}
+    before = collections.Counter(r["bucket"] for r in rows)
+
+    todo = []
+    for r in rows:
+        r.setdefault("stage", "")
+        key = company_key(r["company"]) if r["company"] else ""
+        if key and key in customers:
+            r["bucket"], r["reason"] = "Existing customer or partner", "On the customer list."
+        elif key and key in competitors:
+            r["bucket"], r["reason"] = "Competitor", "On the competitor list."
+        elif r["company"]:
+            todo.append(r)
+
+    header = HEADER % (json.dumps(judge.BUCKETS), judge._rubric(ROOT / "config"))
+    api_key = os.environ["ANTHROPIC_API_KEY"].strip()
+
+    def refile(batch: list[dict]) -> int:
+        lines = [
+            f"{i}. {r['company']}\n   what it does: {r['what_it_does'][:320]}\n   signal: {r['signal'][:160]} ({r['source']})"
+            f"\n   provider noted: {r['provider_mentioned'] or 'none'}\n   earlier notes: {r['reason'][:650]}"
+            for i, r in enumerate(batch, 1)
+        ]
+        done = 0
+        for a in judge._ask(api_key, header + "\nCOMPANIES\n" + "\n".join(lines)):
+            try:
+                r = batch[int(a["n"]) - 1]
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if a.get("bucket") not in judge.BUCKETS:
+                continue
+            earlier = r["reason"].split(" | Earlier notes: ")[0]
+            r["bucket"] = a["bucket"]
+            r["stage"] = a["stage"] if a.get("stage") in judge.STAGES else "Unknown"
+            r["provider_mentioned"] = str(a.get("provider") or "").strip() or r["provider_mentioned"]
+            r["reason"] = str(a.get("reason") or "").strip() + (f" | Earlier notes: {earlier[:260]}" if earlier else "")
+            done += 1
+        return done
+
+    batches = [todo[i : i + BATCH] for i in range(0, len(todo), BATCH)]
+    done, failed = 0, 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for future in [pool.submit(refile, b) for b in batches]:
+            try:
+                done += future.result()
+            except Exception as exc:  # noqa: BLE001 - a failed batch keeps its old buckets
+                failed += 1
+                print(f"batch failed: {type(exc).__name__}: {exc}")
+
+    with all_file.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore", restval="")
+        w.writeheader()
+        w.writerows(rows)
+    after = collections.Counter(r["bucket"] for r in rows)
+    print(f"{len(rows)} rows, {done} re-filed by Claude, {failed} batches failed")
+    for bucket in sorted(set(before) | set(after), key=lambda b: -after.get(b, 0)):
+        print(f"  {bucket:<32} before {before.get(bucket, 0):>5}   after {after.get(bucket, 0):>5}")
+    print("  stage:", collections.Counter(r.get("stage", "") for r in rows if r["bucket"] in judge.LEADS).most_common())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

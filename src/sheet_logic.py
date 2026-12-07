@@ -9,6 +9,7 @@ Rows are dicts keyed by the header names below.
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 
 from .keys import row_key
@@ -26,6 +27,7 @@ REJECT_BUCKETS = {
     "No use case", "Not a company", "Competitor", "Existing customer or partner",
     "Existing customer", "Has a provider or is a competitor",  # names used before 2026-12-07
 }
+FRESH_DAYS = 45
 STAGE_ORDER = {"Early": 0, "Unknown": 1, "": 1, "Growth": 2, "Large": 3}  # easiest cold outreach first
 BUCKET_ORDER = {"Good": 0, "Good, uses a competitor": 1, "Unsure": 2, "Unjudged": 3}
 
@@ -99,10 +101,21 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
             kept.append(row)
             by_key[key] = row
 
-    # Strongest first: leads with more than one signal, then by bucket, then early-stage before large, newest at the top of each group.
-    kept.sort(key=lambda r: str(r.get("Date found", "")), reverse=True)
+    # Strongest first: leads with more than one signal, then by bucket, then leads with a fresh event
+    # (a raise, launch or news in the last FRESH_DAYS days) before plain directory listings, then
+    # early-stage before large, newest at the top of each group.
+    def fresh(row: dict) -> int:
+        when = str(row.get("Signal date", ""))[:10]
+        try:
+            age = (dt.date.fromisoformat(today[:10]) - dt.date.fromisoformat(when)).days
+        except ValueError:
+            return 1  # no date: a listing, not an event
+        return 0 if age <= FRESH_DAYS else 1
+
+    kept.sort(key=lambda r: str(r.get("Signal date", "") or r.get("Date found", "")), reverse=True)
     kept.sort(key=lambda r: (
-        0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 4), STAGE_ORDER.get(r.get("Stage", ""), 1),
+        0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 4), fresh(r),
+        STAGE_ORDER.get(r.get("Stage", ""), 1),
     ))
     return {"new_leads": kept, "to_outreach": to_outreach, "to_archive": to_archive, "flags": flags, "feedback": feedback}
 

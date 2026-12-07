@@ -10,7 +10,7 @@ from src.sheets import LeadsSheet
 
 class FakeTab:
     def __init__(self, title, ident):
-        self.title, self.id, self.grid, self.frozen = title, ident, [], 0
+        self.title, self.id, self.grid, self.frozen, self.linked = title, ident, [], 0, []
 
     def get_all_values(self):
         return [list(r) for r in self.grid]
@@ -26,6 +26,14 @@ class FakeTab:
             self.grid.append([])
 
     def update(self, values, range_name, value_input_option=None):
+        if ":" in range_name:  # one column, written as typed-in text so Google makes it a link
+            assert value_input_option == "USER_ENTERED"
+            col, start = ord(range_name[0]) - 65, int(range_name[1:].split(":")[0]) - 1
+            for i, (value,) in enumerate(values):
+                assert value is None or value.startswith("http")
+                if value is not None:
+                    self.linked.append((start + i, col, value))
+            return
         assert value_input_option == "RAW"
         start = int(range_name[1:]) - 1
         self._ensure(start + len(values))
@@ -80,7 +88,7 @@ class SheetFlow(unittest.TestCase):
         book = FakeBook()
         sheet = LeadsSheet(book)
         self.assertEqual([t.title for t in book.tabs], ["New leads", "In outreach", "Archive", "Intake"])
-        self.assertEqual(len(book.validations), 1)
+        self.assertEqual(len(book.validations), 2)  # the Send/Skip dropdown and the bucket colours, set once
         new, outreach, archive, intake = (sheet.tabs[t] for t in ["New leads", "In outreach", "Archive", "Intake"])
 
         # Day 1: four candidates. The rejected one goes straight to Archive.
@@ -129,7 +137,7 @@ class SheetFlow(unittest.TestCase):
 
         # Opening the same sheet again must not rebuild headers or add a second dropdown.
         LeadsSheet(book)
-        self.assertEqual(len(book.validations), 1)
+        self.assertEqual(len(book.validations), 2)  # the Send/Skip dropdown and the bucket colours, set once
         self.assertEqual(new.grid[0], logic.NEW_HEADERS)
 
 

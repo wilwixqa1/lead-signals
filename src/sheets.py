@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 
 from . import sheet_logic as logic
+
+SAFE_LINK = re.compile(r"^https?://[^\s\"'<>]+$")
 
 TABS = {
     "New leads": logic.NEW_HEADERS,
@@ -43,6 +46,7 @@ class LeadsSheet:
             self.tabs[title] = ws
         if "New leads" not in existing:
             self._add_action_dropdown()
+            self._add_bucket_colours()
             # A brand-new Google Sheet starts with one empty tab; remove it so New leads opens first.
             for title, ws in existing.items():
                 if title not in TABS and not ws.get_all_values():
@@ -66,6 +70,50 @@ class LeadsSheet:
                 ]
             }
         )
+
+    def _make_links_clickable(self, ws, rows: list[dict]) -> None:
+        """Write the two link columns again as typed-in text, which Google turns into links.
+
+        Everything else stays RAW. Only plain web addresses are written this way; anything else
+        in those columns is left as it was, so no scraped text can ever run as a formula.
+        """
+        for header in ("Link", "Website"):
+            letter = chr(65 + logic.NEW_HEADERS.index(header))
+            column = []
+            for r in rows:
+                value = str(r.get(header, "")).strip()
+                column.append([value if SAFE_LINK.match(value) else None])  # None leaves the cell untouched
+            try:
+                ws.update(values=column, range_name=f"{letter}2:{letter}{len(rows) + 1}", value_input_option="USER_ENTERED")
+            except Exception as exc:  # noqa: BLE001 - links are a nicety; never lose the run over them
+                print(f"could not make the {header} column clickable: {type(exc).__name__}: {exc}")
+
+    def _add_bucket_colours(self) -> None:
+        """Colour the Bucket cell by category. Rules live on the column, so they survive every update."""
+        ws = self.tabs["New leads"]
+        col = logic.NEW_HEADERS.index("Bucket")
+        colours = {
+            "Good": (0.78, 0.94, 0.81), "Good, uses a competitor": (1.0, 0.90, 0.60), "Unsure": (0.93, 0.93, 0.93),
+        }
+        requests = [
+            {
+                "addConditionalFormatRule": {
+                    "index": 0,
+                    "rule": {
+                        "ranges": [{"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": col, "endColumnIndex": col + 1}],
+                        "booleanRule": {
+                            "condition": {"type": "TEXT_EQ", "values": [{"userEnteredValue": name}]},
+                            "format": {"backgroundColor": {"red": r, "green": g, "blue": b}},
+                        },
+                    },
+                }
+            }
+            for name, (r, g, b) in colours.items()
+        ]
+        try:
+            self.book.batch_update({"requests": requests})
+        except Exception as exc:  # noqa: BLE001 - colours are a nicety
+            print(f"could not add bucket colours: {type(exc).__name__}: {exc}")
 
     def _records(self, title: str) -> list[dict]:
         values = self.tabs[title].get_all_values()
@@ -106,7 +154,10 @@ class LeadsSheet:
         body = [[r.get(h, "") for h in logic.NEW_HEADERS] for r in plan["new_leads"]]
         ws.batch_clear([f"A2:{chr(64 + len(logic.NEW_HEADERS))}"])
         if body:
+            if getattr(ws, "row_count", 10**9) < len(body) + 50:
+                ws.resize(rows=len(body) + 500)  # a new tab has 1,000 rows; the list can be longer
             ws.update(values=body, range_name="A2", value_input_option="RAW")
+            self._make_links_clickable(ws, plan["new_leads"])
 
         note = (
             f"sheet updated: {len(plan['new_leads'])} in New leads, {len(plan['to_outreach'])} sent to In outreach, "
