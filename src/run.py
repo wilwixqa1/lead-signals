@@ -89,6 +89,43 @@ def triage_company(item: dict, filters: dict) -> tuple[bool, str]:
     return True, ""
 
 
+def file_headline_companies(candidates: list[dict], state: dict, filters: dict, today: str) -> None:
+    """Give companies found through a headline the same treatment as companies from any other source.
+
+    The judge step turns a headline into the company behind it. Here that company is checked against
+    the competitor and customer lists, entered in the seen list (so a later source naming it shows up
+    as a second signal), and two headlines about the same company are merged into one row.
+    """
+    competitors = {company_key(c) for c in filters.get("competitors", [])}
+    customers = {company_key(c) for c in filters.get("known_customers", [])}
+    first_row: dict[str, dict] = {}
+    for c in [c for c in candidates if c.get("_from_headline")]:
+        key = company_key(c["company"])
+        if not key:
+            continue
+        mine = f"{c['source']} ({c['headline']})"
+        if key in first_row:  # a second headline about the same company in this run
+            first = first_row[key]
+            first["repeat_signal"] = (first["repeat_signal"] + "; " if first["repeat_signal"] else "yes: also ") + mine
+            candidates.remove(c)
+            continue
+        first_row[key] = c
+        if key in competitors:
+            c["bucket"], c["reason"] = "Competitor", "On the competitor list."
+        elif key in customers:
+            c["bucket"], c["reason"] = "Existing customer", "On the customer list."
+        signal = {"source": c["source"], "signal": c["signal"], "date": c["signal_date"] or today, "url": c["link"]}
+        known = state["companies"].get(key)
+        if known:
+            earlier = [s for s in known["signals"] if s["url"] != c["link"]]
+            if earlier:
+                c["repeat_signal"] = "yes: also " + "; ".join(f"{s['source']} ({s['signal']})" for s in earlier)
+            if not any(s["url"] == c["link"] for s in known["signals"]):
+                known["signals"].append(signal)
+        else:
+            state["companies"][key] = {"name": c["company"], "first_seen": today, "signals": [signal]}
+
+
 def load_filters() -> dict:
     filters = yaml.safe_load((ROOT / "config" / "filters.yaml").read_text())
     # Customer names can also come from a secret, so they need not sit in a public file.
@@ -246,6 +283,7 @@ def run(only: str | None, dry_run: bool) -> int:
             sheet, sheet_note = None, f"FAILED to open the sheet: {type(exc).__name__}: {exc}"
 
     judged_note = judge.assess(candidates, ROOT / "config")
+    file_headline_companies(candidates, state, filters, today)
     # A headline the judge found irrelevant is noise, not a rejected lead: it goes to the
     # dropped list for auditing and never reaches the sheet. Rejected companies do reach the Archive tab.
     noise = [c for c in candidates if c["kind"] == "article" and c["bucket"] == "No use case"]
