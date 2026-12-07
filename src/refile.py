@@ -5,7 +5,9 @@ again, which costs tens of dollars once the list is large. This reads nothing ne
 gives Claude what the company does and the notes written when its profile or website was read, and
 asks for the bucket and stage under the rubric as it stands now.
 
-Run with:  python -m src.refile
+Run with:  python -m src.refile            every company
+           python -m src.refile missing    only good leads that have no priority yet
+           python -m src.refile unsure     only the rows now filed as Unsure
 """
 from __future__ import annotations
 
@@ -28,6 +30,7 @@ whether the site could be read). Ignore their conclusions: the rules they follow
 
 Reply with a JSON array only, one object per company, in the same order:
 {"n": <number>, "bucket": <one of %s>, "stage": "<Early, Growth, Large or Unknown>",
+ "priority": "<A, B or C for a good lead, else empty>", "funding": "<what the notes say about money raised, or 'not found'>",
  "provider": "<the wallet or custody provider it uses, 'in-house' if it built its own, or empty>",
  "reason": "<one or two plain sentences: the facts that decide it>"}
 
@@ -36,7 +39,7 @@ RUBRIC
 """
 
 
-def main() -> int:
+def main(only_missing: bool = False, only_unsure: bool = False) -> int:
     all_file = OUT / "candidates_all.csv"
     with all_file.open(newline="") as f:
         rows = list(csv.DictReader(f))
@@ -47,7 +50,8 @@ def main() -> int:
 
     todo = []
     for r in rows:
-        r.setdefault("stage", "")
+        for field in ("stage", "priority", "funding"):
+            r[field] = r.get(field) or ""
         key = company_key(r["company"]) if r["company"] else ""
         if key and key in customers:
             r["bucket"], r["reason"] = "Existing customer or partner", "On the customer list."
@@ -55,6 +59,10 @@ def main() -> int:
             r["bucket"], r["reason"] = "Competitor", "On the competitor list."
         elif r["company"]:
             todo.append(r)
+    if only_missing:
+        todo = [r for r in todo if r["bucket"] in judge.LEADS and not r["priority"]]
+    if only_unsure:
+        todo = [r for r in todo if r["bucket"] == "Unsure"]
 
     header = HEADER % (json.dumps(judge.BUCKETS), judge._rubric(ROOT / "config"))
     api_key = os.environ["ANTHROPIC_API_KEY"].strip()
@@ -76,20 +84,31 @@ def main() -> int:
             earlier = r["reason"].split(" | Earlier notes: ")[0]
             r["bucket"] = a["bucket"]
             r["stage"] = a["stage"] if a.get("stage") in judge.STAGES else "Unknown"
+            r["priority"] = a["priority"] if a.get("priority") in judge.PRIORITIES and r["bucket"] in judge.LEADS else ""
+            r["funding"] = str(a.get("funding") or "").strip() or "not found"
             r["provider_mentioned"] = str(a.get("provider") or "").strip() or r["provider_mentioned"]
             r["reason"] = str(a.get("reason") or "").strip() + (f" | Earlier notes: {earlier[:260]}" if earlier else "")
+            r["_done"] = True
             done += 1
         return done
 
-    batches = [todo[i : i + BATCH] for i in range(0, len(todo), BATCH)]
     done, failed = 0, 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        for future in [pool.submit(refile, b) for b in batches]:
-            try:
-                done += future.result()
-            except Exception as exc:  # noqa: BLE001 - a failed batch keeps its old buckets
-                failed += 1
-                print(f"batch failed: {type(exc).__name__}: {exc}")
+    # A long answer can be cut off, which loses the whole batch. Whatever is missed goes round
+    # again in smaller batches.
+    for size in (BATCH, 6, 3):
+        for r in todo:
+            r.pop("_done", None)
+        batches = [todo[i : i + size] for i in range(0, len(todo), size)]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for future in [pool.submit(refile, b) for b in batches]:
+                try:
+                    done += future.result()
+                except Exception as exc:  # noqa: BLE001 - a failed batch keeps its old buckets
+                    failed += 1
+                    print(f"batch failed: {type(exc).__name__}: {exc}")
+        todo = [r for r in todo if not r.get("_done")]
+        if not todo:
+            break
 
     with all_file.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore", restval="")
@@ -99,9 +118,10 @@ def main() -> int:
     print(f"{len(rows)} rows, {done} re-filed by Claude, {failed} batches failed")
     for bucket in sorted(set(before) | set(after), key=lambda b: -after.get(b, 0)):
         print(f"  {bucket:<32} before {before.get(bucket, 0):>5}   after {after.get(bucket, 0):>5}")
+    print("  priority:", collections.Counter(r.get("priority", "") for r in rows if r["bucket"] in judge.LEADS).most_common())
     print("  stage:", collections.Counter(r.get("stage", "") for r in rows if r["bucket"] in judge.LEADS).most_common())
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(only_missing="missing" in sys.argv[1:], only_unsure="unsure" in sys.argv[1:]))

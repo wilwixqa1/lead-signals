@@ -15,7 +15,7 @@ import re
 from .keys import row_key
 
 NEW_HEADERS = [
-    "Action", "Company", "Bucket", "Provider named", "Stage", "Signal", "What it does", "Link", "Website", "Your note",
+    "Action", "Company", "Priority", "Bucket", "Provider named", "Stage", "Funding", "Signal", "What it does", "Link", "Website", "Your note",
     "Source", "Signal date", "Date found", "Reason", "Other signals", "Headline", "Key",
 ]
 OUTREACH_HEADERS = ["New signal since sent"] + NEW_HEADERS[1:] + ["Moved on"]
@@ -28,7 +28,6 @@ REJECT_BUCKETS = {
     "Existing customer", "Has a provider or is a competitor",  # names used before 2026-12-07
 }
 FRESH_DAYS = 45
-STAGE_ORDER = {"Early": 0, "Unknown": 1, "": 1, "Growth": 2, "Large": 3}  # easiest cold outreach first
 BUCKET_ORDER = {"Good": 0, "Good, uses a competitor": 1, "Unsure": 2, "Unjudged": 3}
 
 
@@ -48,6 +47,8 @@ def candidate_to_row(c: dict) -> dict:
         "Website": c.get("website", ""),
         "Provider named": c.get("provider_mentioned", ""),
         "Stage": c.get("stage") or "",
+        "Priority": c.get("priority") or "",
+        "Funding": c.get("funding") or "",
         "Other signals": c.get("repeat_signal", "").removeprefix("yes: also ").strip(),
         "Headline": c.get("headline", ""),
         "Key": row_key(c.get("company", ""), c.get("link", "")),
@@ -101,9 +102,14 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
             kept.append(row)
             by_key[key] = row
 
-    # Strongest first: leads with more than one signal, then by bucket, then leads with a fresh event
-    # (a raise, launch or news in the last FRESH_DAYS days) before plain directory listings, then
-    # early-stage before large, newest at the top of each group.
+    # Best first. Good leads by priority (A, then B, then C), then Unsure. Inside each level: leads with
+    # more than one signal, then leads with a fresh event (a raise, launch or news in the last
+    # FRESH_DAYS days) before plain directory listings, then the newest.
+    def level(row: dict) -> float:
+        if row.get("Bucket") in BUCKET_ORDER and BUCKET_ORDER[row["Bucket"]] <= 1:
+            return {"A": 0, "B": 1, "C": 2}.get(str(row.get("Priority", "")).strip(), 1.5)
+        return 3 if row.get("Bucket") == "Unsure" else 4
+
     def fresh(row: dict) -> int:
         when = str(row.get("Signal date", ""))[:10]
         try:
@@ -113,10 +119,7 @@ def plan_sync(new_leads: list[dict], candidates: list[dict], outreach_keys: set[
         return 0 if age <= FRESH_DAYS else 1
 
     kept.sort(key=lambda r: str(r.get("Signal date", "") or r.get("Date found", "")), reverse=True)
-    kept.sort(key=lambda r: (
-        0 if r.get("Other signals") else 1, BUCKET_ORDER.get(r.get("Bucket", ""), 4), fresh(r),
-        STAGE_ORDER.get(r.get("Stage", ""), 1),
-    ))
+    kept.sort(key=lambda r: (level(r), 0 if r.get("Other signals") else 1, fresh(r), BUCKET_ORDER.get(r.get("Bucket", ""), 4)))
     return {"new_leads": kept, "to_outreach": to_outreach, "to_archive": to_archive, "flags": flags, "feedback": feedback}
 
 

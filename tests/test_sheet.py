@@ -18,7 +18,7 @@ class FakeTab:
     def row_values(self, n):
         return list(self.grid[n - 1]) if len(self.grid) >= n else []
 
-    def freeze(self, rows=0):
+    def freeze(self, rows=0, cols=0):
         self.frozen = rows
 
     def _ensure(self, rows):
@@ -51,8 +51,11 @@ class FakeTab:
         line[col - 1] = value
 
     def batch_clear(self, ranges):
-        assert ranges == ["A2:Q"]
+        assert ranges == ["A2:" + chr(64 + len(logic.NEW_HEADERS))]
         del self.grid[1:]
+
+    def clear(self):
+        self.grid = []
 
     def set(self, row, header, value):  # what Will does by hand in the sheet
         self.update_cell(row, self.grid[0].index(header) + 1, value)
@@ -72,6 +75,9 @@ class FakeBook:
 
     def del_worksheet(self, ws):
         self.tabs.remove(ws)
+
+    def fetch_sheet_metadata(self, params=None):
+        return {"sheets": []}
 
     def batch_update(self, body):
         self.validations.append(body)
@@ -98,15 +104,15 @@ class SheetFlow(unittest.TestCase):
             cand("WalletCo", bucket="Competitor"),
             cand("Twice Inc", bucket="Unjudged", repeat="yes: also Y Combinator directory (YC Fall 2026, team of 4)"),
         ], "2026-12-05")
-        names = [r[1] or r[15] for r in new.grid[1:]]
-        self.assertEqual(names, ["Twice Inc", "Acme", "Payroll startup raises seed for stablecoin payouts"])  # two signals first
+        names = [r[1] or r[logic.NEW_HEADERS.index("Headline")] for r in new.grid[1:]]
+        self.assertEqual(names, ["Acme", "Payroll startup raises seed for stablecoin payouts", "Twice Inc"])  # good leads, then unsure, then unjudged
         self.assertEqual([r[0] for r in archive.grid[1:]], ["Judge: Competitor"])
         self.assertEqual(feedback, [])
 
         # Will sends Acme, skips the article with a reason, and adds a company by hand.
-        new.set(3, "Action", "Send")
-        new.set(4, "Action", "Skip")
-        new.set(4, "Your note", "too big, already public")
+        new.set(2, "Action", "Send")
+        new.set(3, "Action", "Skip")
+        new.set(3, "Your note", "too big, already public")
         intake.append_rows([["https://www.new-pay.io", "met at an event", ""], ["Already Done", "", "Picked up 2026-12-01"]], value_input_option="RAW")
 
         # Day 2
@@ -125,15 +131,15 @@ class SheetFlow(unittest.TestCase):
         self.assertEqual(len(feedback), 1)
         self.assertIn("too big, already public", feedback[0])
         names = [r[1] for r in new.grid[1:]]
-        self.assertEqual(names, ["Twice Inc", "Delta"])                                                   # the inbox holds only what is untouched
-        self.assertIn("CoinDesk (launch)", new.grid[1][logic.NEW_HEADERS.index("Other signals")])
+        self.assertEqual(names, ["Delta", "Twice Inc"])                                                   # the inbox holds only what is untouched
+        self.assertIn("CoinDesk (launch)", new.grid[2][logic.NEW_HEADERS.index("Other signals")])
         self.assertIn("1 sent to In outreach", note)
 
         # Day 3: another signal on Acme, which has been in outreach since yesterday.
         sheet.sync([cand("Acme", source="The Block", signal="launch", day="2026-12-07")], "2026-12-07")
         self.assertEqual(outreach.grid[1][0], "2026-12-07: The Block (launch)")
         self.assertEqual(len(outreach.grid), 2)
-        self.assertEqual([r[1] for r in new.grid[1:]], ["Twice Inc", "Delta"])
+        self.assertEqual([r[1] for r in new.grid[1:]], ["Delta", "Twice Inc"])
 
         # Opening the same sheet again must not rebuild headers or add a second dropdown.
         LeadsSheet(book)

@@ -10,12 +10,13 @@ Run with:  python -m src.load_sheet     (or change load-sheet-now.txt on GitHub)
 from __future__ import annotations
 
 import csv
+import json
 import sys
 import traceback
 
 from . import sheets
 from .collectors import now_utc
-from .run import OUT
+from .run import OUT, ROOT
 
 
 def main() -> int:
@@ -27,7 +28,12 @@ def main() -> int:
         else:
             with (OUT / "candidates_all.csv").open(newline="") as f:
                 candidates = list(csv.DictReader(f))
-            text = sheet.reload(candidates, now_utc().strftime("%Y-%m-%d"))
+            today = now_utc().strftime("%Y-%m-%d")
+            text = sheet.reload(candidates, today)
+            state = json.loads((ROOT / "data" / "seen.json").read_text()) if (ROOT / "data" / "seen.json").exists() else {}
+            status_file = OUT / "source_status.json"
+            status = json.loads(status_file.read_text()) if status_file.exists() else {}
+            sheet.write_stats(today, state.get("source_totals", {}), [{"source": k, "status": v} for k, v in status.items()])
             if sheet.rearranged:
                 text += f". Columns put in the current order on: {', '.join(sheet.rearranged)}"
     except Exception:  # noqa: BLE001 - written to the report so the cause can be read afterwards

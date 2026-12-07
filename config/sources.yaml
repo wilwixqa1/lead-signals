@@ -2,6 +2,7 @@
 #   type: rss | defillama | yc | sec_form_d | directory | page_watch | x_search | grok_x_search
 #   priority: P0 | P1 | P2 (same ranking as the Lead Sources Registry sheet)
 #   enabled: false keeps a source listed but skipped
+#   group: sources with the same group are one line on the Stats tab (default: the source's own name)
 # Addresses marked "unconfirmed" are best guesses; out/health.md shows after each
 # run which ones answered, so fix the address here when one is reported FAILED.
 
@@ -24,6 +25,7 @@ sources:
 
   # ---------- Cohorts ----------
   - name: Y Combinator directory
+    group: Y Combinator
     type: yc
     url: https://yc-oss.github.io/api/companies/all.json
     segment: both
@@ -52,11 +54,13 @@ sources:
     segment: crypto
     priority: P0
   - name: Cointelegraph stablecoin
+    group: Cointelegraph
     type: rss
     url: https://cointelegraph.com/rss/tag/stablecoin
     segment: crypto
     priority: P0
   - name: Cointelegraph business
+    group: Cointelegraph
     type: rss
     url: https://cointelegraph.com/rss/tag/business
     segment: crypto
@@ -89,11 +93,13 @@ sources:
     segment: fintech
     priority: P0
   - name: TechCrunch fintech # unconfirmed
+    group: TechCrunch
     type: rss
     url: https://techcrunch.com/category/fintech/feed/
     segment: both
     priority: P0
   - name: TechCrunch venture # unconfirmed
+    group: TechCrunch
     type: rss
     url: https://techcrunch.com/category/venture/feed/
     segment: both
@@ -212,6 +218,7 @@ sources:
   #    (number of searches) x (max_posts_per_search) x $0.005. A normal day is far below that:
   #    together these searches match about 600 posts a week, roughly $3.
   - name: X search
+    group: X search (X API)
     type: x_search
     segment: both
     priority: P0
@@ -251,6 +258,7 @@ sources:
   # 2. Grok does the searching. Each question below is one request to Grok.
   #    max_cost_usd stops the source for the day once that much has been spent.
   - name: Grok X search
+    group: X search (Grok)
     type: grok_x_search
     segment: both
     priority: P0

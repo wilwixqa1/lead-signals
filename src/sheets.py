@@ -12,6 +12,7 @@ import os
 import re
 
 from . import sheet_logic as logic
+from . import stats
 
 SAFE_LINK = re.compile(r"^https?://[^\s\"'<>]+$")
 
@@ -136,6 +137,15 @@ class LeadsSheet:
                     ws.update_cell(i + 2, col, notes[row["Key"]])
         return (note + "; then " if note else "") + "reloaded: " + result
 
+    def write_stats(self, today: str, totals: dict, health: list[dict] | None = None) -> None:
+        """Rewrite the Stats tab from scratch. It belongs to the script; nothing typed there is kept."""
+        table = stats.build(today, totals, health, self._records("In outreach"), self._records("Archive"))
+        existing = {ws.title: ws for ws in self.book.worksheets()}
+        ws = existing.get("Stats") or self.book.add_worksheet(title="Stats", rows=100, cols=len(stats.HEADERS) + 2)
+        ws.clear()
+        ws.update(values=table, range_name="A1", value_input_option="RAW")
+        ws.freeze(rows=2, cols=1)
+
     def _make_links_clickable(self, ws, rows: list[dict]) -> None:
         """Write the two link columns again as typed-in text, which Google turns into links.
 
@@ -154,31 +164,42 @@ class LeadsSheet:
                 print(f"could not make the {header} column clickable: {type(exc).__name__}: {exc}")
 
     def _add_bucket_colours(self) -> None:
-        """Colour the Bucket cell by category. Rules live on the column, so they survive every update."""
+        """Colour the Priority and Bucket cells. Rules live on the column, so they survive every update.
+
+        Any colour rules already on the tab are removed first, so the columns can move without
+        leaving stale rules behind.
+        """
         ws = self.tabs["New leads"]
-        col = logic.NEW_HEADERS.index("Bucket")
+        requests = []
+        try:
+            meta = self.book.fetch_sheet_metadata(params={"fields": "sheets(properties(sheetId),conditionalFormats)"})
+            mine = next((sh for sh in meta.get("sheets", []) if sh["properties"]["sheetId"] == ws.id), {})
+            requests += [{"deleteConditionalFormatRule": {"sheetId": ws.id, "index": 0}} for _ in mine.get("conditionalFormats", [])]
+        except Exception as exc:  # noqa: BLE001 - appearance only
+            print(f"could not read existing colour rules: {type(exc).__name__}: {exc}")
         colours = {
-            "Good": (0.78, 0.94, 0.81), "Good, uses a competitor": (1.0, 0.90, 0.60), "Unsure": (0.93, 0.93, 0.93),
+            "Priority": {"A": (0.42, 0.80, 0.52), "B": (0.78, 0.94, 0.81), "C": (0.93, 0.93, 0.93)},
+            "Bucket": {"Good": (0.78, 0.94, 0.81), "Good, uses a competitor": (1.0, 0.90, 0.60), "Unsure": (0.93, 0.93, 0.93)},
         }
-        requests = [
-            {
-                "addConditionalFormatRule": {
-                    "index": 0,
-                    "rule": {
-                        "ranges": [{"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": col, "endColumnIndex": col + 1}],
-                        "booleanRule": {
-                            "condition": {"type": "TEXT_EQ", "values": [{"userEnteredValue": name}]},
-                            "format": {"backgroundColor": {"red": r, "green": g, "blue": b}},
+        for header, values in colours.items():
+            col = logic.NEW_HEADERS.index(header)
+            for text, (r, g, b) in values.items():
+                requests.append({
+                    "addConditionalFormatRule": {
+                        "index": 0,
+                        "rule": {
+                            "ranges": [{"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": col, "endColumnIndex": col + 1}],
+                            "booleanRule": {
+                                "condition": {"type": "TEXT_EQ", "values": [{"userEnteredValue": text}]},
+                                "format": {"backgroundColor": {"red": r, "green": g, "blue": b}},
+                            },
                         },
-                    },
-                }
-            }
-            for name, (r, g, b) in colours.items()
-        ]
+                    }
+                })
         try:
             self.book.batch_update({"requests": requests})
         except Exception as exc:  # noqa: BLE001 - colours are a nicety
-            print(f"could not add bucket colours: {type(exc).__name__}: {exc}")
+            print(f"could not add colours: {type(exc).__name__}: {exc}")
 
     def _records(self, title: str) -> list[dict]:
         values = self.tabs[title].get_all_values()

@@ -26,6 +26,7 @@ WORKERS = 8
 POST_LINK = re.compile(r"https?://(www\.)?(x|twitter)\.com/")
 BUCKETS = ["Good", "Good, uses a competitor", "Existing customer or partner", "Unsure", "Competitor", "No use case", "Not a company"]
 STAGES = ["Early", "Growth", "Large", "Unknown"]
+PRIORITIES = ["A", "B", "C"]
 LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the second names the provider to displace
 
 FIRST_PASS = """You are screening sales leads. This is a quick first pass on a one-line description.
@@ -36,7 +37,8 @@ its website will be read before the final decision.
 Reply with a JSON array only, one object per candidate, in the same order:
 {"n": <number>, "bucket": <one of %s>, "company": "<the company that is the lead, or empty if the headline names none>",
  "what_it_does": "<one plain sentence>", "provider": "<wallet or custody provider named, or empty>",
- "stage": "<Early, Growth, Large or Unknown>", "reason": "<one sentence>"}
+ "stage": "<Early, Growth, Large or Unknown>", "priority": "<A, B or C for a good lead, else empty>",
+ "funding": "<what the text says about money raised, or 'not found'>", "reason": "<one sentence>"}
 
 RUBRIC
 %s
@@ -60,6 +62,7 @@ Reply with a JSON array only, one object per candidate, in the same order:
 {"n": <number>, "bucket": <one of %s>, "company": "<the company that is the lead>",
  "what_it_does": "<one plain sentence, from the website>", "provider": "<wallet or custody provider it uses, or empty>",
  "website": "<the company's website if the evidence gives one, else empty>", "stage": "<Early, Growth, Large or Unknown>",
+ "priority": "<A, B or C for a good lead, else empty>", "funding": "<round, amount, date and lead investor from the evidence, or 'not found'>",
  "reason": "<one or two sentences citing the evidence>"}
 
 RUBRIC
@@ -130,6 +133,9 @@ def _run_pass(candidates: list[dict], header: str, with_evidence: bool, batch_si
             c["website"] = c.get("website") or str(a.get("website", ""))
             if a.get("stage") in STAGES:
                 c["stage"] = a["stage"]
+            c["priority"] = a["priority"] if a.get("priority") in PRIORITIES and c["bucket"] in LEADS else ""
+            if str(a.get("funding") or "").strip():
+                c["funding"] = str(a["funding"]).strip()
             c["reason"] = str(a.get("reason", ""))
             done += 1
         return done
@@ -220,6 +226,8 @@ def apply_provider_check(finalists: list[dict]) -> str:
             is_customer = "turnkey" in provider.lower()
             c["bucket"] = "Existing customer or partner" if is_customer else "Good, uses a competitor"
             c["provider_mentioned"] = provider
+            if is_customer:
+                c["priority"] = ""
             lead_in = "Existing Turnkey customer. " if is_customer else f"Uses {provider}. "
             c["reason"] = lead_in + c.get("_provider_evidence", "") + " | Before that check: " + c["reason"]
         elif c.get("_provider_checked"):

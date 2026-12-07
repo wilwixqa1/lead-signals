@@ -75,14 +75,39 @@ BUCKETS
   A hackathon entry, a testnet demo, a weekend build, or a token, DAO or protocol with no team to sell to.
 
 "Unsure"
-  The evidence does not say enough to answer the one question, or the website could not be read.
-  Say exactly what is missing.
+  Only when the evidence does not show what the product IS: the website could not be read and the
+  description is too thin to place the company in any category above. Say exactly what is missing.
+  Do NOT use "Unsure" because the evidence fails to say who creates the wallets or who signs. If the
+  product belongs to one of the WHO BUYS categories, it is "Good" (or "Good, uses a competitor"), and the
+  PRIORITY level carries the doubt: a funded company whose need is plausible but not shown is "B".
+  Example: a startup that just raised a seed round for an on-chain trading venue, a stablecoin FX API or
+  a settlement network is "Good", priority "A" or "B", even if nothing read says how it handles keys.
 
 STAGE (a separate field, never a reason to reject)
 Give one of: "Early" (pre-seed to Series A, or a small team), "Growth" (Series B and later, or clearly
 scaled), "Large" (public company, bank, major exchange, top-tier blockchain, household name), "Unknown".
 Early companies are the easiest cold outreach, right after a raise and before infrastructure is chosen,
 but Turnkey also sells to Growth and Large companies (Flutterwave, Wealthsimple, Lightspark, Anchorage).
+
+PRIORITY (only for "Good" and "Good, uses a competitor"; leave empty for every other bucket)
+Not every good lead is worth the same effort. Two things decide the level: how clear the need is, and
+whether the company can pay for an enterprise plan.
+"A"  The need is clear (the product creates wallets or signs today, or the company is launching one that
+     will) AND there is evidence of money: a disclosed funding round of seed size or larger, named
+     investors, real revenue or volume, or a Growth or Large company with a specific on-chain product or
+     launch. Worth a personal, hand-written email.
+"B"  A real company with a live product and a clear need, but small: funding not found or pre-seed only,
+     a tiny team. Or a funded company whose need is plausible but not shown. Automated outreach.
+"C"  A use case on paper only: no funding found and little sign of a team or a live product; a
+     hackathon-style or testnet project; an app or protocol where users bring their own wallet and nothing
+     suggests that will change; a token-first project; a large company that only appeared in a general news
+     story with no specific wallet or signing project. Watch it, do not contact it yet.
+A listing in a directory (Circle's, for example) is not evidence of funding. A place in an accelerator
+batch (YC, a16z) is evidence of some funding: at least "B".
+
+FUNDING (a separate field)
+What the evidence says about money raised: round, amount, date, lead investor. If the evidence says
+nothing, write "not found". Never guess.
 
 HOW TO USE THE EVIDENCE
 - Provider names found in the site's code are strong evidence the company uses that provider.

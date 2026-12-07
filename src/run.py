@@ -29,7 +29,7 @@ OUT = ROOT / "out"
 
 COLUMNS = [
     "date_found", "bucket", "company", "what_it_does", "source", "signal", "signal_date",
-    "link", "website", "provider_mentioned", "stage", "reason", "headline", "kind", "backfill", "repeat_signal",
+    "link", "website", "provider_mentioned", "stage", "priority", "funding", "reason", "headline", "kind", "backfill", "repeat_signal",
 ]
 
 # How far back each source type looks the first time it runs (days).
@@ -204,20 +204,25 @@ def run(only: str | None, dry_run: bool) -> int:
         else:
             since = last_run - dt.timedelta(hours=6)  # small overlap so nothing falls in a gap
         row = {"source": name, "priority": src.get("priority", ""), "status": "OK", "fetched": 0, "new": 0, "kept": 0, "note": ""}
+        tally = state.setdefault("source_totals", {}).setdefault(name, {"since": today, "runs": 0, "failed": 0, "items": 0})
+        tally["runs"] += 1
         try:
             items, note = COLLECTORS[stype](src, since, filters)
             row["fetched"], row["note"] = len(items), note
         except FetchError as exc:
+            tally["failed"] += 1
             row["status"], row["note"] = "FAILED", str(exc)
             if exc.sample:
                 samples[name] = exc.sample
             health.append(row)
             continue
         except NotConfigured as exc:  # not counted as a first run, so the look-back is kept for later
+            tally["runs"] -= 1
             row["status"], row["note"] = "SKIPPED", str(exc)
             health.append(row)
             continue
         except Exception as exc:  # one broken source must never stop the others
+            tally["failed"] += 1
             row["status"], row["note"] = "FAILED", f"{type(exc).__name__}: {exc}"
             samples[name] = traceback.format_exc()[-1500:]
             health.append(row)
@@ -266,6 +271,7 @@ def run(only: str | None, dry_run: bool) -> int:
             row["note"] += "; first visit, baseline recorded"
         elif row["fetched"] and not row["new"]:
             row["status"] = "OK (nothing new)"
+        tally["items"] += row["new"]
         state["sources"][name] = {"last_ok": today}
         health.append(row)
 
@@ -303,6 +309,12 @@ def run(only: str | None, dry_run: bool) -> int:
             except Exception as exc:
                 sheet_note = f"FAILED to update the sheet: {type(exc).__name__}: {exc}"
         write_outputs(candidates, dropped, health, samples, today, f"{judged_note}\nSheet: {sheet_note}")
+        (OUT / "source_status.json").write_text(json.dumps({h["source"]: h["status"] for h in health}, indent=1, sort_keys=True))
+        if sheet:
+            try:
+                sheet.write_stats(today, state.get("source_totals", {}), health)
+            except Exception as exc:  # the Stats tab is a report; never lose a run over it
+                print(f"could not write the Stats tab: {type(exc).__name__}: {exc}")
     print_summary(candidates, health, f"{judged_note}. Sheet: {sheet_note}")
     return 0
 
