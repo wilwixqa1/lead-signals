@@ -11,6 +11,7 @@ import json
 import os
 import re
 
+from . import attio
 from . import sheet_logic as logic
 from . import stats
 
@@ -137,6 +138,42 @@ class LeadsSheet:
                     ws.update_cell(i + 2, col, notes[row["Key"]])
         return (note + "; then " if note else "") + "reloaded: " + result
 
+    def _other_tab(self, title: str) -> list[dict]:
+        """Rows of a tab the script does not own, or [] if the tab does not exist."""
+        for ws in self.book.worksheets():
+            if ws.title.strip().lower() == title.lower():
+                values = ws.get_all_values()
+                if len(values) < 2:
+                    return []
+                headers = values[0]
+                return [dict(zip(headers, row + [""] * (len(headers) - len(row)))) for row in values[1:]]
+        return []
+
+    def _attio_index(self, today: str) -> dict:
+        """What Attio says about each company, from the Attio tabs. Kept in memory only."""
+        try:
+            summary, export = self._other_tab("Attio"), self._other_tab("Attio export")
+            return attio.build_index(summary, export, today) if summary or export else {}
+        except Exception as exc:  # noqa: BLE001 - never lose a run because an export has an odd shape
+            print(f"could not read the Attio tabs: {type(exc).__name__}: {exc}")
+            return {}
+
+    def _write_today(self, new_leads: list[dict], today: str, checked: bool) -> None:
+        """Rewrite the Today tab: the companies to reach out to today. It belongs to the script."""
+        rows = logic.build_today(new_leads, today, checked)
+        existing = {ws.title: ws for ws in self.book.worksheets()}
+        ws = existing.get("Today") or self.book.add_worksheet(title="Today", rows=60, cols=len(logic.TODAY_HEADERS) + 2)
+        ws.clear()
+        table = [logic.TODAY_HEADERS] + [[r.get(h, "") for h in logic.TODAY_HEADERS] for r in rows]
+        table += [[""], [f"Updated {today}. Mark Send or Skip on the New leads tab and the company leaves this list on the next run."]]
+        ws.update(values=table, range_name="A1", value_input_option="RAW")
+        ws.freeze(rows=1, cols=2)
+        for header in ("Website", "Link"):
+            letter = chr(65 + logic.TODAY_HEADERS.index(header))
+            column = [[str(r.get(header, "")) if SAFE_LINK.match(str(r.get(header, ""))) else None] for r in rows]
+            if column:
+                ws.update(values=column, range_name=f"{letter}2:{letter}{len(rows) + 1}", value_input_option="USER_ENTERED")
+
     def write_stats(self, today: str, totals: dict, health: list[dict] | None = None) -> None:
         """Rewrite the Stats tab from scratch. It belongs to the script; nothing typed there is kept."""
         table = stats.build(today, totals, health, self._records("In outreach"), self._records("Archive"))
@@ -219,7 +256,8 @@ class LeadsSheet:
         """Apply Will's Send / Skip choices and add today's candidates. Returns (note, feedback lines)."""
         outreach = self._records("In outreach")
         outreach_keys = {r.get("Key", "") for r in outreach}
-        plan = logic.plan_sync(self._records("New leads"), candidates, outreach_keys, today)
+        index = self._attio_index(today)
+        plan = logic.plan_sync(self._records("New leads"), candidates, outreach_keys, today, index)
 
         # Text is written RAW so a scraped headline that starts with "=" can never run as a formula.
         if plan["to_outreach"]:
@@ -244,6 +282,10 @@ class LeadsSheet:
                 ws.resize(rows=len(body) + 500)  # a new tab has 1,000 rows; the list can be longer
             ws.update(values=body, range_name="A2", value_input_option="RAW")
             self._make_links_clickable(ws, plan["new_leads"])
+        try:
+            self._write_today(plan["new_leads"], today, bool(index))
+        except Exception as exc:  # noqa: BLE001 - the daily list is a view; the leads are already saved
+            print(f"could not write the Today tab: {type(exc).__name__}: {exc}")
 
         note = (
             f"sheet updated: {len(plan['new_leads'])} in New leads, {len(plan['to_outreach'])} sent to In outreach, "
