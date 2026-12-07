@@ -286,7 +286,7 @@ def run(only: str | None, dry_run: bool) -> int:
     file_headline_companies(candidates, state, filters, today)
     # A headline the judge found irrelevant is noise, not a rejected lead: it goes to the
     # dropped list for auditing and never reaches the sheet. Rejected companies do reach the Archive tab.
-    noise = [c for c in candidates if c["kind"] == "article" and c["bucket"] == "No use case"]
+    noise = [c for c in candidates if c["kind"] == "article" and c["bucket"] in ("No use case", "Not a company")]
     for c in noise:
         dropped.append({"source": c["source"], "title": c["headline"], "why": "judge: " + c["reason"], "link": c["link"]})
     candidates[:] = [c for c in candidates if c not in noise]
