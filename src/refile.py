@@ -62,7 +62,7 @@ def main(only_missing: bool = False, only_unsure: bool = False) -> int:
     if only_missing:
         todo = [r for r in todo if r["bucket"] in judge.LEADS and not r["priority"]]
     if only_unsure:
-        todo = [r for r in todo if r["bucket"] == "Unsure"]
+        todo = [r for r in todo if r["bucket"] in ("Unsure", "Unjudged")]
 
     header = HEADER % (json.dumps(judge.BUCKETS), judge._rubric(ROOT / "config"))
     api_key = os.environ["ANTHROPIC_API_KEY"].strip()

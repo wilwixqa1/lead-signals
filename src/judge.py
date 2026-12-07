@@ -213,6 +213,9 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
 
     for c in survivors:
         c["reason"] = f"{c['reason']} [{c.get('_site_status', 'site not read')}]"
+    for c in candidates:
+        if c["bucket"] not in LEADS:
+            c["priority"] = ""  # a priority belongs to good leads only
     note += ". " + apply_provider_check([c for c in survivors if c["bucket"] == "Good" and c["kind"] == "company"])
     return note + (
         f". In total: {sum(c['bucket'] == 'Good' for c in candidates)} Good, "
