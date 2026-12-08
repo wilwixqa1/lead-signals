@@ -28,6 +28,8 @@ BUCKETS = ["Good", "Good, uses a competitor", "Existing customer or partner", "U
 STAGES = ["Early", "Growth", "Large", "Unknown"]
 PRIORITIES = ["A", "B", "C"]
 MARKETS = ["Crypto", "Fintech", "Other"]
+PRODUCTS = ["Live", "Not yet", "Unknown"]
+ONCHAIN = ["Yes", "No", "Unknown"]
 LEADS = ("Good", "Good, uses a competitor")  # both are worth outreach; the second names the provider to displace
 
 FIRST_PASS = """You are screening sales leads. This is a quick first pass on a one-line description.
@@ -66,6 +68,7 @@ Reply with a JSON array only, one object per candidate, in the same order:
  "what_it_does": "<one plain sentence, from the website>", "provider": "<wallet or custody provider it uses, or empty>",
  "website": "<the company's website if the evidence gives one, else empty>", "stage": "<Early, Growth, Large or Unknown>", "market": "<Crypto, Fintech or Other>",
  "priority": "<A, B or C for a good lead, else empty>", "funding": "<round, amount, date and lead investor from the evidence, or 'not found'>",
+ "product": "<Live, Not yet or Unknown>", "onchain": "<Yes, No or Unknown>",
  "reason": "<one or two sentences citing the evidence>"}
 
 RUBRIC
@@ -138,6 +141,10 @@ def _run_pass(candidates: list[dict], header: str, with_evidence: bool, batch_si
                 c["stage"] = a["stage"]
             if a.get("market") in MARKETS:
                 c["market"] = a["market"]
+            if a.get("product") in PRODUCTS:
+                c["product"] = a["product"]
+            if a.get("onchain") in ONCHAIN:
+                c["onchain"] = a["onchain"]
             c["priority"] = a["priority"] if a.get("priority") in PRIORITIES and c["bucket"] in LEADS else ""
             if str(a.get("funding") or "").strip():
                 c["funding"] = str(a["funding"]).strip()
@@ -220,11 +227,21 @@ def assess(candidates: list[dict], config_dir: pathlib.Path) -> str:
     for c in candidates:
         if c["bucket"] not in LEADS:
             c["priority"] = ""  # a priority belongs to good leads only
+        apply_fintech_rule(c)
     note += ". " + apply_provider_check([c for c in survivors if c["bucket"] == "Good" and c["kind"] == "company"])
     return note + (
         f". In total: {sum(c['bucket'] == 'Good' for c in candidates)} Good, "
         f"{sum(c['bucket'] == 'Good, uses a competitor' for c in candidates)} Good that use a competitor. Model: {MODEL}"
     )
+
+
+def apply_fintech_rule(c: dict) -> bool:
+    """A fintech with no crypto in its product today is priority C at most. Returns True if it changed."""
+    if c.get("bucket") in LEADS and c.get("market") == "Fintech" and c.get("onchain") == "No" and c.get("priority") in ("A", "B"):
+        c["priority"] = "C"
+        c["reason"] = (c.get("reason", "") + " Priority C: a fintech with no crypto in its product today.").strip()
+        return True
+    return False
 
 
 def apply_provider_check(finalists: list[dict]) -> str:

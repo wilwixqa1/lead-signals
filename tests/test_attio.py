@@ -69,36 +69,43 @@ class Rules(unittest.TestCase):
         self.assertEqual(unchecked["Status"], "Not checked")
 
 
-def lead(company, priority="A", bucket="Good", signal_date="", status="Net new", action="", stage="Early", funding="not found"):
+def lead(company, priority="A", bucket="Good", signal_date="", status="Net new", action="", stage="Early", funding="not found", product="Live"):
     return {"Company": company, "Priority": priority, "Bucket": bucket, "Signal date": signal_date, "Status": status, "Action": action,
-            "Stage": stage, "Funding": funding, "Signal": "Raised a seed round", "Key": "c:" + company.lower().replace(" ", ""), "Website": ""}
+            "Stage": stage, "Funding": funding, "Product": product, "Signal": "Raised a seed round",
+            "Key": "c:" + company.lower().replace(" ", ""), "Website": ""}
 
 
-class Today(unittest.TestCase):
-    def test_the_daily_list_takes_only_free_leads_and_puts_fresh_funded_ones_first(self):
+class Lists(unittest.TestCase):
+    def test_the_daily_list_is_a_first_and_takes_only_free_leads_with_a_product(self):
         leads = [
             lead("Old A"), lead("Fresh A", signal_date="2026-12-05"), lead("Customer A", status="Customer"),
             lead("Owned A", status="Another BDR: Sam Rivera"), lead("Quiet A", status="Gone quiet 6+ months"),
-            lead("Sent A", action="Send"), lead("Watch C", priority="C"), lead("Fresh B", priority="B", signal_date="2026-12-06"),
-            lead("Lost Recently", status="Lost recently"), lead("Big B", priority="B", stage="Growth"),
-            lead("Funded A", funding="$5M seed"), lead("Check A", status="Check match"),
+            lead("Sent A", action="Sent: Email"), lead("Watch C", priority="C"), lead("Fresh B", priority="B", signal_date="2026-12-06"),
+            lead("Lost Recently", status="Lost recently"), lead("Funded B", priority="B", funding="$2M seed"),
+            lead("Funded A", funding="$5M seed"), lead("Check A", status="Check match"), lead("Unbuilt A", product="Not yet"),
         ]
         rows = logic.build_today(leads, "2026-12-07")
-        self.assertEqual([r["Company"] for r in rows], ["Fresh A", "Funded A", "Old A", "Quiet A", "Fresh B", "Big B"])
-        self.assertEqual([r["Outreach"] for r in rows], ["Personal email"] * 4 + ["Automated"] * 2)
-        self.assertEqual([r["#"] for r in rows], [1, 2, 3, 4, 5, 6])
+        # every A before any B; a B needs known funding, so the fresh but unfunded one waits for the B batch
+        self.assertEqual([r["Company"] for r in rows], ["Fresh A", "Funded A", "Old A", "Quiet A", "Funded B"])
+        self.assertEqual([r["#"] for r in rows], [1, 2, 3, 4, 5])
+        batch = logic.build_b_batch(leads, "2026-12-07", rows)
+        self.assertEqual([r["Company"] for r in batch], ["Fresh B"])
 
-    def test_never_more_than_25_and_at_most_10_personal_when_there_are_enough_automated(self):
-        leads = [lead(f"A{i}") for i in range(30)] + [lead(f"B{i}", priority="B") for i in range(40)]
+    def test_never_more_than_25_and_no_b_while_there_are_as(self):
+        leads = [lead(f"A{i}") for i in range(30)] + [lead(f"B{i}", priority="B", funding="$1M") for i in range(60)]
         rows = logic.build_today(leads, "2026-12-07")
-        self.assertEqual(len(rows), 25)
-        self.assertEqual(sum(r["Priority"] == "A" for r in rows), 10)
+        self.assertEqual((len(rows), {r["Priority"] for r in rows}), (25, {"A"}))
+        self.assertEqual(len(logic.build_b_batch(leads, "2026-12-07", rows)), 40)
 
-    def test_send_or_skip_on_the_today_tab_reaches_the_lead(self):
-        inbox = [lead("Acme"), lead("Beta")]
-        applied = logic.apply_today_actions(inbox, [{"Key": "c:acme", "Action": "Skip", "Your note": "too small"}, {"Key": "c:beta", "Action": ""}])
-        self.assertEqual(applied, 1)
-        self.assertEqual((inbox[0]["Action"], inbox[0]["Your note"], inbox[1]["Action"]), ("Skip", "too small", ""))
+    def test_a_mark_on_a_list_reaches_the_lead_even_if_it_was_set_aside(self):
+        inbox, later = [lead("Acme"), lead("Beta")], [{**lead("Parked"), "Why later": "No live product yet"}]
+        applied = logic.apply_list_actions(inbox, [
+            {"Key": "c:acme", "Action": "Skip", "Your note": "too small"}, {"Key": "c:beta", "Action": "", "Your note": "X only"},
+            {"Key": "c:parked", "Action": "Sent: LinkedIn"},
+        ], later)
+        self.assertEqual(applied, 2)
+        self.assertEqual((inbox[0]["Action"], inbox[0]["Your note"], inbox[1]["Action"], inbox[1]["Your note"]), ("Skip", "too small", "", "X only"))
+        self.assertEqual((later, inbox[2]["Company"], inbox[2]["Action"]), ([], "Parked", "Sent: LinkedIn"))
 
 
 if __name__ == "__main__":

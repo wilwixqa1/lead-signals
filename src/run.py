@@ -31,7 +31,7 @@ OUT = ROOT / "out"
 
 COLUMNS = [
     "date_found", "bucket", "company", "what_it_does", "source", "signal", "signal_date",
-    "link", "website", "provider_mentioned", "stage", "market", "priority", "funding", "reason", "headline", "kind", "backfill", "repeat_signal",
+    "link", "website", "provider_mentioned", "stage", "market", "priority", "funding", "product", "onchain", "reason", "headline", "kind", "backfill", "repeat_signal",
 ]
 
 # How far back each source type looks the first time it runs (days).
@@ -234,6 +234,8 @@ def run(only: str | None, dry_run: bool) -> int:
     dropped: list[dict] = []
     health: list[dict] = []
     samples: dict[str, str] = {}
+    signal_rows: list[dict] = []  # events on companies already judged: listed, not judged again
+    on_file = _latest_rows()
 
     def add_company(item: dict, source_name: str, backfill: bool, quiet: bool = False) -> str:
         """File one company. Returns "kept", "dropped", "repeat" (same source, seen before) or "held".
@@ -251,7 +253,23 @@ def run(only: str | None, dry_run: bool) -> int:
         known = state["companies"].get(key)
         signal = {"source": source_name, "signal": item["signal"], "date": item["date"] or today, "url": item["url"]}
         if known:
-            if any(s["source"] == source_name for s in known["signals"]):
+            mine = [s for s in known["signals"] if s["source"] == source_name]
+            if mine:
+                # The same source naming the company again is a repeat, unless it reports something that
+                # happened later (a new post, a new round). That is a fresh event on a company already
+                # judged: it is listed with its standing, so the sheet can move it up, flag it in
+                # Follow-ups, or bring it back from Later or Archive.
+                when, before = str(item["date"] or "")[:10], on_file.get(key)
+                newest = max(str(s.get("date", ""))[:10] for s in mine)
+                if not when or when <= newest or not before or any(s["signal"] == item["signal"] for s in mine):
+                    return "repeat"
+                known["signals"].append(signal)
+                signal_rows.append({
+                    **{c: before.get(c, "") for c in COLUMNS},
+                    "date_found": today, "source": source_name, "signal": item["signal"], "signal_date": when,
+                    "link": item["url"] or before.get("link", ""), "headline": "", "backfill": "",
+                    "repeat_signal": f"yes: also {before.get('source', '')} ({before.get('signal', '')})",
+                })
                 return "repeat"
             known["signals"].append(signal)
             listed_before = any(not s.get("held") for s in known["signals"][:-1])
@@ -359,7 +377,6 @@ def run(only: str | None, dry_run: bool) -> int:
         health.append(row)
 
     # Lists dropped into the intake folder (Sales Navigator, Clay, anything) are judged like any other source.
-    signal_rows: list[dict] = []  # events on companies already judged: listed, not judged again
     for file_row in read_intake_files(state, today):
         outcomes = [add_company(item, item["source"], False) for item in file_row.pop("items")]
         attached = file_row.pop("signals")
@@ -378,6 +395,18 @@ def run(only: str | None, dry_run: bool) -> int:
                 kept = sum(add_company(item, item["source"], False) == "kept" for item in intake)
                 if intake:
                     health.append({"source": "Intake tab", "priority": "", "status": "OK", "fetched": len(intake), "new": len(intake), "kept": kept, "note": ""})
+                # Companies set aside in Later are read again once a month, to see whether they now have a product.
+                due = sheet.later_due(today)
+                for r in due:
+                    candidates.append({
+                        "date_found": today, "bucket": "Unjudged", "company": r.get("Company", ""), "what_it_does": r.get("What it does", ""),
+                        "source": r.get("Source", ""), "signal": "Checked again after a month in Later", "signal_date": "",
+                        "link": r.get("Link", ""), "website": r.get("Website", ""), "provider_mentioned": r.get("Provider named", ""),
+                        "reason": "", "headline": "", "kind": "company", "backfill": "", "repeat_signal": "",
+                        "_summary": r.get("What it does", ""), "_recheck": True,
+                    })
+                if due:
+                    health.append({"source": "Later tab (monthly check)", "priority": "", "status": "OK", "fetched": len(due), "new": len(due), "kept": len(due), "note": ""})
         except Exception as exc:  # the sheet is a display; a problem there must not lose the run
             sheet, sheet_note = None, f"FAILED to open the sheet: {type(exc).__name__}: {exc}"
 

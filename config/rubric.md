@@ -116,6 +116,21 @@ MARKET (a separate field, for every company)
 A stablecoin payments company that sells to ordinary businesses and competes with payment processors is
 "Fintech"; one whose users are crypto traders or protocols is "Crypto".
 
+PRODUCT (a separate field, for every company)
+"Live"     People can use the product today: a working app, API, platform or protocol.
+"Not yet"  There is nothing to use yet: a waitlist or coming-soon page, a stated launch date in the future,
+           a testnet only, or a website that is nearly empty. A company cannot integrate wallet
+           infrastructure into a product it has not built, so these are set aside and checked again later.
+"Unknown"  The evidence does not say.
+
+ON-CHAIN TODAY (a separate field, for every company)
+"Yes"      The product uses crypto, stablecoins or a blockchain in some way today, or the company has
+           publicly said it is adding them.
+"No"       Nothing in the evidence shows any crypto, stablecoin or on-chain element, today or announced.
+"Unknown"  The evidence does not say.
+A "Fintech" company whose answer here is "No" is priority "C" at most: the need exists on paper only,
+however well funded it is.
+
 FUNDING (a separate field)
 What the evidence says about money raised: round, amount, date, lead investor. If the evidence says
 nothing, write "not found". Never guess.

@@ -28,10 +28,13 @@ SAFE_LINK = re.compile(r"^https?://[^\s\"'<>]+$")
 
 TABS = {
     "New leads": logic.NEW_HEADERS,
-    "In outreach": logic.OUTREACH_HEADERS,
+    "Follow-ups": logic.FOLLOW_HEADERS,
+    "Later": logic.LATER_HEADERS,
     "Archive": logic.ARCHIVE_HEADERS,
     "Intake": logic.INTAKE_HEADERS,
 }
+LISTS = {"Today": "the companies to reach out to today", "B batch": "the best B leads, for a weekly automated run"}
+TAB_ORDER = ["Today", "Follow-ups", "New leads", "B batch", "Later", "Stats", "Archive", "Intake", "Attio"]
 
 
 def connect():
@@ -49,8 +52,12 @@ class LeadsSheet:
     def __init__(self, spreadsheet):
         self.book = spreadsheet
         existing = {ws.title: ws for ws in self.book.worksheets()}
+        if "In outreach" in existing and "Follow-ups" not in existing:  # the tab's name before 2026-12-08
+            existing["In outreach"].update_title("Follow-ups")
+            existing["Follow-ups"] = existing.pop("In outreach")
         self.tabs = {}
         self.rearranged: list[str] = []
+        brand_new = "New leads" not in existing
         for title, headers in TABS.items():
             ws = existing.get(title) or self.book.add_worksheet(title=title, rows=1000, cols=len(headers) + 2)
             current = ws.row_values(1)
@@ -62,18 +69,11 @@ class LeadsSheet:
                     ws.update(values=[headers], range_name="A1", value_input_option="RAW")
                 ws.freeze(rows=1)
             self.tabs[title] = ws
-        if "New leads" not in existing:
-            self._add_action_dropdown()
-            self._add_colours(self.tabs["New leads"], logic.NEW_HEADERS)
-            # A brand-new Google Sheet starts with one empty tab; remove it so New leads opens first.
+        if brand_new:
+            # A brand-new Google Sheet starts with one empty tab; remove it so the leads open first.
             for title, ws in existing.items():
                 if title not in TABS and not ws.get_all_values():
                     self.book.del_worksheet(ws)
-        elif "New leads" in self.rearranged:
-            # The sheet began life as an uploaded file with colours painted on single cells. Rows move
-            # on every update, so those are cleared once and replaced by rules that follow the text.
-            self._clear_painted_cells()
-            self._add_colours(self.tabs["New leads"], logic.NEW_HEADERS)
 
     @staticmethod
     def _rearrange(ws, headers: list[str]) -> None:
@@ -86,68 +86,35 @@ class LeadsSheet:
             ws.resize(cols=len(headers) + 2)
         ws.update(values=[headers] + [[r.get(h, "") for h in headers] for r in rows], range_name="A1", value_input_option="RAW")
 
-    def _clear_painted_cells(self) -> None:
-        requests = [
-            {"repeatCell": {"range": {"sheetId": self.tabs[title].id, "startRowIndex": 1}, "cell": {"userEnteredFormat": {}},
-                            "fields": "userEnteredFormat(backgroundColor,textFormat)"}}
-            for title in ("New leads", "Archive", "In outreach")
-        ]
-        try:
-            self.book.batch_update({"requests": requests})
-        except Exception as exc:  # noqa: BLE001 - appearance only
-            print(f"could not clear old cell colours: {type(exc).__name__}: {exc}")
-
-    def _add_action_dropdown(self, ws=None) -> None:
-        ws = ws or self.tabs["New leads"]
-        self.book.batch_update(
-            {
-                "requests": [
-                    {
-                        "setDataValidation": {
-                            "range": {"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": 0, "endColumnIndex": 1},
-                            "rule": {
-                                "condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": "Send"}, {"userEnteredValue": "Skip"}]},
-                                "showCustomUi": True,
-                                "strict": False,
-                            },
-                        }
-                    }
-                ]
-            }
-        )
-
     def reload(self, candidates: list[dict], today: str) -> str:
         """Replace the list with a freshly judged one, keeping everything Will has done.
 
-        Send and Skip choices are carried out first, as on a daily run. Leads in In outreach and
-        leads he skipped stay where they are. His notes on leads still in the inbox are kept.
-        Everything else in New leads, and every row the judge archived, is rebuilt from `candidates`.
+        His marks are carried out first, as on a daily run. Companies in Follow-ups, companies he set
+        aside or skipped, and finished sequences stay where they are. His notes on leads still in the
+        inbox are kept. Everything else (New leads, rows the judge archived, companies set aside for
+        having no product yet) is rebuilt from `candidates`. Nothing "comes back" during a reload:
+        the candidates are the whole history, not new events.
         """
-        inbox = self._records("New leads")
-        logic.apply_today_actions(inbox, self._other_tab("Today"))
-        acted = [r for r in inbox if str(r.get("Action", "")).strip().lower() in ("send", "skip")]
-        notes = {r.get("Key", ""): r.get("Your note", "") for r in inbox if r not in acted and str(r.get("Your note", "")).strip()}
-        note, _ = self.sync([], today) if acted else ("", [])
+        first, _ = self.sync([], today)
+        notes = {r.get("Key", ""): r.get("Your note", "") for r in self._records("New leads") if str(r.get("Your note", "")).strip()}
+        later = [r for r in self._records("Later") if r.get("Why later") != "No live product yet"]
+        archive = [r for r in self._records("Archive") if not str(r.get("Why archived", "")).startswith("Judge:")]
+        settled = {r.get("Key", "") for r in self._records("Follow-ups") + later + archive}
+        self._rewrite("Later", later)
+        self._rewrite("Archive", archive)
+        self._rewrite("New leads", [])
 
-        outreach_keys = {r.get("Key", "") for r in self._records("In outreach")}
-        archive = self._records("Archive")
-        skipped = [r for r in archive if not str(r.get("Why archived", "")).startswith("Judge:")]
-        settled = outreach_keys | {r.get("Key", "") for r in skipped}
-
-        ws = self.tabs["Archive"]
-        ws.batch_clear([f"A2:{col(len(logic.ARCHIVE_HEADERS))}"])
-        if skipped:
-            ws.update(values=[[r.get(h, "") for h in logic.ARCHIVE_HEADERS] for r in skipped], range_name="A2", value_input_option="RAW")
-        self.tabs["New leads"].batch_clear([f"A2:{col(len(logic.NEW_HEADERS))}"])
-
-        fresh = [c for c in candidates if logic.candidate_to_row(c)["Key"] not in settled]
-        result, _ = self.sync(fresh, today)
+        # A company can have several rows on file (one per sighting). The newest one says whether it has a product.
+        keys = [logic.candidate_to_row(c)["Key"] for c in candidates]
+        newest = {k: c.get("product", "") for k, c in zip(keys, candidates) if c.get("product")}
+        fresh = [{**c, "product": newest.get(k, "")} for k, c in zip(keys, candidates) if k not in settled]
+        result, _ = self.sync(fresh, today, returns=False)
         if notes:
             ws, note_at = self.tabs["New leads"], logic.NEW_HEADERS.index("Your note") + 1
             for i, row in enumerate(self._records("New leads")):
                 if notes.get(row.get("Key", "")):
                     ws.update_cell(i + 2, note_at, notes[row["Key"]])
-        return (note + "; then " if note else "") + "reloaded: " + result
+        return f"{first}; then reloaded: {result}"
 
     def _other_tab(self, title: str) -> list[dict]:
         """Rows of a tab the script does not own, or [] if the tab does not exist."""
@@ -169,37 +136,33 @@ class LeadsSheet:
             print(f"could not read the Attio tabs: {type(exc).__name__}: {exc}")
             return {}
 
-    def _write_today(self, new_leads: list[dict], today: str) -> None:
-        """Rewrite the Today tab: the companies to reach out to today. It belongs to the script.
-
-        It is kept as the first tab, and Send or Skip can be chosen on it directly.
-        """
-        rows = logic.build_today(new_leads, today)
-        sheets = self.book.worksheets()
-        ws = next((w for w in sheets if w.title == "Today"), None)
-        # The dropdown and colours sit on columns, so they are set again whenever the columns change.
-        set_up = ws is None or ws.row_values(1) != logic.TODAY_HEADERS
-        if ws is None:
-            ws = self.book.add_worksheet(title="Today", rows=80, cols=len(logic.TODAY_HEADERS) + 2)
-        ws.clear()
-        table = [logic.TODAY_HEADERS] + [[r.get(h, "") for h in logic.TODAY_HEADERS] for r in rows]
-        table += [[""], [f"Updated {today}. Choose Send or Skip in column A. On the next run a sent company moves to In outreach, "
-                         "a skipped one to Archive, and the list refills."]]
-        ws.update(values=table, range_name="A1", value_input_option="RAW")
-        ws.freeze(rows=1, cols=3)
-        self._make_links_clickable(ws, rows, logic.TODAY_HEADERS)
-        if set_up:
-            self._add_action_dropdown(ws)
-            self._add_colours(ws, logic.TODAY_HEADERS)
-        if sheets and sheets[0].title != "Today":
+    def _write_lists(self, new_leads: list[dict], today: str) -> None:
+        """Rewrite the Today and B batch tabs. They belong to the script, and marks can be made on them directly."""
+        today_rows = logic.build_today(new_leads, today)
+        batch_rows = logic.build_b_batch(new_leads, today, today_rows)
+        footers = {
+            "Today": f"Updated {today}. Mark each company in column A: Sent (and how), Later or Skip. The next update files it and refills the list.",
+            "B batch": f"Updated {today}. The best B leads that are not on Today, known funding first. Mark them here the same way.",
+        }
+        sheets = {w.title: w for w in self.book.worksheets()}
+        for title, rows in (("Today", today_rows), ("B batch", batch_rows)):
+            ws = sheets.get(title) or self.book.add_worksheet(title=title, rows=80, cols=len(logic.TODAY_HEADERS) + 2)
+            sheets[title] = ws
+            ws.clear()
+            table = [logic.TODAY_HEADERS] + [[r.get(h, "") for h in logic.TODAY_HEADERS] for r in rows] + [[""], [footers[title]]]
+            ws.update(values=table, range_name="A1", value_input_option="RAW")
+            ws.freeze(rows=1, cols=3)
+            self._make_links_clickable(ws, rows, logic.TODAY_HEADERS)
+        wanted = [sheets[t] for t in TAB_ORDER if t in sheets] + [w for t, w in sheets.items() if t not in TAB_ORDER]
+        if [w.title for w in wanted] != list(sheets):
             try:
-                self.book.reorder_worksheets([ws] + [w for w in sheets if w.title != "Today"])
+                self.book.reorder_worksheets(wanted)
             except Exception as exc:  # noqa: BLE001 - tab order is a nicety
-                print(f"could not move the Today tab to the front: {type(exc).__name__}: {exc}")
+                print(f"could not put the tabs in order: {type(exc).__name__}: {exc}")
 
     def write_stats(self, today: str, totals: dict, health: list[dict] | None = None) -> None:
         """Rewrite the Stats tab from scratch. It belongs to the script; nothing typed there is kept."""
-        table = stats.build(today, totals, health, self._records("In outreach"), self._records("Archive"))
+        table = stats.build(today, totals, health, self._records("Follow-ups"), self._records("Archive"))
         existing = {ws.title: ws for ws in self.book.worksheets()}
         ws = existing.get("Stats") or self.book.add_worksheet(title="Stats", rows=100, cols=len(stats.HEADERS) + 2)
         ws.clear()
@@ -227,11 +190,11 @@ class LeadsSheet:
             except Exception as exc:  # noqa: BLE001 - links are a nicety; never lose the run over them
                 print(f"could not make the {header} column clickable: {type(exc).__name__}: {exc}")
 
-    def _add_colours(self, ws, headers: list[str]) -> None:
-        """Colour the Priority and Status cells. Rules live on the column, so they survive every update.
+    def _dress(self) -> None:
+        """Dropdowns and colours, set afresh on every run so they always match the columns.
 
-        Any colour rules already on the tab are removed first, so the columns can move without
-        leaving stale rules behind.
+        Colour rules live on the column and follow the text, so they survive rows moving. Colours
+        painted by hand on the two lists are cleared, because the rows under them change on each update.
         """
         green, pale, grey, amber, red = (0.42, 0.80, 0.52), (0.80, 0.94, 0.82), (0.91, 0.91, 0.91), (1.0, 0.90, 0.60), (0.96, 0.78, 0.75)
         rules = [("Priority", "TEXT_EQ", "A", green), ("Priority", "TEXT_EQ", "B", pale), ("Priority", "TEXT_EQ", "C", grey)]
@@ -239,33 +202,56 @@ class LeadsSheet:
         rules += [("Status", "TEXT_EQ", attio.UNSURE, amber), ("Status", "TEXT_EQ", attio.NOT_CHECKED, grey)]
         rules += [("Status", "TEXT_EQ", name, amber) for name in attio.HOLD]
         rules += [("Status", "TEXT_STARTS_WITH", name, red) for name in attio.BLOCKED]
-        requests = []
+        rules += [("Due", "TEXT_EQ", "Due today", green), ("Due", "TEXT_STARTS_WITH", "Overdue", red),
+                  ("Due", "TEXT_EQ", "Replied", pale), ("Due", "TEXT_EQ", "Meeting booked", pale)]
+        sheets = {w.title: w for w in self.book.worksheets()}
+        dressed = [("New leads", logic.NEW_HEADERS, logic.LEAD_ACTIONS), ("Today", logic.TODAY_HEADERS, logic.LEAD_ACTIONS),
+                   ("B batch", logic.TODAY_HEADERS, logic.LEAD_ACTIONS), ("Follow-ups", logic.FOLLOW_HEADERS, logic.FOLLOW_ACTIONS)]
         try:
             meta = self.book.fetch_sheet_metadata(params={"fields": "sheets(properties(sheetId),conditionalFormats)"})
-            mine = next((sh for sh in meta.get("sheets", []) if sh["properties"]["sheetId"] == ws.id), {})
-            requests += [{"deleteConditionalFormatRule": {"sheetId": ws.id, "index": 0}} for _ in mine.get("conditionalFormats", [])]
+            have = {sh["properties"]["sheetId"]: len(sh.get("conditionalFormats", [])) for sh in meta.get("sheets", [])}
         except Exception as exc:  # noqa: BLE001 - appearance only
             print(f"could not read existing colour rules: {type(exc).__name__}: {exc}")
-        for header, kind, text, (r, g, b) in rules:
-            if header not in headers:
+            have = {}
+        requests = []
+        for title, headers, actions in dressed:
+            ws = sheets.get(title)
+            if ws is None:
                 continue
-            at = headers.index(header)
-            requests.append({
-                "addConditionalFormatRule": {
-                    "index": 0,
-                    "rule": {
-                        "ranges": [{"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": at, "endColumnIndex": at + 1}],
-                        "booleanRule": {
-                            "condition": {"type": kind, "values": [{"userEnteredValue": text}]},
-                            "format": {"backgroundColor": {"red": r, "green": g, "blue": b}},
-                        },
-                    },
-                }
-            })
+            requests += [{"deleteConditionalFormatRule": {"sheetId": ws.id, "index": 0}} for _ in range(have.get(ws.id, 0))]
+            requests.append({"setDataValidation": {
+                "range": {"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": 0, "endColumnIndex": 1},
+                "rule": {"condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": a} for a in actions]},
+                         "showCustomUi": True, "strict": False},
+            }})
+            if title in LISTS:
+                requests.append({"repeatCell": {"range": {"sheetId": ws.id, "startRowIndex": 1}, "cell": {"userEnteredFormat": {}},
+                                                "fields": "userEnteredFormat.backgroundColor"}})
+            for header, kind, text, (r, g, b) in rules:
+                if header not in headers:
+                    continue
+                at = headers.index(header)
+                requests.append({"addConditionalFormatRule": {"index": 0, "rule": {
+                    "ranges": [{"sheetId": ws.id, "startRowIndex": 1, "startColumnIndex": at, "endColumnIndex": at + 1}],
+                    "booleanRule": {"condition": {"type": kind, "values": [{"userEnteredValue": text}]},
+                                    "format": {"backgroundColor": {"red": r, "green": g, "blue": b}}},
+                }}})
         try:
             self.book.batch_update({"requests": requests})
-        except Exception as exc:  # noqa: BLE001 - colours are a nicety
-            print(f"could not add colours: {type(exc).__name__}: {exc}")
+        except Exception as exc:  # noqa: BLE001 - dropdowns and colours are a nicety
+            print(f"could not set dropdowns and colours: {type(exc).__name__}: {exc}")
+
+    def _rewrite(self, title: str, rows: list[dict]) -> None:
+        """Replace every row of one of the script's own tabs. Text goes in RAW so nothing scraped can run as a formula."""
+        ws, headers = self.tabs[title], TABS[title]
+        ws.batch_clear([f"A2:{col(len(headers))}"])
+        if not rows:
+            return
+        if getattr(ws, "row_count", 10**9) < len(rows) + 50:
+            ws.resize(rows=len(rows) + 500)  # a new tab has 1,000 rows; a list can be longer
+        ws.update(values=[[r.get(h, "") for h in headers] for r in rows], range_name="A2", value_input_option="RAW")
+        if title in ("New leads", "Follow-ups"):
+            self._make_links_clickable(ws, rows, headers)
 
     def _records(self, title: str) -> list[dict]:
         values = self.tabs[title].get_all_values()
@@ -281,45 +267,36 @@ class LeadsSheet:
             ws.update_cell(row_number, 3, f"Picked up {today}")
         return items
 
-    def sync(self, candidates: list[dict], today: str) -> tuple[str, list[str]]:
-        """Apply Will's Send / Skip choices and add today's candidates. Returns (note, feedback lines)."""
-        outreach = self._records("In outreach")
-        outreach_keys = {r.get("Key", "") for r in outreach}
+    def later_due(self, today: str) -> list[dict]:
+        """Companies set aside in Later whose website is due to be read again."""
+        return logic.later_due(self._records("Later"), today)
+
+    def sync(self, candidates: list[dict], today: str, returns: bool = True) -> tuple[str, list[str]]:
+        """Carry out Will's marks and add today's candidates. Returns (note, feedback lines)."""
         index = self._attio_index(today)
         inbox = self._records("New leads")
-        logic.apply_today_actions(inbox, self._other_tab("Today"))
-        plan = logic.plan_sync(inbox, candidates, outreach_keys, today, index)
-
-        # Text is written RAW so a scraped headline that starts with "=" can never run as a formula.
-        if plan["to_outreach"]:
-            self.tabs["In outreach"].append_rows(
-                [[r.get(h, "") for h in logic.OUTREACH_HEADERS] for r in plan["to_outreach"]], value_input_option="RAW"
-            )
-        if plan["to_archive"]:
-            self.tabs["Archive"].append_rows(
-                [[r.get(h, "") for h in logic.ARCHIVE_HEADERS] for r in plan["to_archive"]], value_input_option="RAW"
-            )
-        if plan["flags"]:
-            ws = self.tabs["In outreach"]
-            for i, r in enumerate(outreach):
-                if r.get("Key") in plan["flags"]:
-                    ws.update_cell(i + 2, 1, plan["flags"][r["Key"]])
-
-        ws = self.tabs["New leads"]
-        body = [[r.get(h, "") for h in logic.NEW_HEADERS] for r in plan["new_leads"]]
-        ws.batch_clear([f"A2:{col(len(logic.NEW_HEADERS))}"])
-        if body:
-            if getattr(ws, "row_count", 10**9) < len(body) + 50:
-                ws.resize(rows=len(body) + 500)  # a new tab has 1,000 rows; the list can be longer
-            ws.update(values=body, range_name="A2", value_input_option="RAW")
-            self._make_links_clickable(ws, plan["new_leads"], logic.NEW_HEADERS)
+        today_rows = self._other_tab("Today")
+        later = self._records("Later")
+        logic.apply_list_actions(inbox, today_rows, later)
+        logic.apply_list_actions(inbox, self._other_tab("B batch"), later)
+        plan = logic.plan_sync(
+            inbox, candidates, today, index, followups=self._records("Follow-ups"), later=later,
+            archive=self._records("Archive"), marked_on=logic.marked_on(today_rows, today), returns=returns,
+        )
+        # Where a company is going is written before the list it leaves, so a failure half way never loses it.
+        for title, rows in (("Follow-ups", plan["followups"]), ("Later", plan["later"]), ("Archive", plan["archive"]), ("New leads", plan["new_leads"])):
+            self._rewrite(title, rows)
         try:
-            self._write_today(plan["new_leads"], today)
-        except Exception as exc:  # noqa: BLE001 - the daily list is a view; the leads are already saved
-            print(f"could not write the Today tab: {type(exc).__name__}: {exc}")
+            self._write_lists(plan["new_leads"], today)
+            self._dress()
+        except Exception as exc:  # noqa: BLE001 - the lists are views; the leads are already saved
+            print(f"could not write the Today and B batch tabs: {type(exc).__name__}: {exc}")
 
+        n = plan["counts"]
+        due = sum(1 for r in plan["followups"] if str(r.get("Due", "")).startswith(("Due today", "Overdue")))
         note = (
-            f"sheet updated: {len(plan['new_leads'])} in New leads, {len(plan['to_outreach'])} sent to In outreach, "
-            f"{len(plan['to_archive'])} archived, {len(plan['flags'])} outreach rows flagged with a new signal"
+            f"sheet updated: {len(plan['new_leads'])} in New leads, {len(plan['followups'])} in Follow-ups ({due} due), "
+            f"{len(plan['later'])} in Later; this run: {n['sent']} sent, {n['later']} set aside, {n['skipped']} skipped, "
+            f"{n['back']} brought back, {n['no product']} with no product yet, {n['judged out']} judged not a lead, {n['ended']} sequences ended"
         )
         return note, plan["feedback"]

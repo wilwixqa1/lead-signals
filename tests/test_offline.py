@@ -122,7 +122,7 @@ class OfflineRun(unittest.TestCase):
         if "feed.example" in url:
             return FakeResp(RSS)
         if "raises.example" in url:
-            return FakeResp(DEFILLAMA)
+            return FakeResp(getattr(self, "raises", DEFILLAMA))
         if "yc.example" in url:
             return FakeResp(YC)
         if "daily-index" in url:
@@ -194,6 +194,18 @@ class OfflineRun(unittest.TestCase):
         self.assertEqual([r["headline"] for r in rows], ["Announcing the CSX fall cohort in New York"])
         with (self.tmp / "out" / "candidates_all.csv").open() as f:
             self.assertEqual(len(list(csv.DictReader(f))), sum(len(v) for v in by_source.values()) + 1)
+
+        # Third run: the same source reports something that happened to Acme later. It is listed as a
+        # fresh event carrying Acme's standing, without being judged again.
+        later = dict(DEFILLAMA["raises"][0], date=RECENT + 2 * 86400, amount=9)
+        self.raises = {"raises": [later]}
+        run_mod.run(None, False)
+        again = [r for r in self.rows() if r["company"].startswith("Acme")]
+        self.assertEqual([(r["source"], r["bucket"]) for r in again], [("Raises", "Unjudged")])
+        self.assertIn("Raised $9M Seed", again[0]["signal"])
+        self.assertTrue(again[0]["repeat_signal"].startswith("yes: also"))
+        run_mod.run(None, False)  # and it is not reported twice
+        self.assertEqual([r for r in self.rows() if r["company"].startswith("Acme")], [])
 
 
 if __name__ == "__main__":

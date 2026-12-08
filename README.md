@@ -43,13 +43,18 @@ When the two Google secrets are set (`GOOGLE_SERVICE_ACCOUNT_JSON`, `LEADS_SHEET
 
 | Tab | What it holds |
 | --- | --- |
-| New leads | Leads not acted on yet, strongest first. Column A is a Send / Skip dropdown. |
-| In outreach | Leads marked Send. A fresh signal on one of these is flagged in its first column. |
-| Archive | Leads marked Skip, and leads the judge rejected, each with the reason. |
+| Today | The 25 companies to reach out to today, priority A first. Column A takes a mark: Sent (Email, LinkedIn, X or Telegram), Later or Skip. |
+| Follow-ups | Everyone marked Sent: which message of 4 is next and when it is due (3 days apart). Mark the next message Sent, or Replied, Meeting booked or Stop. |
+| New leads | Every lead not acted on yet, strongest first. The same marks work here. |
+| B batch | The best 40 priority B leads, known funding first, for a weekly automated run. |
+| Later | Companies set aside: by hand, or because they have no live product yet. Each is read again every 30 days. |
+| Archive | Leads marked Skip, sequences that ended, and leads the judge rejected, each with the reason. |
 | Intake | Companies added by hand. The next run judges them and marks the row as picked up. |
 
+Nothing is parked for ever. A company in Later or Archive returns to New leads when it raises money or launches,
+or when anything new happens to it more than 30 days after it was set aside.
+
 A reason typed next to a Skip is saved to `config/rubric_feedback.md` and shown to the judge from then on.
-Tested against a stand-in only (`tests/test_sheet.py`); it has not yet written to a real Google Sheet.
 
 ## Not built yet
 

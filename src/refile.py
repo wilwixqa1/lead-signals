@@ -9,6 +9,7 @@ Run with:  python -m src.refile            every company
            python -m src.refile missing    only good leads that have no priority yet
            python -m src.refile unsure     only the rows now filed as Unsure
            python -m src.refile market     only fill in Crypto / Fintech / Other where it is missing
+           python -m src.refile facts      only fill in Product and On-chain today where missing, then apply the fintech rule
 """
 from __future__ import annotations
 
@@ -46,6 +47,60 @@ company, in the same order: {"n": <number>, "market": "<Crypto, Fintech or Other
 
 %s
 """
+
+
+FACTS_HEADER = """For each company below, answer two questions from the notes given. Reply with a JSON array only, one
+object per company, in the same order: {"n": <number>, "product": "<Live, Not yet or Unknown>", "onchain": "<Yes, No or Unknown>"}
+
+%s
+"""
+
+
+def fill_facts() -> int:
+    """Give every company a Product and an On-chain today answer where it has none, from the notes on file."""
+    all_file = OUT / "candidates_all.csv"
+    with all_file.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    rubric = judge._rubric(ROOT / "config")
+    definition = rubric[rubric.index("PRODUCT (a separate field"):rubric.index("FUNDING (a separate field)")]
+    api_key = os.environ["ANTHROPIC_API_KEY"].strip()
+    todo = [r for r in rows if r.get("company") and r.get("product") not in judge.PRODUCTS]
+
+    def one(batch: list[dict]) -> int:
+        lines = [
+            f"{i}. {r['company']} ({r.get('market', '')}): {r['what_it_does'][:260]} | signal: {r['signal'][:160]} | notes: {r['reason'][:520]}"
+            for i, r in enumerate(batch, 1)
+        ]
+        done = 0
+        for a in judge._ask(api_key, FACTS_HEADER % definition + "\nCOMPANIES\n" + "\n".join(lines)):
+            try:
+                r = batch[int(a["n"]) - 1]
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if a.get("product") in judge.PRODUCTS and a.get("onchain") in judge.ONCHAIN:
+                r["product"], r["onchain"], done = a["product"], a["onchain"], done + 1
+        return done
+
+    done = 0
+    for size in (30, 10):
+        left = [r for r in todo if r.get("product") not in judge.PRODUCTS]
+        batches = [left[i : i + size] for i in range(0, len(left), size)]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for future in [pool.submit(one, b) for b in batches]:
+                try:
+                    done += future.result()
+                except Exception as exc:  # noqa: BLE001
+                    print(f"batch failed: {type(exc).__name__}: {exc}")
+    lowered = sum(judge.apply_fintech_rule(r) for r in rows)
+    with all_file.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore", restval="")
+        w.writeheader()
+        w.writerows(rows)
+    leads = [r for r in rows if r["bucket"] in judge.LEADS]
+    print(f"{done} of {len(todo)} companies answered; {lowered} fintechs lowered to C.")
+    print("  product (leads):", collections.Counter(r.get("product") or "none" for r in leads).most_common())
+    print("  on-chain (leads):", collections.Counter((r.get("market"), r.get("onchain") or "none") for r in leads).most_common())
+    return 0
 
 
 def fill_market() -> int:
@@ -175,6 +230,8 @@ def main(only_missing: bool = False, only_unsure: bool = False) -> int:
 
 
 if __name__ == "__main__":
+    if "facts" in sys.argv[1:]:
+        sys.exit(fill_facts())
     if "market" in sys.argv[1:]:
         sys.exit(fill_market())
     sys.exit(main(only_missing="missing" in sys.argv[1:], only_unsure="unsure" in sys.argv[1:]))
