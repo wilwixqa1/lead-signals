@@ -111,6 +111,7 @@
   "https://blog.base.org/blog/accelerating-base-with-flashblocks": "2026-12-05",
   "https://blog.base.org/blog/achieving-more-blob-space-in-2025": "2026-12-05",
   "https://blog.base.org/blog/advancing-ethereum-interoperability-with-rrc-7755": "2026-12-05",
+  "https://blog.base.org/blog/ai-security-flywheel": "2026-12-19",
   "https://blog.base.org/blog/announcing-the-onchain-summer-buildathon-winners": "2026-12-05",
   "https://blog.base.org/blog/b20-tokenized-stocks-on-base": "2026-12-05",
   "https://blog.base.org/blog/base-2025-mission-vision-and-strategy": "2026-12-05",
@@ -233,6 +234,7 @@
   "https://blog.base.org/customers/wintermute": "2026-12-05",
   "https://blog.base.org/stocks": "2026-12-05",
   "https://blog.colosseum.com/announcing-the-winners-of-crypto-worlds-fair": "2026-12-16",
+  "https://blog.colosseum.com/hackathon-winners-winter-school-sbpfv3-upgrades": "2026-12-19",
   "https://blog.colosseum.com/post-quantum-lean-agave-4-5-pyth-individuals": "2026-12-05",
   "https://blog.colosseum.com/post-quantum-working-group-starkraft-lusterna": "2026-12-11",
   "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots": "2026-12-11",
@@ -262,6 +264,7 @@
   "https://cointelegraph.com/markets/bitcoin-losses-ai-financing-fears-asian-stocks": "2026-12-11",
   "https://cointelegraph.com/markets/bitcoin-passes-50k-btc-price-gains-near-8-fed-rates-decision": "2026-12-10",
   "https://cointelegraph.com/markets/bitcoin-price-developers-pledge-january-quantum-proposals": "2026-12-05",
+  "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high": "2026-12-19",
   "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs": "2026-12-16",
   "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets": "2026-12-11",
   "https://cointelegraph.com/markets/bitcoin-snaps-9-week-losing-streak-with-nearly-3-gain": "2026-12-14",
@@ -285,6 +288,7 @@
   "https://cointelegraph.com/news/bank-of-england-final-rules-systemic-sterling-stablecoins": "2026-12-16",
   "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap": "2026-12-18",
   "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security": "2026-12-05",
+  "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions": "2026-12-19",
   "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords": "2026-12-05",
   "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone": "2026-12-18",
   "https://cointelegraph.com/news/bitcoin-devs-pitch-high-level-design-for-upgrading-bitcoins-cryptography": "2026-12-08",
@@ -295,6 +299,7 @@
   "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn": "2026-12-08",
   "https://cointelegraph.com/news/bitcoins-ai-security-risk-vs-quantum-threat": "2026-12-08",
   "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara": "2026-12-18",
+  "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch": "2026-12-19",
   "https://cointelegraph.com/news/bittorrent-creator-proposes-smaller-quantum-resistant-signatures-bitcoin": "2026-12-08",
   "https://cointelegraph.com/news/bitwise-crypto-etps-italy-retail-market": "2026-12-14",
   "https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack": "2026-12-08",
@@ -352,6 +357,7 @@
   "https://cointelegraph.com/news/feds-warsh-signals-changes-to-interest-rate-forecasts-in-2027": "2026-12-10",
   "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution": "2026-12-05",
   "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft": "2026-12-17",
+  "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations": "2026-12-19",
   "https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy": "2026-12-10",
   "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales": "2026-12-16",
   "https://cointelegraph.com/news/gemini-weighs-shift-cloudflare-quantum-security-controversy": "2026-12-05",
@@ -403,6 +409,7 @@
   "https://cointelegraph.com/news/satoshi-era-bitcoin-awakenings-hit-23k-btc-cryptographic-war-mode": "2026-12-05",
   "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report": "2026-12-13",
   "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities": "2026-12-08",
+  "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization": "2026-12-19",
   "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration": "2026-12-17",
   "https://cointelegraph.com/news/should-bitcoin-honor-old-keys-if-quantum-computers-can-forge-signatures": "2026-12-08",
   "https://cointelegraph.com/news/sky-co-founder-steps-down-foundation-director-liquidity-crisis": "2026-12-05",
@@ -415,6 +422,7 @@
   "https://cointelegraph.com/news/strk-jumps-starknet-quantum-resistant-l1-nikita-bier": "2026-12-05",
   "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap": "2026-12-08",
   "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin": "2026-12-08",
+  "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers": "2026-12-19",
   "https://cointelegraph.com/news/tezos-co-founder-pitches-emergency-rescue-keys-in-post-quantum-upgrade": "2026-12-11",
   "https://cointelegraph.com/news/thorchain-proposal-nodes-turn-away-illicit-funds": "2026-12-11",
   "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business": "2026-12-05",
@@ -598,6 +606,7 @@
   "https://finovate.com/cognizant-acquires-ohpen-launches-ai-powered-mortgage-utility-with-rabobank": "2026-12-16",
   "https://finovate.com/finalytics-ai-brings-real-time-personalization-to-americu-credit-union": "2026-12-05",
   "https://finovate.com/finovate-global-argentina-fighting-fraud-raising-capital-and-entering-new-markets": "2026-12-05",
+  "https://finovate.com/finovate-global-netherlands-raising-capital-and-modernizing-the-mortgage-process": "2026-12-19",
   "https://finovate.com/finovate-global-nigeria-entering-new-markets-scaling-services-and-licensing-crypto": "2026-12-12",
   "https://finovate.com/fintech-rundown-a-rapid-review-of-weekly-news-143": "2026-12-08",
   "https://finovate.com/fintech-rundown-a-rapid-review-of-weekly-news-144": "2026-12-15",
@@ -756,6 +765,7 @@
   "https://fintech.global/2026/12/18/duna-targets-the-hidden-risk-in-complex-ownership-chains": "2026-12-18",
   "https://fintech.global/2026/12/18/italys-industrial-recovery-at-risk-as-energy-costs-bite": "2026-12-18",
   "https://fintech.global/2026/12/18/lmax-group-opens-market-data-to-ai-agents-via-mcp": "2026-12-18",
+  "https://fintech.global/2026/12/18/over-5bn-was-raised-across-18-fintech-deals-this-week": "2026-12-19",
   "https://fintech.global/2026/12/18/provable-brings-private-tokenised-stock-trading-to-shield": "2026-12-18",
   "https://fintech.global/2026/12/18/tieto-and-siirto-expand-e-invoice-reach-in-finland": "2026-12-18",
   "https://fintech.global/2026/12/18/wealtharc-mcp-plugs-ai-agents-into-global-wealth-data": "2026-12-18",
@@ -868,6 +878,8 @@
   "https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds": "2026-12-17",
   "https://techcrunch.com/2026/12/16/moonshots-money-and-the-minds-behind-silicon-valleys-biggest-bets-strictlyvc-at-google-x": "2026-12-17",
   "https://techcrunch.com/2026/12/16/orange-collective-has-a-new-playbook-for-ai-native-venture-capital": "2026-12-16",
+  "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse": "2026-12-19",
+  "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates": "2026-12-19",
   "https://thefnn.com/p/ai-is-getting-the-money-cash-is-still-winning-the-market-twif-latin-america": "2026-12-05",
   "https://thefnn.com/p/airwallex-payjoy-among-inaugural-2026-fnn-changemakers-award-winners": "2026-12-15",
   "https://thefnn.com/p/all-nighter": "2026-12-12",
@@ -888,6 +900,7 @@
   "https://thefnn.com/p/on-whose-authority": "2026-12-16",
   "https://thefnn.com/p/panic-at-the-crypto-this-week-in-fraud": "2026-12-08",
   "https://thefnn.com/p/pos-mortem": "2026-12-15",
+  "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises": "2026-12-19",
   "https://thefnn.com/p/rogo-lands-400m-for-wall-street-ai-fundraises": "2026-12-13",
   "https://thefnn.com/p/sleighing-the-fundraise": "2026-12-14",
   "https://thefnn.com/p/the-fintech-land-grab-capital-stablecoins-and-the-ai-race-twif-latin-america": "2026-12-16",
@@ -938,6 +951,9 @@
   "https://www.coindesk.com/business/2026/12/16/turkey-makes-first-known-arrests-over-promotion-of-crypto-prediction-markets": "2026-12-16",
   "https://www.coindesk.com/business/2026/12/16/ukraine-raises-usd7-7-million-for-war-effort-with-first-ever-sale-of-seized-crypto": "2026-12-16",
   "https://www.coindesk.com/business/2026/12/17/ubs-joins-stablecoin-reserve-race-with-new-fund-plans-tokenized-shares-for-2027": "2026-12-18",
+  "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization": "2026-12-19",
+  "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million": "2026-12-19",
+  "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny": "2026-12-19",
   "https://www.coindesk.com/coindesk-indices/2026/12/09/crypto-long-and-short-crypto-had-a-head-start-on-last-week-s-security-scare": "2026-12-10",
   "https://www.coindesk.com/coindesk-indices/2026/12/10/crypto-for-advisors": "2026-12-11",
   "https://www.coindesk.com/coindesk-indices/2026/12/16/crypto-long-and-short-pre-ipo-perpetuals-called-anthropic-s-open-within-0-2": "2026-12-16",
@@ -1018,6 +1034,7 @@
   "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks": "2026-12-16",
   "https://www.coindesk.com/markets/2026/12/17/nobody-is-leaving-bitcoin-futures-even-at-bear-market-depths-here-s-why-that-matters": "2026-12-17",
   "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges": "2026-12-18",
+  "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts": "2026-12-19",
   "https://www.coindesk.com/opinion/2026/12/10/selling-everything-is-not-a-security-plan": "2026-12-11",
   "https://www.coindesk.com/opinion/2026/12/11/reports-of-bitcoin-s-death-have-always-been-greatly-exaggerated": "2026-12-12",
   "https://www.coindesk.com/opinion/2026/12/12/a-darwinian-market-is-coming-and-fed-is-the-reason": "2026-12-13",
@@ -1056,6 +1073,7 @@
   "https://www.coindesk.com/policy/2026/12/16/next-u-s-house-speaker-pushing-ai-bill-of-rights-that-starts-with-power-to-switch-it-off": "2026-12-17",
   "https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations": "2026-12-18",
   "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package": "2026-12-17",
+  "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud": "2026-12-19",
   "https://www.coindesk.com/tech/2026/12/04/aptos-targets-quantum-resistant-wallets-by-year-end-as-crypto-grapples-with-encryption-fears": "2026-12-08",
   "https://www.coindesk.com/tech/2026/12/04/could-someone-steal-your-bitcoin-without-your-keys-the-math-behind-the-nsa-warning": "2026-12-05",
   "https://www.coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade": "2026-12-05",
@@ -1099,6 +1117,7 @@
   "https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization": "2026-12-16",
   "https://www.coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base": "2026-12-16",
   "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public": "2026-12-17",
+  "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares": "2026-12-19",
   "https://www.dlnews.com/articles/markets/nvidia-futures-volume-hits-usd42-billion-on-hyperliquid": "2026-12-16",
   "https://www.dlnews.com/articles/regulation/cards-overtake-cash-in-eurozone-shops-for-the-first-time": "2026-12-16",
   "https://www.dlnews.com/articles/regulation/occ-opens-stablecoin-licensing-under-genius-act": "2026-12-18",
@@ -1152,6 +1171,7 @@
   "https://www.finextra.com/blogposting/33824/from-worker-to-consumer-the-silent-shift-that-redefined-prosperity": "2026-12-18",
   "https://www.finextra.com/blogposting/33825/as-the-k-shaped-economy-reaches-main-street-context-will-be-the-only-honest-advice": "2026-12-18",
   "https://www.finextra.com/blogposting/33826/2027-payments-predictions-what-uk-smes-need-to-know": "2026-12-18",
+  "https://www.finextra.com/blogposting/33829/the-invisible-heist-the-day-ai-brought-banks-to-their-knees": "2026-12-19",
   "https://www.finextra.com/event-info/641/how-smes-can-simplify-cross-border-money-movement-while-reducing-costs-and-complexity": "2026-12-05",
   "https://www.finextra.com/event-info/646/closing-the-dispute-gap-how-closer-collaboration-can-reduce-chargebacks": "2026-12-05",
   "https://www.finextra.com/event-info/648/who-controls-payment-initiation-the-battle-for-the-future-of-payments": "2026-12-05",
@@ -1227,6 +1247,7 @@
   "https://www.finextra.com/newsarticle/48916/lloyds-tackles-data-poverty-with-refurbished-phones-to-help-people-access-online-services": "2026-12-18",
   "https://www.finextra.com/newsarticle/48917/block-agrees-964m-settlement-over-cash-app-aml-failures": "2026-12-18",
   "https://www.finextra.com/newsarticle/48918/fca-fines-equifax-for-failing-to-protect-consumer-credit-data": "2026-12-18",
+  "https://www.finextra.com/newsarticle/48919/bunq-wins-regulatory-green-light-in-canada": "2026-12-19",
   "https://www.finextra.com/pressarticle/111858/monex-canada-relocates-toronto-hq": "2026-12-05",
   "https://www.finextra.com/pressarticle/111859/synechron-expands-ai-capabilities-with-mantel-acquisition": "2026-12-05",
   "https://www.finextra.com/pressarticle/111860/lumin-digital-adds-ai-agent-detection-capabilities": "2026-12-05",
@@ -1332,6 +1353,7 @@
   "https://www.finextra.com/pressarticle/112004/citi-commercial-bank-rolls-out-digital-standby-letters-of-credit-on-citidirect": "2026-12-18",
   "https://www.finextra.com/pressarticle/112005/bitget-secures-full-licence-from-dubais-virtual-assets-regulatory-authority": "2026-12-18",
   "https://www.finextra.com/pressarticle/112006/horizon-trading-solutions-launches-prediction-market-making-bundle": "2026-12-18",
+  "https://www.finextra.com/pressarticle/112007/fiserv-takes-on-quantum-cyber-threat-with-new-security-practice": "2026-12-19",
   "https://www.finextra.com/videoarticle/3651/winning-corporate-trust-what-mid-sized-businesses-need-from-their-banks": "2026-12-05",
   "https://www.finextra.com/videoarticle/3652/how-can-firms-fortify-infrastructures-in-the-face-of-looming-cyber-threats": "2026-12-10",
   "https://www.finextra.com/videoarticle/3653/sflive-hackathon-how-the-local-energy-market-could-be-sustainably-financed": "2026-12-14",
@@ -1520,6 +1542,7 @@
   "https://www.pymnts.com/commerce/ecommerce/2026/google-brings-direct-checkout-to-youtube-ads-through-commerce-protocol": "2026-12-11",
   "https://www.pymnts.com/commerce/ecommerce/2026/online-sellers-outpace-retail-holiday-shopping-picks-up": "2026-12-16",
   "https://www.pymnts.com/commerce/ecommerce/2026/paypal-says-checkout-may-stop-being-the-last-step-in-shopping": "2026-12-08",
+  "https://www.pymnts.com/consumer-finance/2026/christmas-movies-give-holiday-spending-reality-check": "2026-12-19",
   "https://www.pymnts.com/consumer-finance/2026/fed-hike-puts-installment-credits-appeal-in-focus": "2026-12-10",
   "https://www.pymnts.com/consumer-insights/2026/5-things-to-know-about-why-fans-walk-away-at-checkout": "2026-12-10",
   "https://www.pymnts.com/consumer-insights/2026/card-switchers-want-bigger-limits-almost-as-much-as-bonuses": "2026-12-05",
@@ -1538,6 +1561,7 @@
   "https://www.pymnts.com/cryptocurrency/2026/crypto-ai-security-threat-could-hit-prices-before-wallets": "2026-12-05",
   "https://www.pymnts.com/cryptocurrency/2026/dormant-bitcoin-wallets-move-1-2-billion-amid-security-woes": "2026-12-07",
   "https://www.pymnts.com/cryptocurrency/2026/esma-urges-european-union-consumers-pull-funds-from-unlicensed-crypto-platforms": "2026-12-16",
+  "https://www.pymnts.com/cryptocurrency/2026/stablecoin-expansion-creates-new-business-financial-crime-specialists": "2026-12-19",
   "https://www.pymnts.com/cryptocurrency/2026/stablecoin-rules-are-falling-into-place-now-comes-the-cfo-test": "2026-12-15",
   "https://www.pymnts.com/cybersecurity/2026/ai-agents-point-financial-crime-teams-toward-criminal-networks": "2026-12-11",
   "https://www.pymnts.com/cybersecurity/2026/ai-encryption-threats-spark-panic-among-cyber-defenders": "2026-12-08",
@@ -1552,6 +1576,7 @@
   "https://www.pymnts.com/cybersecurity/2026/jpmorgan-targets-july-for-post-quantum-encryption-as-banks-race-to-respond": "2026-12-18",
   "https://www.pymnts.com/cybersecurity/2026/microsoft-rushes-emergency-patch-as-attackers-target-windows-web-servers": "2026-12-11",
   "https://www.pymnts.com/cybersecurity/2026/rakuten-securities-to-pay-12-each-to-2-7-million-clients-after-data-breach": "2026-12-12",
+  "https://www.pymnts.com/cybersecurity/2026/researcher-finds-traditional-computers-could-one-day-threaten-internet-encryption": "2026-12-19",
   "https://www.pymnts.com/cybersecurity/2026/solana-taps-mastercard-and-59-other-firms-to-achieve-post-quantum-security": "2026-12-10",
   "https://www.pymnts.com/cybersecurity/2026/us-officials-link-recent-cia-and-fbi-hacks-to-chinese-operatives-using-ai": "2026-12-05",
   "https://www.pymnts.com/cybersecurity/2026/what-happens-bank-security-when-secrets-stop": "2026-12-16",
@@ -1603,6 +1628,7 @@
   "https://www.pymnts.com/news/artificial-intelligence/2026/meta-launches-muse-and-local-connectors-in-eu": "2026-12-08",
   "https://www.pymnts.com/news/artificial-intelligence/2026/meta-targets-business-workflows-with-efficiency-focused-muse-ember-1-1-model": "2026-12-08",
   "https://www.pymnts.com/news/artificial-intelligence/2026/meta-to-introduce-employee-ai-budgets-as-usage-costs-climb": "2026-12-17",
+  "https://www.pymnts.com/news/artificial-intelligence/2026/microsoft-copilot-paid-seat-growth-hits-record-low": "2026-12-19",
   "https://www.pymnts.com/news/artificial-intelligence/2026/microsoft-doubles-commercial-copilot-users-as-enterprise-ai-battle-heats-up": "2026-12-16",
   "https://www.pymnts.com/news/artificial-intelligence/2026/open-ai-wants-workers-focused-on-revenue-growth-ahead-of-ipo": "2026-12-07",
   "https://www.pymnts.com/news/artificial-intelligence/2026/openai-astra-gemini-titanium-headline-big-week-frontier-ai": "2026-12-18",
@@ -1618,11 +1644,13 @@
   "https://www.pymnts.com/news/artificial-intelligence/2026/tech-giants-team-up-to-make-ai-data-portable": "2026-12-08",
   "https://www.pymnts.com/news/artificial-intelligence/2026/the-vibe-coding-boom-has-its-first-casualties": "2026-12-08",
   "https://www.pymnts.com/news/artificial-intelligence/2026/tight-budgets-cant-stop-consumers-from-paying-for-ai": "2026-12-10",
+  "https://www.pymnts.com/news/artificial-intelligence/2026/warner-bros-discovery-hands-invoice-errors-seven-ai-agents": "2026-12-19",
   "https://www.pymnts.com/news/artificial-intelligence/2026/waystar-ai-targets-40-billion-dollars-insurer-takebacks": "2026-12-16",
   "https://www.pymnts.com/news/artificial-intelligence/2026/white-house-launches-ai-workforce-hub-track-how-jobs-are-changing": "2026-12-17",
   "https://www.pymnts.com/news/artificial-intelligence/2026/whoop-preps-ai-features-to-flag-potential-illness-and-call-doctors": "2026-12-18",
   "https://www.pymnts.com/news/b2b-payments/2026/fleet-operators-tap-payment-data-to-protect-profits-at-the-pump": "2026-12-14",
   "https://www.pymnts.com/news/b2b-payments/2026/higher-rates-raise-the-price-of-idle-cash-abroad": "2026-12-12",
+  "https://www.pymnts.com/news/b2b-payments/2026/how-2026-turned-b2b-payments-into-a-distribution-business": "2026-12-19",
   "https://www.pymnts.com/news/b2b-payments/2026/how-supplier-balance-sheets-are-powering-b2bs-next-payments-network": "2026-12-14",
   "https://www.pymnts.com/news/b2b-payments/2026/microsofts-ai-cuts-collection-costs-by-a-third": "2026-12-10",
   "https://www.pymnts.com/news/b2b-payments/2026/middle-market-firms-put-cash-visibility-ahead-of-growth": "2026-12-18",
@@ -1631,12 +1659,15 @@
   "https://www.pymnts.com/news/banking/2026/banks-build-international-transfers-into-everyday-accounts": "2026-12-10",
   "https://www.pymnts.com/news/banking/2026/banks-grow-weary-over-cost-of-ai-powered-threat-protections": "2026-12-07",
   "https://www.pymnts.com/news/banking/2026/barclays-steps-up-united-states-transaction-banking-push": "2026-12-17",
+  "https://www.pymnts.com/news/banking/2026/european-neobank-bunq-secures-canadian-licenses-to-target-cross-border-users": "2026-12-19",
+  "https://www.pymnts.com/news/banking/2026/fiserv-forms-security-unit-to-help-banks-combat-cybersecurity-threats": "2026-12-19",
   "https://www.pymnts.com/news/banking/2026/monzo-raises-500-million-for-uk-and-eu-expansion": "2026-12-14",
   "https://www.pymnts.com/news/banking/2026/santander-looks-to-expand-us-retail-banking-footprint": "2026-12-07",
   "https://www.pymnts.com/news/banking/2026/synapse-settlement-exposes-a-blind-spot-in-fintech-finance": "2026-12-16",
   "https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4": "2026-12-05",
   "https://www.pymnts.com/news/cross-border-payments/africa/2026/ebanx-says-selling-online-africa-takes-more-than-cards": "2026-12-07",
   "https://www.pymnts.com/news/delivery/2026/amazon-deploys-robots-alongside-delivery-associates-in-austin": "2026-12-08",
+  "https://www.pymnts.com/news/delivery/2026/amazon-taps-zipline-to-scale-drone-deliveries-in-2027": "2026-12-19",
   "https://www.pymnts.com/news/investment-tracker/2026/clickhouse-raises-500-million-to-help-enterprises-cut-ai-costs": "2026-12-15",
   "https://www.pymnts.com/news/investment-tracker/2026/databricks-valuation-hits-236-billion-with-new-funding": "2026-12-16",
   "https://www.pymnts.com/news/investment-tracker/2026/doppel-raises-150-million-to-defend-against-social-engineering-scams": "2026-12-16",
@@ -1655,6 +1686,7 @@
   "https://www.pymnts.com/news/retail/2026/squeezed-shoppers-flock-discount-secondhand-apparel-retailers-bank-of-america-says": "2026-12-16",
   "https://www.pymnts.com/news/retail/2026/walmart-sees-higher-conversion-rates-from-ai-shoppers-and-an-opening-to-gain-share": "2026-12-08",
   "https://www.pymnts.com/partnerships/2026/paysafe-brings-its-formula-e-racing-team-to-roblox": "2026-12-18",
+  "https://www.pymnts.com/partnerships/2026/uber-and-illumia-to-enable-students-to-spend-campus-funds-on-meals-and-rides": "2026-12-19",
   "https://www.pymnts.com/personnel/2026/amazon-cuts-nearly-1000-white-collar-jobs-in-books-kindle-and-amazon-business": "2026-12-05",
   "https://www.pymnts.com/personnel/2026/chime-recruits-intuit-executive-as-cfo-ahead-of-planned-stride-bank-acquisition": "2026-12-16",
   "https://www.pymnts.com/pymnts-features/the-weekender/2026/santas-adult-wish-list-requires-a-bigger-sleigh": "2026-12-13",
@@ -1716,6 +1748,7 @@
   "https://www.theblock.co/news/business/2026-12-17-coinbase-ceo-brian-armstrong-declares-agentic-finance-456043": "2026-12-18",
   "https://www.theblock.co/news/business/2026-12-17-kraken-payward-xpo-tokenized-private-company-shares-455937": "2026-12-17",
   "https://www.theblock.co/news/business/2026-12-17-ondo-perps-chainlink-data-streams-us-stock-perpetuals-455969": "2026-12-18",
+  "https://www.theblock.co/news/business/2026-12-18-justin-sun-usd1-not-safe-witkoff-world-liberty-stablecoin-456171": "2026-12-19",
   "https://www.theblock.co/news/deals/2026-12-08-solana-prediction-markets-platform-proto-10x-leverage-funding-451576": "2026-12-08",
   "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816": "2026-12-07",
   "https://www.theblock.co/news/defi/2026-12-08-blocks-bitkey-says-attacker-accessed-8708-customer-email-addresses-through-aftership-apis-451252": "2026-12-08",
@@ -1762,6 +1795,7 @@
   "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926": "2026-12-17",
   "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903": "2026-12-17",
   "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121": "2026-12-18",
+  "https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159": "2026-12-19",
   "https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839": "2026-12-16",
   "https://www.theblock.co/news/markets/2026-12-03-mark-cuban-says-bitcoin-crypto-lost-their-way-449720": "2026-12-05",
   "https://www.theblock.co/news/markets/2026-12-04-ark-sells-21-7-million-in-cloudflare-shares-buys-13-million-each-in-coinbase-and-circle-450140": "2026-12-05",
@@ -1798,6 +1832,7 @@
   "https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966": "2026-12-17",
   "https://www.theblock.co/news/markets/2026-12-17-eigen-labs-proposes-ending-token-inflation-scaling-back-crypto-operations-focus-on-ai-455974": "2026-12-17",
   "https://www.theblock.co/news/markets/2026-12-17-jpmorgan-says-bitcoin-positioning-turns-extremely-bearish-amid-quantum-fears-456018": "2026-12-18",
+  "https://www.theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186": "2026-12-19",
   "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093": "2026-12-18",
   "https://www.theblock.co/news/markets/2026-12-18-standard-chartered-sticks-with-bullish-arbitrum-outlook-despite-crypto-selloff-456108": "2026-12-18",
   "https://www.theblock.co/news/regulation/2026-12-04-cftc-moves-to-cement-sports-betting-oversight-with-public-interest-rule-450651": "2026-12-05",
@@ -1838,6 +1873,8 @@
   "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080": "2026-12-18",
   "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074": "2026-12-18",
   "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092": "2026-12-18",
+  "https://www.theblock.co/news/regulation/2026-12-18-kalshi-and-five-native-american-tribes-launch-prediction-markets-consortium-456187": "2026-12-19",
+  "https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203": "2026-12-19",
   "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185": "2026-12-08",
   "https://www.theblock.co/news/web3/2026-12-08-bitcoin-og-miner-pauses-transfers-after-moving-879-million-451216": "2026-12-08",
   "https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668": "2026-12-11",
@@ -1856,6 +1893,7 @@
   "https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704": "2026-12-16",
   "https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864": "2026-12-17",
   "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033": "2026-12-18",
+  "https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan-drops-tripwireold-btc-wallets-move-92-million-more-crypto-news-456197": "2026-12-19",
   "https://www.theblock.co/newsletters/the-funding/2026-12-15-quantum-sell-off-whats-next-for-crypto-liquid-funds-455072": "2026-12-16",
   "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595": "2026-12-11",
   "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-17-bitcoin-fell-32-tokenized-assets-grew-65-455688": "2026-12-17"
@@ -2021,6 +2059,12 @@
      "signal": "X post by @0x4Mica: Product launch: 4Mica is live on Ethereum mainnet.",
      "source": "X search",
      "url": "https://x.com/0x4Mica/status/2133238953784303674"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @mysterymeat: Closed beta opened for pay-per-use RPC over x402",
+     "source": "X search",
+     "url": "https://x.com/mysterymeat/status/2134025871417856395"
     }
    ]
   },
@@ -2166,6 +2210,12 @@
      "signal": "In the news: ICYMI fintech funding round-up: GoDutch, Acclaim, Starlight, and more",
      "source": "Fintech Futures",
      "url": "https://www.fintechfutures.com/venture-capital-funding/icymi-fintech-funding-round-up-godutch-acclaim-starlight-and-more"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
     }
    ]
   },
@@ -2203,6 +2253,19 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/acctual"
+    }
+   ]
+  },
+  "acecam": {
+   "first_seen": "2026-12-19",
+   "name": "Ace Cam, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $5,555,000 sold of $5,555,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1944046/000194404626000001/"
     }
    ]
   },
@@ -2485,6 +2548,18 @@
     }
    ]
   },
+  "agoradata": {
+   "first_seen": "2026-12-19",
+   "name": "Agora Data",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
+    }
+   ]
+  },
   "agoric": {
    "first_seen": "2026-12-05",
    "name": "Agoric",
@@ -2542,6 +2617,19 @@
      "signal": "X post by @Encryptedbtc: Launch of a ranking directory and smart router for AI agent APIs",
      "source": "X search",
      "url": "https://x.com/Encryptedbtc/status/2131910256955686931"
+    }
+   ]
+  },
+  "aiautoglassexperts": {
+   "first_seen": "2026-12-19",
+   "name": "AI Auto Glass Experts, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $1,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2089601/000208960126000003/"
     }
    ]
   },
@@ -2639,6 +2727,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/aire"
+    }
+   ]
+  },
+  "airtelmoneyandterrapay": {
+   "first_seen": "2026-12-19",
+   "name": "Airtel Money and TerraPay",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news (The Paypers): Launched a cross-border mobile money wallet transfer service in six African markets via TerraPay's Xend.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -3648,6 +3748,18 @@
     }
    ]
   },
+  "archprime": {
+   "first_seen": "2026-12-19",
+   "name": "Arch Prime",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @baron_dgreat: Opened to everyone, with crypto perps and stock markets",
+     "source": "X search",
+     "url": "https://x.com/baron_dgreat/status/2134191180002791737"
+    }
+   ]
+  },
   "archwayfinance": {
    "first_seen": "2026-12-05",
    "name": "Archway Finance",
@@ -4294,6 +4406,19 @@
     }
    ]
   },
+  "averionanalytics": {
+   "first_seen": "2026-12-19",
+   "name": "Averion Analytics Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $200,000 sold",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2171245/000217124526000001/"
+    }
+   ]
+  },
   "avinya": {
    "first_seen": "2026-12-05",
    "name": "Avinya Labs",
@@ -4387,6 +4512,12 @@
      "signal": "In the news: EBRD leads $34.5m Series A funding round for Egyptian fintech Axis",
      "source": "Fintech Futures",
      "url": "https://www.fintechfutures.com/venture-capital-funding/axis-34-5m-series-a-egypt"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
     }
    ]
   },
@@ -4722,6 +4853,18 @@
     }
    ]
   },
+  "basis": {
+   "first_seen": "2026-12-19",
+   "name": "Basis",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @Basisbrown: Product launch of the stock-pair trading terminal",
+     "source": "X search",
+     "url": "https://x.com/Basisbrown/status/2134234942385336784"
+    }
+   ]
+  },
   "basistheory": {
    "first_seen": "2026-12-07",
    "name": "Basis Theory",
@@ -4731,6 +4874,18 @@
      "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 68 employees; Hiring on Linkedin; 2 senior leadership hires",
      "source": "Sales Navigator",
      "url": "https://www.linkedin.com/sales/company/73960351"
+    }
+   ]
+  },
+  "bastion": {
+   "first_seen": "2026-12-19",
+   "name": "Bastion",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Stablecoin Expansion Creates New Business for Financial Crime Specialists",
+     "source": "PYMNTS",
+     "url": "https://www.pymnts.com/cryptocurrency/2026/stablecoin-expansion-creates-new-business-financial-crime-specialists/"
     }
    ]
   },
@@ -6237,6 +6392,18 @@
     }
    ]
   },
+  "brookset": {
+   "first_seen": "2026-12-19",
+   "name": "Brookset",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "YC Winter 2027, team of 1",
+     "source": "Y Combinator directory",
+     "url": "https://www.ycombinator.com/companies/brookset"
+    }
+   ]
+  },
   "btcdirect": {
    "first_seen": "2026-12-11",
    "name": "BTC Direct",
@@ -6426,6 +6593,12 @@
      "signal": "X post by @byzanlink: Raised a $4.7M seed round, bringing total funding to $6M",
      "source": "X search",
      "url": "https://x.com/byzanlink/status/2133562598968955196"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @AnbuKannappan: $4.7M seed round covered by Decrypt",
+     "source": "X search",
+     "url": "https://x.com/AnbuKannappan/status/2133900335764877575"
     }
    ]
   },
@@ -6519,6 +6692,19 @@
     }
    ]
   },
+  "canaweddinggroup": {
+   "first_seen": "2026-12-19",
+   "name": "Cana Wedding Group Inc",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $1 sold of $1 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2120725/000212072526000002/"
+    }
+   ]
+  },
   "cancore": {
    "first_seen": "2026-12-10",
    "name": "Cancore",
@@ -6570,6 +6756,12 @@
      "signal": "X post by @CanopyMarketAi: Product launch: marketplace now live",
      "source": "X search",
      "url": "https://x.com/CanopyMarketAi/status/2133628777213366398"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @CanopyMarketAi: Product launch of the marketplace",
+     "source": "X search",
+     "url": "https://x.com/CanopyMarketAi/status/2134302751169315219"
     }
    ]
   },
@@ -6618,6 +6810,19 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/capa"
+    }
+   ]
+  },
+  "capitalbusinessendeavors": {
+   "first_seen": "2026-12-19",
+   "name": "Capital Business Endeavors, LLC",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: amount not stated",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2169658/000216965826000001/"
     }
    ]
   },
@@ -7123,6 +7328,18 @@
     }
    ]
   },
+  "choice": {
+   "first_seen": "2026-12-19",
+   "name": "Choice",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @amarkram67: Launched Choice V2",
+     "source": "X search",
+     "url": "https://x.com/amarkram67/status/2134154090062237917"
+    }
+   ]
+  },
   "chowdeck": {
    "first_seen": "2026-12-08",
    "name": "Chowdeck",
@@ -7500,6 +7717,12 @@
      "signal": "X post by @CodexFX (found by Grok): Raised $30M Series A",
      "source": "Grok X search",
      "url": "https://x.com/CodexFX/status/2133531940674523211"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @Thaovy19T: $30M Series A led by Pantera at a $130M post-money valuation",
+     "source": "X search",
+     "url": "https://x.com/Thaovy19T/status/2134271271756341389"
     }
    ]
   },
@@ -7722,6 +7945,24 @@
      "signal": "In the news (Cryptonews): Announced a $42M round led by HSG, valuing the company at more than $500M. The round closed in July and was announced on 2026-12-16 or 2026-12-17, depending on the source, to expand its stableco",
      "source": "News search (Claude)",
      "url": "https://cryptonews.net/news/finance/33909222/"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @iiam_Akshay: $42M strategic round led by HSG, to expand in the US, Europe and Asia",
+     "source": "X search",
+     "url": "https://x.com/iiam_Akshay/status/2133930608602832916"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @ManoppoMarco (found by Grok): Raised $42M strategic round (total >$70M)",
+     "source": "Grok X search",
+     "url": "https://x.com/ManoppoMarco/status/2134287696738816361"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
     }
    ]
   },
@@ -8886,6 +9127,19 @@
     }
    ]
   },
+  "cugentic": {
+   "first_seen": "2026-12-19",
+   "name": "CUgentic Corp",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $25,000 sold of $250,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168826/000216882626000001/"
+    }
+   ]
+  },
   "cura": {
    "first_seen": "2026-12-05",
    "name": "Cura Inc.",
@@ -9185,6 +9439,19 @@
      "signal": "Filed Form D: $3,500,000 sold of $20,000,000 offered",
      "source": "SEC Form D filings",
      "url": "https://www.sec.gov/Archives/edgar/data/1589984/000158998426000002/"
+    }
+   ]
+  },
+  "dash2dynamics": {
+   "first_seen": "2026-12-19",
+   "name": "Dash 2 Dynamics, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $1,476,666 sold of $3,704,600 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2170238/000217023826000001/"
     }
    ]
   },
@@ -10123,6 +10390,12 @@
      "signal": "X post by @david_nonez: Raised $9M",
      "source": "X search",
      "url": "https://x.com/david_nonez/status/2133020130133320151"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @plesenam2: $10.5M seed round (backers include Animoca Brands, Arcane Group, Mapleblock)",
+     "source": "X search",
+     "url": "https://x.com/plesenam2/status/2134190068281860568"
     }
    ]
   },
@@ -10655,6 +10928,12 @@
      "signal": "X post by @Elypx402: Announced the product, built on Elysium",
      "source": "X search",
      "url": "https://x.com/Elypx402/status/2127818741878870160"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @Elypx402: Live on Elysium mainnet, launching an Agent Commerce OS",
+     "source": "X search",
+     "url": "https://x.com/Elypx402/status/2134232410300825632"
     }
    ]
   },
@@ -10913,6 +11192,18 @@
     }
    ]
   },
+  "eskygroup": {
+   "first_seen": "2026-12-19",
+   "name": "eSky Group",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news (The Paypers): Launched a native Google Pay integration on its Romanian website. Customers can pay inside the booking form without a redirect.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
+    }
+   ]
+  },
   "espressosystems": {
    "first_seen": "2026-12-08",
    "name": "Espresso Systems",
@@ -11018,6 +11309,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/ethermail"
+    }
+   ]
+  },
+  "ethiotelecommastercardanddashenbank": {
+   "first_seen": "2026-12-19",
+   "name": "Ethio telecom, Mastercard and Dashen Bank",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news (The Paypers): Launched the telebirr virtual card.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -12852,6 +13155,12 @@
      "signal": "In the news: ICYMI fintech funding round-up: GoDutch, Acclaim, Starlight, and more",
      "source": "Fintech Futures",
      "url": "https://www.fintechfutures.com/venture-capital-funding/icymi-fintech-funding-round-up-godutch-acclaim-starlight-and-more"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Finovate Global Netherlands: Raising Capital and Modernizing the Mortgage Process",
+     "source": "Finovate blog",
+     "url": "https://finovate.com/finovate-global-netherlands-raising-capital-and-modernizing-the-mortgage-process/"
     }
    ]
   },
@@ -13105,6 +13414,12 @@
      "signal": "X post by @Logan_Onchain: Now routes orders to Hyperliquid and Atlas; raised a $15M Series A in June 2025",
      "source": "X search",
      "url": "https://x.com/Logan_Onchain/status/2133896140785348944"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @shaeonxyz (found by Grok): Raised $25.94M including $15M Series A led by Paradigm",
+     "source": "Grok X search",
+     "url": "https://x.com/shaeonxyz/status/2134261631685366007"
     }
    ]
   },
@@ -13415,6 +13730,19 @@
      "signal": "In the news: TreasurUp and Hercle bring stablecoin payments into European business banking",
      "source": "Finextra",
      "url": "https://www.finextra.com/pressarticle/111875/treasurup-and-hercle-bring-stablecoin-payments-into-european-business-banking?utm_medium=rssfinextra&utm_source=finextrafeed"
+    }
+   ]
+  },
+  "hermesvision": {
+   "first_seen": "2026-12-19",
+   "name": "Hermes Vision, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $1,425,000 sold of $1,800,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2168337/000216833726000001/"
     }
    ]
   },
@@ -13900,6 +14228,12 @@
      "signal": "In the news: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
      "source": "Cointelegraph",
      "url": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "In the news: Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+     "source": "CoinDesk",
+     "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
     }
    ]
   },
@@ -14289,6 +14623,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/infinilex-consultancy"
+    }
+   ]
+  },
+  "infinite": {
+   "first_seen": "2026-12-19",
+   "name": "Infinite",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Stablecoin Expansion Creates New Business for Financial Crime Specialists",
+     "source": "PYMNTS",
+     "url": "https://www.pymnts.com/cryptocurrency/2026/stablecoin-expansion-creates-new-business-financial-crime-specialists/"
     }
    ]
   },
@@ -15183,6 +15529,12 @@
      "signal": "X post by @CryptoRank_VCs: $50M Series B led by Norwest",
      "source": "X search",
      "url": "https://x.com/CryptoRank_VCs/status/2132837537593037185"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @Twiter_score: $50M Series B backed by Norwest, Galaxy, Illuminate and VanEck",
+     "source": "X search",
+     "url": "https://x.com/Twiter_score/status/2134000842160386150"
     }
    ]
   },
@@ -15201,6 +15553,12 @@
      "signal": "X post by @KasGateHQ: Mainnet Beta launch planned for Dec 19-20",
      "source": "X search",
      "url": "https://x.com/KasGateHQ/status/2133596324285260215"
+    },
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @PrincipiaRes: Mainnet Beta scheduled for Dec 19",
+     "source": "X search",
+     "url": "https://x.com/PrincipiaRes/status/2134259954290765861"
     }
    ]
   },
@@ -15590,6 +15948,18 @@
     }
    ]
   },
+  "kleepay": {
+   "first_seen": "2026-12-19",
+   "name": "KleePay",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @KleePay: Launched on the App Store and Google Play, invite-only access",
+     "source": "X search",
+     "url": "https://x.com/KleePay/status/2134139756149878858"
+    }
+   ]
+  },
   "kleos": {
    "first_seen": "2026-12-15",
    "name": "KLEOS",
@@ -15635,6 +16005,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/klink-finance"
+    }
+   ]
+  },
+  "klivvr": {
+   "first_seen": "2026-12-19",
+   "name": "Klivvr",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Finovate Global Netherlands: Raising Capital and Modernizing the Mortgage Process",
+     "source": "Finovate blog",
+     "url": "https://finovate.com/finovate-global-netherlands-raising-capital-and-modernizing-the-mortgage-process/"
     }
    ]
   },
@@ -16786,6 +17168,19 @@
     }
    ]
   },
+  "lumastryke": {
+   "first_seen": "2026-12-19",
+   "name": "LumaStryke, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: amount not stated of $1,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2166327/000216632726000003/"
+    }
+   ]
+  },
   "lumena": {
    "first_seen": "2026-12-05",
    "name": "Lumena Labs",
@@ -16885,6 +17280,12 @@
      "signal": "In the news: Finovate Global Nigeria: Entering New Markets, Scaling Services, and Licensing Crypto",
      "source": "Finovate blog",
      "url": "https://finovate.com/finovate-global-nigeria-entering-new-markets-scaling-services-and-licensing-crypto/"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Finovate Global Netherlands: Raising Capital and Modernizing the Mortgage Process",
+     "source": "Finovate blog",
+     "url": "https://finovate.com/finovate-global-netherlands-raising-capital-and-modernizing-the-mortgage-process/"
     }
    ]
   },
@@ -18050,6 +18451,12 @@
      "signal": "In the news (The Paypers): Unveiled Chopper, an AI model for card fraud, in collaboration with NVIDIA",
      "source": "News search (Claude)",
      "url": "https://thepaypers.com/news"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news (The Paypers): Launched self-service Click to Pay activation for merchants.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -18098,6 +18505,19 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/monay"
+    }
+   ]
+  },
+  "mondiorobotics": {
+   "first_seen": "2026-12-19",
+   "name": "Mondio Robotics, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $50,000 sold of $200,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2170828/000217082826000001/"
     }
    ]
   },
@@ -18326,6 +18746,12 @@
      "signal": "In the news: Reap and Mosta to lunch stabelcoin business cards in 160 countries",
      "source": "Finextra",
      "url": "https://www.finextra.com/pressarticle/111949/reap-and-mosta-to-lunch-stabelcoin-business-cards-in-160-countries?utm_medium=rssfinextra&utm_source=finextrafeed"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Finovate Global Netherlands: Raising Capital and Modernizing the Mortgage Process",
+     "source": "Finovate blog",
+     "url": "https://finovate.com/finovate-global-netherlands-raising-capital-and-modernizing-the-mortgage-process/"
     }
    ]
   },
@@ -18434,6 +18860,19 @@
      "signal": "YC Spring 2026, team of 3",
      "source": "Y Combinator directory",
      "url": "https://www.ycombinator.com/companies/multiplier"
+    }
+   ]
+  },
+  "mundanesystems": {
+   "first_seen": "2026-12-19",
+   "name": "Mundane Systems, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $11,044,996 sold of $11,129,995 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2171043/000217104326000001/"
     }
    ]
   },
@@ -19182,6 +19621,18 @@
     }
    ]
   },
+  "northinvestments": {
+   "first_seen": "2026-12-19",
+   "name": "North Investments Company",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @NorthInvestCo: Added tokenized U.S. Treasury bills",
+     "source": "X search",
+     "url": "https://x.com/NorthInvestCo/status/2134064673792417822"
+    }
+   ]
+  },
   "novacrust": {
    "first_seen": "2026-12-05",
    "name": "Novacrust",
@@ -19361,6 +19812,12 @@
      "signal": "X post by @aryah_oztanir: Launch of o11 kits, which plug into the o11 wallet for pay-per-call payments",
      "source": "X search",
      "url": "https://x.com/aryah_oztanir/status/2132561611399544898"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @aryah_oztanir: Product launch announcement",
+     "source": "X search",
+     "url": "https://x.com/aryah_oztanir/status/2133992490424492354"
     }
    ]
   },
@@ -19536,6 +19993,19 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/oma3"
+    }
+   ]
+  },
+  "omnibus": {
+   "first_seen": "2026-12-19",
+   "name": "OmniBus, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $80,000 sold of $500,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2171187/000217118726000001/"
     }
    ]
   },
@@ -20412,6 +20882,19 @@
     }
    ]
   },
+  "pageport": {
+   "first_seen": "2026-12-19",
+   "name": "Pageport Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $24,067,500 sold of $26,692,500 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2170416/000217041626000001/"
+    }
+   ]
+  },
   "pagga": {
    "first_seen": "2026-12-05",
    "name": "Pagga",
@@ -20553,6 +21036,19 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/parabolik"
+    }
+   ]
+  },
+  "paragility": {
+   "first_seen": "2026-12-19",
+   "name": "Paragility, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $500,000 sold of $2,000,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2171203/000217120326000001/"
     }
    ]
   },
@@ -21334,6 +21830,19 @@
     }
    ]
   },
+  "podconnect": {
+   "first_seen": "2026-12-19",
+   "name": "Pod Connect Inc",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $155,000 sold of $155,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2170868/000217086826000001/"
+    }
+   ]
+  },
   "polymath": {
    "first_seen": "2026-12-05",
    "name": "Polymath",
@@ -21427,6 +21936,18 @@
      "signal": "X post by @ShubhamKukretii: Founder-side launch story post about the product (likely a launch or milestone)",
      "source": "X search",
      "url": "https://x.com/ShubhamKukretii/status/2133553369273045064"
+    }
+   ]
+  },
+  "precisebiometrics": {
+   "first_seen": "2026-12-19",
+   "name": "Precise Biometrics",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news (The Paypers): Launched an updated, PQC-ready FPC AllKey Ultra.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -21586,6 +22107,18 @@
     }
    ]
   },
+  "programmable": {
+   "first_seen": "2026-12-19",
+   "name": "Programmable",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "In the news (RootData fundraising): M&A. Listed as acquired by or involving ttech.fun. No amount is shown. Source: https://x.com/ProgrammableHQ/status/2134020775124586899",
+     "source": "News search (Claude)",
+     "url": "https://www.rootdata.com/Fundraising"
+    }
+   ]
+  },
   "projectorca": {
    "first_seen": "2026-12-05",
    "name": "Project Orca, Inc.",
@@ -21622,6 +22155,18 @@
      "signal": "Filed Form D: amount not stated of $95,056,802 offered",
      "source": "SEC Form D filings",
      "url": "https://www.sec.gov/Archives/edgar/data/2084798/000208479826000003/"
+    }
+   ]
+  },
+  "proofrails": {
+   "first_seen": "2026-12-19",
+   "name": "ProofRails",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @ProofRails: Announced three collaborations (satellite intelligence, institutional procurement, cross-chain liquidity)",
+     "source": "X search",
+     "url": "https://x.com/ProofRails/status/2134005642319024589"
     }
    ]
   },
@@ -21929,6 +22474,12 @@
      "signal": "In the news (RootData fundraising): Pre-Seed round of $2.5M. The page lists DWF Labs as investor.",
      "source": "News search (Claude)",
      "url": "https://www.rootdata.com/Fundraising"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
     }
    ]
   },
@@ -22267,6 +22818,12 @@
      "signal": "In the news: FinTech Futures: Top five news stories of the week \u2013 18 December 2026",
      "source": "Fintech Futures",
      "url": "https://www.fintechfutures.com/fintech/fintech-futures-top-five-news-stories-of-the-week-18-december-2026"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
     }
    ]
   },
@@ -22399,6 +22956,12 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/reap"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Finovate Global Netherlands: Raising Capital and Modernizing the Mortgage Process",
+     "source": "Finovate blog",
+     "url": "https://finovate.com/finovate-global-netherlands-raising-capital-and-modernizing-the-mortgage-process/"
     }
    ]
   },
@@ -22672,6 +23235,12 @@
      "signal": "In the news: ICYMI fintech funding round-up: GoDutch, Acclaim, Starlight, and more",
      "source": "Fintech Futures",
      "url": "https://www.fintechfutures.com/venture-capital-funding/icymi-fintech-funding-round-up-godutch-acclaim-starlight-and-more"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Over $5bn was raised across 18 FinTech deals this week",
+     "source": "FinTech Global",
+     "url": "https://fintech.global/2026/12/18/over-5bn-was-raised-across-18-fintech-deals-this-week/?utm_source=rss&utm_medium=rss&utm_campaign=over-5bn-was-raised-across-18-fintech-deals-this-week"
     }
    ]
   },
@@ -22841,6 +23410,19 @@
      "signal": "Sales Navigator list: Stablecoin and crypto, 11 to 500; Financial Services; 106 employees; 1 senior leadership hire",
      "source": "Sales Navigator",
      "url": "https://www.linkedin.com/sales/company/105565816"
+    }
+   ]
+  },
+  "revampd": {
+   "first_seen": "2026-12-19",
+   "name": "Revampd Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $35,000 sold of $750,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2165914/000216591426000001/"
     }
    ]
   },
@@ -23173,6 +23755,19 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/rogue-systems"
+    }
+   ]
+  },
+  "roostr": {
+   "first_seen": "2026-12-19",
+   "name": "ROOSTR INC",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $250,000 sold of $250,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2171155/000217115526000001/"
     }
    ]
   },
@@ -23786,6 +24381,18 @@
     }
    ]
   },
+  "selfware": {
+   "first_seen": "2026-12-19",
+   "name": "Selfware",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @SelfwareSol: Confidential AI beta launch, opening access to more testers",
+     "source": "X search",
+     "url": "https://x.com/SelfwareSol/status/2134240566330507427"
+    }
+   ]
+  },
   "selva": {
    "first_seen": "2026-12-05",
    "name": "Selva",
@@ -24131,6 +24738,18 @@
     }
    ]
   },
+  "sibill": {
+   "first_seen": "2026-12-19",
+   "name": "Sibill",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
+    }
+   ]
+  },
   "sierraprotocol": {
    "first_seen": "2026-12-05",
    "name": "Sierra Protocol",
@@ -24164,6 +24783,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/silent-data-by-applied-blockchain"
+    }
+   ]
+  },
+  "siliquacomputecarat": {
+   "first_seen": "2026-12-19",
+   "name": "Siliqua Compute (Carat)",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @SiliquaCompute: Launched a hosted one-call route for agents to rent GPUs and pay in USDG",
+     "source": "X search",
+     "url": "https://x.com/SiliquaCompute/status/2134238059554365766"
     }
    ]
   },
@@ -24285,6 +24916,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/skopa"
+    }
+   ]
+  },
+  "skyemetaskyeskiff": {
+   "first_seen": "2026-12-19",
+   "name": "Skye Meta (SkyeSkiff)",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @skyemetacorp: Launched SkyeSkiff, which verifies agent wallet holdings on demand",
+     "source": "X search",
+     "url": "https://x.com/skyemetacorp/status/2134275313332806061"
     }
    ]
   },
@@ -24419,6 +25062,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/smilepay"
+    }
+   ]
+  },
+  "smirkhealth": {
+   "first_seen": "2026-12-19",
+   "name": "Smirk Health",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Over $5bn was raised across 18 FinTech deals this week",
+     "source": "FinTech Global",
+     "url": "https://fintech.global/2026/12/18/over-5bn-was-raised-across-18-fintech-deals-this-week/?utm_source=rss&utm_medium=rss&utm_campaign=over-5bn-was-raised-across-18-fintech-deals-this-week"
     }
    ]
   },
@@ -25034,6 +25689,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/squad"
+    }
+   ]
+  },
+  "squarespace": {
+   "first_seen": "2026-12-19",
+   "name": "Squarespace",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news (The Paypers): Introduced cash acceptance for Balance with Stripe.",
+     "source": "News search (Claude)",
+     "url": "https://thepaypers.com/news"
     }
    ]
   },
@@ -26412,6 +27079,18 @@
     }
    ]
   },
+  "tbxformerlytransbnk": {
+   "first_seen": "2026-12-19",
+   "name": "TBX (formerly TransBnk)",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Ramp Raises $3B at a $78B Valuation | Fundraises",
+     "source": "This Week in Fintech",
+     "url": "https://thefnn.com/p/ramp-raises-3b-at-a-78b-valuation-fundraises"
+    }
+   ]
+  },
   "teal": {
    "first_seen": "2026-12-05",
    "name": "Teal",
@@ -26469,6 +27148,18 @@
      "signal": "Listed in Circle Alliance Directory",
      "source": "Circle Alliance Directory",
      "url": "https://partners.circle.com/partner/tempora-labs"
+    }
+   ]
+  },
+  "tensorgrid": {
+   "first_seen": "2026-12-19",
+   "name": "tensorgrid",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "X post by @runtensorgrid: Launched an Enclaus contract-check integration where agents pay per scan over x402",
+     "source": "X search",
+     "url": "https://x.com/runtensorgrid/status/2133900343423504880"
     }
    ]
   },
@@ -26751,6 +27442,19 @@
      "signal": "In the news (The Paypers): Rolled out Tide Assist, an AI business agent for small businesses",
      "source": "News search (Claude)",
      "url": "https://thepaypers.com/news"
+    }
+   ]
+  },
+  "tikali": {
+   "first_seen": "2026-12-19",
+   "name": "Tikali, Corp.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $30,000 sold of $30,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2171133/000217113326000001/"
     }
    ]
   },
@@ -28579,6 +29283,19 @@
     }
    ]
   },
+  "virt": {
+   "first_seen": "2026-12-19",
+   "name": "Virt Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $6,254,995 sold of $6,394,996 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1972695/000197269526000001/"
+    }
+   ]
+  },
   "virtune": {
    "first_seen": "2026-12-11",
    "name": "Virtune",
@@ -29246,6 +29963,12 @@
      "signal": "In the news: Senators press OCC over World Liberty Financial bank charter after WLFI token fall",
      "source": "The Block",
      "url": "https://www.theblock.co/news/regulation/2026-12-15-senators-press-occ-over-world-liberty-financial-bank-charter-after-wlfi-token-fall-455693"
+    },
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: \u2018Serial liar\u2019: Witkoff and Justin Sun continue to clash over World Liberty\u2019s USD1 stablecoin",
+     "source": "The Block",
+     "url": "https://www.theblock.co/news/business/2026-12-18-justin-sun-usd1-not-safe-witkoff-world-liberty-stablecoin-456171"
     }
    ]
   },
@@ -29726,6 +30449,18 @@
     }
    ]
   },
+  "yonder": {
+   "first_seen": "2026-12-19",
+   "name": "Yonder",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "signal": "In the news: Over $5bn was raised across 18 FinTech deals this week",
+     "source": "FinTech Global",
+     "url": "https://fintech.global/2026/12/18/over-5bn-was-raised-across-18-fintech-deals-this-week/?utm_source=rss&utm_medium=rss&utm_campaign=over-5bn-was-raised-across-18-fintech-deals-this-week"
+    }
+   ]
+  },
   "yorbis": {
    "first_seen": "2026-12-05",
    "name": "Yorbis",
@@ -29771,6 +30506,19 @@
      "signal": "In the news: No Need for Speed | TWIF Africa",
      "source": "This Week in Fintech",
      "url": "https://thefnn.com/p/no-need-for-speed-twif-africa"
+    }
+   ]
+  },
+  "yql90": {
+   "first_seen": "2026-12-19",
+   "name": "YQL90, Inc.",
+   "signals": [
+    {
+     "date": "2026-12-18",
+     "held": true,
+     "signal": "Filed Form D: $25,000 sold of $600,000 offered",
+     "source": "SEC Form D filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/2154718/000213471826000133/"
     }
    ]
   },
@@ -30014,6 +30762,18 @@
     }
    ]
   },
+  "zguard": {
+   "first_seen": "2026-12-19",
+   "name": "ZGUARD",
+   "signals": [
+    {
+     "date": "2026-12-19",
+     "signal": "X post by @zguard_rhc: Mainnet launch on Robinhood Chain",
+     "source": "X search",
+     "url": "https://x.com/zguard_rhc/status/2134167617221054480"
+    }
+   ]
+  },
   "zharta": {
    "first_seen": "2026-12-05",
    "name": "Zharta",
@@ -30146,309 +30906,309 @@
   "2026-12-14-sales-navigator-alerts.csv": "f051867e68498b39d7fa18acaa9882aae1156311a98e9d16066f09c47f28c5c6",
   "2026-12-14-sales-navigator.csv": "211280cbf98276955a5423500bc972c7f18c9e80d81dd4782adad0ec8bc5081f"
  },
- "last_run": "2026-12-18T16:40:35",
+ "last_run": "2026-12-19T15:45:54",
  "source_totals": {
   "Alliance": {
    "failed": 0,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Base blog": {
    "failed": 0,
-   "items": 4,
-   "runs": 19,
+   "items": 5,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Circle Alliance Directory": {
    "failed": 0,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "CoinDesk": {
    "failed": 0,
-   "items": 170,
-   "runs": 19,
+   "items": 176,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Cointelegraph": {
    "failed": 0,
-   "items": 175,
-   "runs": 19,
+   "items": 181,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Cointelegraph business": {
    "failed": 0,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Cointelegraph stablecoin": {
    "failed": 0,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Colosseum blog": {
    "failed": 0,
-   "items": 2,
-   "runs": 19,
+   "items": 3,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Connecting the Dots in Fintech": {
-   "failed": 16,
+   "failed": 17,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "DL News": {
    "failed": 0,
    "items": 4,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Decrypt": {
-   "failed": 3,
+   "failed": 4,
    "items": 90,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "FinSMEs": {
-   "failed": 19,
+   "failed": 20,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "FinTech Global": {
    "failed": 0,
-   "items": 129,
-   "runs": 19,
+   "items": 130,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Finextra": {
    "failed": 2,
-   "items": 198,
-   "runs": 19,
+   "items": 201,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Finovate blog": {
    "failed": 0,
-   "items": 26,
-   "runs": 19,
+   "items": 27,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Fintech Futures": {
    "failed": 0,
    "items": 79,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "GlobeNewswire stablecoin": {
-   "failed": 18,
+   "failed": 19,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Grok X search": {
    "failed": 0,
-   "items": 42,
-   "runs": 19,
+   "items": 43,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Mastercard Start Path": {
    "failed": 3,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "News search (Claude)": {
    "failed": 0,
-   "items": 86,
-   "runs": 19,
+   "items": 92,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "PYMNTS": {
    "failed": 0,
-   "items": 140,
-   "runs": 19,
+   "items": 150,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Payments Dive": {
    "failed": 0,
    "items": 24,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "SEC Form D filings": {
    "failed": 0,
-   "items": 76,
-   "runs": 19,
+   "items": 96,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Sifted": {
    "failed": 0,
    "items": 49,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Tearsheet": {
    "failed": 0,
    "items": 18,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "TechCrunch fintech": {
    "failed": 0,
    "items": 3,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "TechCrunch venture": {
    "failed": 0,
-   "items": 5,
-   "runs": 19,
+   "items": 7,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "The Block": {
    "failed": 0,
-   "items": 162,
-   "runs": 19,
+   "items": 168,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "The Paypers": {
-   "failed": 19,
+   "failed": 20,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "This Week in Fintech": {
    "failed": 0,
-   "items": 18,
-   "runs": 19,
+   "items": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "X search": {
    "failed": 0,
-   "items": 102,
-   "runs": 19,
+   "items": 113,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "Y Combinator directory": {
    "failed": 0,
-   "items": 1,
-   "runs": 19,
+   "items": 2,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "a16z CSX": {
    "failed": 0,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   },
   "a16z Speedrun": {
    "failed": 0,
    "items": 0,
-   "runs": 19,
+   "runs": 20,
    "since": "2026-12-07"
   }
  },
  "sources": {
   "Alliance": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Base blog": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Circle Alliance Directory": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "CoinDesk": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Cointelegraph": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Cointelegraph business": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Cointelegraph stablecoin": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Colosseum blog": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Connecting the Dots in Fintech": {
    "last_ok": "2026-12-16"
   },
   "DL News": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Decrypt": {
    "last_ok": "2026-12-18"
   },
   "FinTech Global": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Finextra": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Finovate blog": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Fintech Futures": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "GlobeNewswire stablecoin": {
    "last_ok": "2026-12-10"
   },
   "Grok X search": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Mastercard Start Path": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "News search (Claude)": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "PYMNTS": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Payments Dive": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "SEC Form D filings": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Sifted": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Tearsheet": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "TechCrunch fintech": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "TechCrunch venture": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "The Block": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "This Week in Fintech": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "X search": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "Y Combinator directory": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "a16z CSX": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   },
   "a16z Speedrun": {
-   "last_ok": "2026-12-18"
+   "last_ok": "2026-12-19"
   }
  }
 }
